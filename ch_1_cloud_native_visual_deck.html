@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: Revolution in the Cloud — Visual Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B0F19;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0F172A;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       16:9 STAGE — PLACE normalpage-bg.png IN THE SAME FOLDER AS THIS FILE
+       ===================================================================== */
+    #slide-stage {
+      position: relative;
+      width: min(100vw, calc(100vh * (16 / 9)));
+      height: min(100vh, calc(100vw * (9 / 16)));
+      aspect-ratio: 16 / 9;
+
+      /* PLACE normalpage-bg.png IN THE SAME FOLDER AS THIS HTML FILE */
+      background-image: url('./normalpage-bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #FFFFFF;
+
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    :fullscreen #slide-stage,
+    :-webkit-full-screen #slide-stage {
+      width: 100vw;
+      height: 100vh;
+      box-shadow: none;
+    }
+
+    /* Safe Padding clears the top-left RVCE logo and top-right tagline */
+    .slide-layer {
+      position: absolute;
+      inset: 0;
+      padding: 180px 54px 36px 54px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide {
+      padding: 180px 54px 36px 54px;
+    }
+
+    .slide-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide-layer.prev {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    /* Step-by-step animation builds */
+    .build-step {
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .build-step.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Continuous SVG & Visual Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    @keyframes wallCrack {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    .anim-spin { transform-origin: center; transform-box: fill-box; animation: spinSlow 24s linear infinite; }
+    .anim-spin-rev { transform-origin: center; transform-box: fill-box; animation: spinReverse 18s linear infinite; }
+    .anim-dash { stroke-dasharray: 10 8; animation: dashFlow 1.2s linear infinite; }
+    .anim-float { animation: floatY 3.2s ease-in-out infinite; }
+    .anim-pulse { transform-origin: center; transform-box: fill-box; animation: pulseNode 2.6s ease-in-out infinite; }
+    .anim-shake { animation: wallCrack 0.4s ease-in-out infinite; }
+
+    /* =====================================================================
+       ANIMATED VECTOR PRESENTER / GUIDE MASCOT (BOBS IN & OUT OF VIEW)
+       ===================================================================== */
+    @keyframes mascotIdleBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+
+    @keyframes mascotBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+
+    @keyframes mascotWaveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      75% { transform: rotate(14deg); }
+    }
+
+    @keyframes mascotPointPulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    #guide-mascot {
+      position: absolute;
+      bottom: -8px;
+      left: 36px;
+      z-index: 35;
+      width: 175px;
+      pointer-events: none;
+      transform: translateY(130%) scale(0.88);
+      opacity: 0;
+      transition: transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  opacity 0.38s ease,
+                  left 0.45s ease,
+                  right 0.45s ease;
+    }
+
+    #guide-mascot.pos-right {
+      left: auto;
+      right: 42px;
+    }
+
+    #guide-mascot.visible {
+      transform: translateY(0%) scale(1);
+      opacity: 1;
+    }
+
+    #guide-mascot.visible .mascot-bob-wrap {
+      animation: mascotIdleBob 2.8s ease-in-out infinite;
+    }
+
+    .mascot-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: mascotBlink 4.2s infinite;
+    }
+
+    .mascot-arm {
+      display: none;
+    }
+
+    #guide-mascot[data-pose="wave"] .arm-wave {
+      display: block;
+      transform-origin: 48px 118px;
+      animation: mascotWaveArm 1.1s ease-in-out infinite;
+    }
+
+    #guide-mascot[data-pose="point"] .arm-point {
+      display: block;
+      animation: mascotPointPulse 1.3s ease-in-out infinite;
+    }
+
+    #guide-mascot[data-pose="think"] .arm-think {
+      display: block;
+    }
+
+    #guide-mascot[data-pose="cheer"] .arm-cheer {
+      display: block;
+      animation: mascotPointPulse 1.1s ease-in-out infinite;
+    }
+
+    #mascot-callout {
+      position: absolute;
+      top: 12px;
+      left: 148px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 2px solid #38BDF8;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: scale(0.75) translateY(6px);
+      transition: opacity 0.3s ease 0.18s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s;
+    }
+
+    #guide-mascot.pos-right #mascot-callout {
+      left: auto;
+      right: 148px;
+    }
+
+    #guide-mascot.visible.has-callout #mascot-callout {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Clean glassmorphic diagram container */
+    .visual-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Subtle Auto-Hiding HUD */
+    #hud-bar {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #F8FAFC;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      opacity: 0.3;
+      transition: opacity 0.25s ease;
+    }
+
+    #hud-bar:hover { opacity: 1; }
+    #hud-bar.hidden-hud { opacity: 0 !important; pointer-events: none; }
+
+    /* Slide-out Teleprompter Script Drawer */
+    #script-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.96);
+      color: #F1F5F9;
+      z-index: 70;
+      border-left: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.55);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(12px);
+    }
+
+    #script-drawer.open { transform: translateX(0); }
+
+    .cue-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1px 6px;
+      border-radius: 5px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input for one-click loading of normalpage-bg.png -->
+  <input type="file" id="bg-file-input" accept="image/*" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- 16:9 PRESENTATION STAGE                                               -->
+  <!-- ===================================================================== -->
+  <div id="slide-stage">
+
+    <!-- Subtle Slide Number Indicator (Bottom-Right, No Subtitles) -->
+    <div id="slide-counter" class="mono text-xs font-bold text-slate-400 tracking-widest"
+         style="position:absolute; bottom:18px; right:32px; z-index:20;">
+      -- / --
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ANIMATED VECTOR GUIDE / PRESENTER FIGURE (BOBS IN & OUT ON BEATS)   -->
+    <!-- =================================================================== -->
+    <section class="slide slide-layer" data-slide="8">
+      <div class="outer-box navy-border reveal-box build-step"
+           data-step="10"
+           role="group"
+           style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px; background: rgba(255,255,255,0.96); border: 2px solid #0f2537; border-radius: 20px; box-shadow: 0 16px 40px rgba(15,37,55,0.12);">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+          <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
+            <circle cx="24" cy="24" r="23" fill="#00a896" />
+            <path d="M13 24.5 20.5 32 35 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
+        </div>
+        <p style="font-size: 16px; font-weight: 600; color: #475569;">Cloud, DevOps, containers, and Kubernetes come together in cloud native systems.</p>
+        <div class="inner-box highlight-blue reveal-box build-step" data-step="11"
+             style="width: 100%; justify-content: center; gap: 12px; padding: 14px 18px; border: 1px solid #93c5fd; border-radius: 12px; background: #eff6ff;">
+          <span class="tag-pill blue" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8;">Q&amp;A</span>
+          <div>
+            <div class="item-title" style="font-size: 16px; font-weight: 800; color: #0f2537;">Questions &amp; Discussion</div>
+            <div class="item-sub" style="font-size: 12px; font-weight: 700; color: #64748b;">Open floor for architecture, workflow, or implementation questions.</div>
+          </div>
+        </div>
+        <div class="inner-box highlight-teal reveal-box build-step" data-step="12"
+             style="width: 100%; justify-content: center; gap: 12px; padding: 14px 18px; border: 1px solid #5eead4; border-radius: 12px; background: #f0fdfa;">
+          <span class="tag-pill teal" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ccfbf1; color: #0f766e;">UP NEXT</span>
+          <div>
+            <div class="item-title" style="font-size: 16px; font-weight: 800; color: #0f2537;">First Steps with Kubernetes: Containers, Go &amp; kubectl</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="guide-mascot" data-pose="wave" aria-hidden="true">
+      <div id="mascot-callout">3 Revolutions!</div>
+      <div class="mascot-bob-wrap">
+        <svg viewBox="0 0 180 185" class="w-full h-auto drop-shadow-xl">
+          <!-- Torso / Engineer Blazer & Shirt -->
+          <path d="M 38 185 C 38 134, 58 116, 90 116 C 122 116, 142 134, 142 185 Z" fill="#1E3A8A" />
+          <path d="M 74 117 L 90 148 L 106 117 Z" fill="#F8FAFC" />
+          <!-- Lanyard / Cloud Badge -->
+          <rect x="98" y="144" width="22" height="15" rx="3" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5" />
+
+          <!-- Neck -->
+          <rect x="81" y="98" width="18" height="22" rx="8" fill="#FDBA74" />
+
+          <!-- Head -->
+          <circle cx="90" cy="70" r="34" fill="#FED7AA" />
+
+          <!-- Styled Hair -->
+          <path d="M 56 66 C 54 34, 78 24, 102 28 C 120 31, 128 46, 124 66 C 118 50, 104 44, 86 46 C 70 48, 61 55, 56 66 Z" fill="#0F172A" />
+
+          <!-- Headset Mic -->
+          <path d="M 55 68 C 52 84, 62 94, 77 94" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" />
+          <circle cx="79" cy="94" r="3.5" fill="#0284C7" />
+          <rect x="51" y="58" width="8" height="20" rx="4" fill="#1E293B" />
+
+          <!-- Glasses -->
+          <rect x="65" y="61" width="21" height="14" rx="4" fill="rgba(255,255,255,0.35)" stroke="#0F172A" stroke-width="2.5" />
+          <rect x="94" y="61" width="21" height="14" rx="4" fill="rgba(255,255,255,0.35)" stroke="#0F172A" stroke-width="2.5" />
+          <line x1="86" y1="67" x2="94" y2="67" stroke="#0F172A" stroke-width="2.5" />
+
+          <!-- Blinking Eyes -->
+          <circle cx="75.5" cy="68" r="2.8" fill="#0F172A" class="mascot-eye" />
+          <circle cx="104.5" cy="68" r="2.8" fill="#0F172A" class="mascot-eye" />
+
+          <!-- Friendly Smile -->
+          <path d="M 81 82 Q 90 90 99 82" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-linecap="round" />
+
+          <!-- POSE 1: Waving Hand -->
+          <g class="mascot-arm arm-wave">
+            <path d="M 46 136 Q 26 112 24 88" fill="none" stroke="#1E3A8A" stroke-width="14" stroke-linecap="round" />
+            <circle cx="24" cy="83" r="9.5" fill="#FED7AA" />
+          </g>
+
+          <!-- POSE 2: Pointing Up at Slide Visuals -->
+          <g class="mascot-arm arm-point">
+            <path d="M 134 134 Q 152 104 148 72" fill="none" stroke="#1E3A8A" stroke-width="14" stroke-linecap="round" />
+            <circle cx="148" cy="68" r="8.5" fill="#FED7AA" />
+            <rect x="145" y="51" width="6" height="15" rx="3" fill="#FED7AA" />
+          </g>
+
+          <!-- POSE 3: Thinking Hand on Chin -->
+          <g class="mascot-arm arm-think">
+            <path d="M 132 142 Q 126 114 98 97" fill="none" stroke="#1E3A8A" stroke-width="13" stroke-linecap="round" />
+            <circle cx="95" cy="95" r="8.5" fill="#FED7AA" />
+          </g>
+
+          <!-- POSE 4: Thumbs-Up / Celebrate -->
+          <g class="mascot-arm arm-cheer">
+            <path d="M 134 138 Q 154 118 150 96" fill="none" stroke="#1E3A8A" stroke-width="14" stroke-linecap="round" />
+            <circle cx="149" cy="92" r="9" fill="#FED7AA" />
+            <rect x="146" y="77" width="6" height="13" rx="3" fill="#FED7AA" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 1: TITLE & CONVERGENCE OF THE THREE REVOLUTIONS               -->
+    <!-- =================================================================== -->
+    <section class="slide-layer active" data-slide="0">
+      <div class="grid grid-cols-12 gap-5 items-center min-h-0 flex-1">
+        <!-- Left: Minimal Title & 3 Revolution Badges -->
+        <div class="col-span-5 flex flex-col justify-center space-y-4 min-h-0">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 w-fit">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+            <span class="mono text-xs font-bold uppercase tracking-wider text-blue-800">Chapter 1</span>
+          </div>
+
+          <h1 class="text-5xl font-black tracking-tight text-slate-900 leading-[1.08]">
+            Revolution in the <span class="text-blue-700">Cloud</span>
+          </h1>
+
+          <!-- Nested Boxes Within Outer Frame: Reveal One at a Time -->
+          <div class="build-step bg-slate-100/80 border-2 border-dashed border-slate-300 rounded-2xl p-3.5 space-y-2.5" data-step="1">
+            <div class="mono text-[11px] font-extrabold uppercase tracking-wider text-slate-500 px-1">Cloud Native Foundation</div>
+
+            <div class="build-step flex items-center gap-3.5 bg-white border border-blue-200 rounded-xl px-4 py-2.5 shadow-sm" data-step="2">
+              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-sm">01</div>
+              <div class="font-extrabold text-base text-slate-800">Creation of the Cloud</div>
+            </div>
+
+            <div class="build-step flex items-center gap-3.5 bg-white border border-teal-200 rounded-xl px-4 py-2.5 shadow-sm" data-step="3">
+              <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-black text-sm">02</div>
+              <div class="font-extrabold text-base text-slate-800">Dawn of DevOps</div>
+            </div>
+
+            <div class="build-step flex items-center gap-3.5 bg-white border border-amber-200 rounded-xl px-4 py-2.5 shadow-sm" data-step="4">
+              <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-black text-sm">03</div>
+              <div class="font-extrabold text-base text-slate-800">Adoption of Containers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Large Animated Venn / Orbit Convergence Diagram -->
+        <div class="col-span-7 flex items-center justify-center min-h-0">
+          <div class="w-full max-w-[540px] max-h-full">
+            <svg viewBox="0 0 540 460" class="w-full h-auto max-h-full drop-shadow-md">
+              <defs>
+                <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#2563EB" />
+                  <stop offset="100%" stop-color="#0F172A" />
+                </radialGradient>
+              </defs>
+
+              <!-- Step 1: Outer Cloud Native Orbit Frame -->
+              <g class="build-step" data-step="1">
+                <circle cx="270" cy="235" r="195" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 8" class="anim-spin" />
+                <circle cx="270" cy="235" r="142" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-dasharray="14 6" class="anim-spin-rev" />
+              </g>
+
+              <!-- Step 2: Cloud Circle (Top) -->
+              <g class="build-step" data-step="2">
+                <circle cx="270" cy="148" r="102" fill="rgba(37, 99, 235, 0.12)" stroke="#2563EB" stroke-width="2.5" />
+                <g transform="translate(270, 92)">
+                  <path d="M-24,10 A14,14 0 0,1 -12,-14 A18,18 0 0,1 22,-8 A12,12 0 0,1 24,10 Z" fill="#2563EB" />
+                  <text x="0" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1E3A8A">CLOUD</text>
+                </g>
+              </g>
+
+              <!-- Step 3: DevOps Circle (Bottom-Left) -->
+              <g class="build-step" data-step="3">
+                <circle cx="192" cy="285" r="102" fill="rgba(13, 148, 136, 0.12)" stroke="#0D9488" stroke-width="2.5" />
+                <g transform="translate(152, 315)">
+                  <path d="M-22,0 C-22,-12 -4,-12 0,0 C4,12 22,12 22,0 C22,-12 4,-12 0,0 C-4,12 -22,12 -22,0 Z"
+                        fill="none" stroke="#0D9488" stroke-width="4" />
+                  <text x="0" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#115E59">DEVOPS</text>
+                </g>
+              </g>
+
+              <!-- Step 4: Containers Circle (Bottom-Right) -->
+              <g class="build-step" data-step="4">
+                <circle cx="348" cy="285" r="102" fill="rgba(217, 119, 6, 0.12)" stroke="#D97706" stroke-width="2.5" />
+                <g transform="translate(388, 315)">
+                  <rect x="-20" y="-14" width="40" height="24" rx="4" fill="#D97706" />
+                  <line x1="-10" y1="-10" x2="-10" y2="6" stroke="#FEF3C7" stroke-width="2" />
+                  <line x1="0" y1="-10" x2="0" y2="6" stroke="#FEF3C7" stroke-width="2" />
+                  <line x1="10" y1="-10" x2="10" y2="6" stroke="#FEF3C7" stroke-width="2" />
+                  <text x="0" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">CONTAINERS</text>
+                </g>
+              </g>
+
+              <!-- Step 5: Center Intersection Hub: Cloud Native + Kubernetes -->
+              <g class="build-step" data-step="5">
+                <g transform="translate(270, 235)">
+                  <g class="anim-pulse">
+                    <circle cx="0" cy="0" r="66" fill="url(#coreGrad)" stroke="#FFFFFF" stroke-width="4" />
+                    <circle cx="0" cy="-14" r="14" fill="none" stroke="#38BDF8" stroke-width="2.5" />
+                    <line x1="0" y1="-32" x2="0" y2="4" stroke="#38BDF8" stroke-width="2.5" />
+                    <line x1="-18" y1="-14" x2="18" y2="-14" stroke="#38BDF8" stroke-width="2.5" />
+                    <text x="0" y="18" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">CLOUD NATIVE</text>
+                    <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#7DD3FC" class="mono">Kubernetes</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 2: REVOLUTION 1 — MAINFRAMES TO CLOUD (FULL CIRCLE)           -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="1">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-3xl font-black text-slate-900">1. Creation of the Cloud</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Buy Compute, Not a Computer</span>
+      </div>
+
+      <div class="visual-panel flex-1 min-h-0 max-h-full p-4 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full max-h-full">
+          <!-- STEP 1: 1960s Mainframe Outer Box -->
+          <g class="build-step" data-step="1">
+            <rect x="30" y="45" width="320" height="330" rx="20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5" />
+            <text x="190" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B" class="mono">1960s • IRON AGE (CapEx)</text>
+            <text x="190" y="108" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Shared Mainframes</text>
+
+            <g transform="translate(75, 130)">
+              <rect x="0" y="0" width="68" height="130" rx="6" fill="#334155" />
+              <rect x="10" y="12" width="48" height="26" rx="3" fill="#0F172A" />
+              <circle cx="20" cy="25" r="3" fill="#38BDF8" />
+              <circle cx="32" cy="25" r="3" fill="#F59E0B" />
+              <circle cx="44" cy="25" r="3" fill="#10B981" />
+              <line x1="12" y1="52" x2="56" y2="52" stroke="#64748B" stroke-width="3" />
+              <line x1="12" y1="66" x2="56" y2="66" stroke="#64748B" stroke-width="3" />
+              <line x1="12" y1="80" x2="56" y2="80" stroke="#64748B" stroke-width="3" />
+
+              <rect x="82" y="0" width="68" height="130" rx="6" fill="#475569" />
+              <circle cx="116" cy="34" r="18" fill="#E2E8F0" stroke="#0F172A" stroke-width="3" />
+              <circle cx="116" cy="34" r="5" fill="#0F172A" />
+              <circle cx="116" cy="82" r="18" fill="#E2E8F0" stroke="#0F172A" stroke-width="3" />
+              <circle cx="116" cy="82" r="5" fill="#0F172A" />
+
+              <rect x="164" y="0" width="68" height="130" rx="6" fill="#334155" />
+              <rect x="174" y="14" width="48" height="34" rx="4" fill="#0284C7" />
+              <line x1="180" y1="26" x2="210" y2="26" stroke="#BAE6FD" stroke-width="2.5" />
+              <line x1="180" y1="35" x2="200" y2="35" stroke="#BAE6FD" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <!-- STEP 2: Inner Pay-Per-Use Box + Circular Arrows -->
+          <g class="build-step" data-step="2">
+            <rect x="65" y="286" width="250" height="58" rx="12" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+            <text x="190" y="313" text-anchor="middle" font-size="14" font-weight="900" fill="#1E293B">Pay-Per-Use Compute</text>
+            <text x="190" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Billed by Processor Time</text>
+
+            <path d="M 375 140 Q 560 30 745 140" fill="none" stroke="#2563EB" stroke-width="4" class="anim-dash" />
+            <polygon points="752,144 734,142 743,128" fill="#2563EB" />
+            <rect x="445" y="55" width="230" height="42" rx="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+            <text x="560" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">Apple Watch ≈ 3× Mainframes</text>
+
+            <circle cx="560" cy="215" r="52" fill="#0F172A" class="anim-pulse" />
+            <text x="560" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#38BDF8" class="mono">FULL</text>
+            <text x="560" y="229" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">CIRCLE</text>
+
+            <path d="M 745 290 Q 560 400 375 290" fill="none" stroke="#0D9488" stroke-width="4" class="anim-dash" />
+            <polygon points="368,286 386,288 377,302" fill="#0D9488" />
+            <rect x="460" y="335" width="200" height="40" rx="20" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="560" y="360" text-anchor="middle" font-size="14" font-weight="800" fill="#0F766E">Utility Computing</text>
+          </g>
+
+          <!-- STEP 3: Outer Modern Cloud Container -->
+          <g class="build-step" data-step="3">
+            <rect x="770" y="45" width="320" height="330" rx="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+            <text x="930" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">MODERN CLOUD (OpEx)</text>
+            <text x="930" y="108" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Elastic Cloud Platform</text>
+
+            <g transform="translate(930, 152)">
+              <g class="anim-float">
+                <path d="M-50,15 A24,24 0 0,1 -24,-24 A32,32 0 0,1 38,-14 A20,20 0 0,1 50,15 Z" fill="#2563EB" />
+                <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">AWS • GCP • Azure</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- STEP 4: Inner Box 1 — IaaS -->
+          <g class="build-step" data-step="4">
+            <rect x="795" y="182" width="270" height="52" rx="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+            <text x="930" y="205" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">IaaS (Raw Compute)</text>
+            <text x="930" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">VMs • Cloud Storage • Networking</text>
+          </g>
+
+          <!-- STEP 5: Inner Box 2 — SaaS -->
+          <g class="build-step" data-step="5">
+            <rect x="795" y="244" width="270" height="52" rx="11" fill="#0D9488" />
+            <text x="930" y="267" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">SaaS (Rented Apps)</text>
+            <text x="930" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="#CCFBF1">Monitoring &amp; Alerts (PagerDuty)</text>
+          </g>
+
+          <!-- STEP 6: Inner Box 3 — Managed Services -->
+          <g class="build-step" data-step="6">
+            <rect x="795" y="306" width="270" height="52" rx="11" fill="#0F172A" />
+            <text x="930" y="329" text-anchor="middle" font-size="14" font-weight="900" fill="#38BDF8">Managed Services</text>
+            <text x="930" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#CBD5E1">Databases • Queues • High Availability</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 3: REVOLUTION 2 — BREAKING THE DEV & OPS SILO + IaC           -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="2">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-3xl font-black text-slate-900">2. The Dawn of DevOps &amp; IaC</h2>
+        <span class="mono text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">CAMS • Feedback Loops • Infrastructure as Code</span>
+      </div>
+
+      <div class="visual-panel flex-1 min-h-0 max-h-full p-4 flex items-center justify-center overflow-visible">
+        <svg viewBox="0 0 1120 430" class="w-full h-full max-h-full">
+          <!-- STEP 1: The Old Silo Wall -->
+          <g class="build-step" data-step="1">
+            <rect x="35" y="45" width="380" height="150" rx="16" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" />
+            <text x="225" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C" class="mono">BEFORE: SILOED TEAMS</text>
+
+            <rect x="55" y="92" width="135" height="82" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+            <text x="122" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">DEV</text>
+            <text x="122" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Fast Features</text>
+
+            <g transform="translate(206, 90)">
+              <g class="anim-shake">
+                <rect x="0" y="0" width="38" height="86" rx="4" fill="#E11D48" />
+                <line x1="0" y1="22" x2="38" y2="22" stroke="#FFE4E6" stroke-width="2" />
+                <line x1="0" y1="44" x2="38" y2="44" stroke="#FFE4E6" stroke-width="2" />
+                <line x1="0" y1="66" x2="38" y2="66" stroke="#FFE4E6" stroke-width="2" />
+              </g>
+            </g>
+
+            <rect x="260" y="92" width="135" height="82" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+            <text x="327" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">OPS</text>
+            <text x="327" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Stability &amp; Uptime</text>
+          </g>
+
+          <!-- STEP 2: Outer DevOps Container + Infinity Loop -->
+          <g class="build-step" data-step="2">
+            <rect x="35" y="215" width="635" height="175" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
+            <text x="295" y="245" text-anchor="middle" font-size="13" font-weight="800" fill="#0F766E" class="mono">DEVOPS: CONTINUOUS FEEDBACK LOOP</text>
+
+            <path d="M 145 312 C 145 256, 265 256, 305 312 C 345 368, 465 368, 465 312 C 465 256, 345 256, 305 312 C 265 368, 145 368, 145 312 Z"
+                  fill="none" stroke="#0D9488" stroke-width="6" class="anim-dash" />
+
+            <circle cx="145" cy="312" r="46" fill="#2563EB" />
+            <text x="145" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">BUILD</text>
+            <text x="145" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#BFDBFE">CI / Tests</text>
+
+            <circle cx="465" cy="312" r="46" fill="#0F172A" />
+            <text x="465" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">OPERATE</text>
+            <text x="465" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#5EEAD4">Telemetry</text>
+          </g>
+
+          <!-- STEPS 3–6: CAMS Inner Boxes Appearing One at a Time -->
+          <g transform="translate(545, 240)">
+            <g class="build-step" data-step="3">
+              <rect x="0" y="0" width="104" height="30" rx="7" fill="#0F766E" />
+              <text x="52" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Culture</text>
+            </g>
+            <g class="build-step" data-step="4">
+              <rect x="0" y="35" width="104" height="30" rx="7" fill="#0D9488" />
+              <text x="52" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Automation</text>
+            </g>
+            <g class="build-step" data-step="5">
+              <rect x="0" y="70" width="104" height="30" rx="7" fill="#0F766E" />
+              <text x="52" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Measurement</text>
+            </g>
+            <g class="build-step" data-step="6">
+              <rect x="0" y="105" width="104" height="30" rx="7" fill="#0D9488" />
+              <text x="52" y="125" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Sharing</text>
+            </g>
+          </g>
+
+          <!-- STEP 7: Infrastructure as Code (IaC) -->
+          <g class="build-step" data-step="7">
+            <rect x="445" y="45" width="640" height="150" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+            <text x="765" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">INFRASTRUCTURE AS CODE (IaC)</text>
+
+            <rect x="480" y="92" width="175" height="82" rx="12" fill="#0F172A" />
+            <text x="567" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#38BDF8" class="mono">{ infra.tf }</text>
+            <text x="567" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="#CBD5E1">Declarative Code</text>
+
+            <line x1="668" y1="133" x2="745" y2="133" stroke="#2563EB" stroke-width="4" class="anim-dash" />
+            <polygon points="755,133 740,124 740,142" fill="#2563EB" />
+
+            <rect x="768" y="92" width="285" height="82" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+            <text x="910" y="124" text-anchor="middle" font-size="15" font-weight="900" fill="#0F172A">Auto-Provisioned Cloud</text>
+            <text x="910" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">Networks • Load Balancers • DNS</text>
+          </g>
+
+          <!-- STEP 8: Debunking NoOps -->
+          <g class="build-step" data-step="8">
+            <rect x="690" y="215" width="395" height="175" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" />
+            <text x="887" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309" class="mono">NOOPS = FALLACY</text>
+            <text x="887" y="292" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">Ops Shifts Left</text>
+            <rect x="720" y="316" width="335" height="48" rx="10" fill="#FEF3C7" />
+            <text x="887" y="345" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">CI/CD Tests • Security Scans • Policies</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 4: VIRTUAL MACHINES VS. CONTAINERS (BOXES WITHIN BOXES)       -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="3">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-3xl font-black text-slate-900">3. Containers vs. Virtual Machines</h2>
+        <span class="mono text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Malcolm McLean's Box • 100× Smaller • Native Speed</span>
+      </div>
+
+      <div class="visual-panel flex-1 p-6 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full">
+          <!-- STEP 1: VM Outer Box -->
+          <g class="build-step" data-step="1">
+            <rect x="35" y="22" width="465" height="386" rx="20" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2.5" />
+            <text x="267" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">Virtual Machine (~1 GiB+)</text>
+            <rect x="65" y="314" width="405" height="72" rx="12" fill="#0F172A" />
+            <text x="267" y="355" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Physical Hardware &amp; Host OS</text>
+          </g>
+
+          <!-- STEP 2: Inner Box 1 — Hypervisor -->
+          <g class="build-step" data-step="2">
+            <rect x="65" y="236" width="405" height="64" rx="10" fill="#FDA4AF" stroke="#E11D48" stroke-width="2" />
+            <text x="267" y="264" text-anchor="middle" font-size="15" font-weight="900" fill="#881337">Hypervisor / Emulated CPU</text>
+            <text x="267" y="285" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">~30% Performance Penalty</text>
+          </g>
+
+          <!-- STEP 3: Inner Box 2 — Guest OS 1 -->
+          <g class="build-step" data-step="3">
+            <rect x="65" y="76" width="194" height="146" rx="12" fill="#FECDD3" stroke="#E11D48" stroke-width="2" />
+            <text x="162" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Guest OS 1</text>
+            <rect x="82" y="122" width="160" height="84" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.5" />
+            <text x="162" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#881337">App A</text>
+            <text x="162" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">+ Unused Libs</text>
+          </g>
+
+          <!-- STEP 4: Inner Box 3 — Guest OS 2 -->
+          <g class="build-step" data-step="4">
+            <rect x="276" y="76" width="194" height="146" rx="12" fill="#FECDD3" stroke="#E11D48" stroke-width="2" />
+            <text x="373" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Guest OS 2</text>
+            <rect x="293" y="122" width="160" height="84" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.5" />
+            <text x="373" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#881337">App B</text>
+            <text x="373" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">+ Unused Libs</text>
+          </g>
+
+          <!-- STEP 5: Container Outer Box + Shipping Analogy + Shared Kernel -->
+          <g class="build-step" data-step="5">
+            <circle cx="560" cy="215" r="30" fill="#0F172A" />
+            <text x="560" y="220" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">VS</text>
+
+            <rect x="620" y="22" width="465" height="386" rx="20" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
+            <text x="852" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">Containers (~10 MiB • Shipping Box)</text>
+
+            <rect x="650" y="314" width="405" height="72" rx="12" fill="#0F172A" />
+            <text x="852" y="346" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Shared Host Linux Kernel &amp; CPU</text>
+            <text x="852" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#5EEAD4">Native Binary Speed • Zero Emulation</text>
+          </g>
+
+          <!-- STEP 6: Inner Box 1 — Shared Base Layer & Runtime -->
+          <g class="build-step" data-step="6">
+            <rect x="650" y="218" width="405" height="82" rx="11" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+            <text x="852" y="250" text-anchor="middle" font-size="15" font-weight="900" fill="#92400E">Container Runtime + Shared Base Layer</text>
+            <text x="852" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Addressable Layers (e.g., Debian) • Cached Once</text>
+          </g>
+
+          <!-- STEP 7: Inner Box 2 — App Container 1 -->
+          <g class="build-step" data-step="7">
+            <rect x="650" y="76" width="126" height="126" rx="12" fill="#0D9488" stroke="#115E59" stroke-width="2" />
+            <text x="713" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Container 1</text>
+            <rect x="664" y="130" width="98" height="54" rx="7" fill="#CCFBF1" />
+            <text x="713" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#115E59">Code + Bins</text>
+            <text x="713" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Hermetic</text>
+          </g>
+
+          <!-- STEP 8: Inner Box 3 — App Container 2 -->
+          <g class="build-step" data-step="8">
+            <rect x="789" y="76" width="126" height="126" rx="12" fill="#2563EB" stroke="#1E3A8A" stroke-width="2" />
+            <text x="852" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Container 2</text>
+            <rect x="803" y="130" width="98" height="54" rx="7" fill="#DBEAFE" />
+            <text x="852" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">Code + Libs</text>
+            <text x="852" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">Portable</text>
+          </g>
+
+          <!-- STEP 9: Inner Box 4 — App Container 3 -->
+          <g class="build-step" data-step="9">
+            <rect x="928" y="76" width="127" height="126" rx="12" fill="#D97706" stroke="#92400E" stroke-width="2" />
+            <text x="991" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Container 3</text>
+            <rect x="942" y="130" width="99" height="54" rx="7" fill="#FEF3C7" />
+            <text x="991" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">Code + Conf</text>
+            <text x="991" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Reusable</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 5: KUBERNETES ORCHESTRATION (CLUSTER -> NODES -> PODS)        -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="4">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-3xl font-black text-slate-900">4. Kubernetes: The Cloud Helmsman</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Google Borg &amp; Omega → Open-Source Kubernetes (2014)</span>
+      </div>
+
+      <div class="visual-panel flex-1 p-6 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full">
+          <!-- STEP 1: Outer Kubernetes Cluster Frame -->
+          <g class="build-step" data-step="1">
+            <rect x="25" y="16" width="1070" height="398" rx="22" fill="#F8FAFC" stroke="#2563EB" stroke-width="3" />
+            <rect x="290" y="28" width="540" height="68" rx="14" fill="#0F172A" />
+            <circle cx="338" cy="62" r="18" fill="none" stroke="#38BDF8" stroke-width="3" class="anim-spin" />
+            <line x1="338" y1="40" x2="338" y2="84" stroke="#38BDF8" stroke-width="2.5" />
+            <line x1="316" y1="62" x2="360" y2="62" stroke="#38BDF8" stroke-width="2.5" />
+            <text x="585" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">Kubernetes Cluster &amp; Control Plane</text>
+            <text x="585" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#7DD3FC" class="mono">
+              Unified Compute Substrate • Scheduling • Orchestration
+            </text>
+          </g>
+
+          <!-- STEP 2: Worker Node 1 Outer Box -->
+          <g class="build-step" data-step="2">
+            <path d="M 430 96 L 210 132" stroke="#2563EB" stroke-width="3" class="anim-dash" />
+            <rect x="50" y="132" width="320" height="190" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+            <text x="210" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#1E3A8A">Worker Node 1</text>
+          </g>
+
+          <!-- STEP 3: Worker Node 2 Outer Box -->
+          <g class="build-step" data-step="3">
+            <path d="M 560 96 L 560 132" stroke="#0D9488" stroke-width="3" class="anim-dash" />
+            <rect x="400" y="132" width="320" height="190" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="560" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#115E59">Worker Node 2</text>
+          </g>
+
+          <!-- STEP 4: Worker Node 3 Outer Box -->
+          <g class="build-step" data-step="4">
+            <path d="M 690 96 L 910 132" stroke="#4F46E5" stroke-width="3" class="anim-dash" />
+            <rect x="750" y="132" width="320" height="190" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+            <text x="910" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#312E81">Worker Node 3</text>
+          </g>
+
+          <!-- STEP 5: Inner Pod / Container Boxes Inside All 3 Nodes -->
+          <g class="build-step" data-step="5">
+            <!-- Node 1 Pods -->
+            <rect x="72" y="176" width="130" height="126" rx="10" fill="#2563EB" />
+            <text x="137" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">App Pod v2</text>
+            <text x="137" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#BFDBFE">Rolling Update</text>
+            <rect x="216" y="176" width="132" height="126" rx="10" fill="#3B82F6" />
+            <text x="282" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Canary Pod</text>
+            <text x="282" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#DBEAFE">Zero Downtime</text>
+
+            <!-- Node 2 Pods -->
+            <rect x="422" y="176" width="130" height="126" rx="10" fill="#0D9488" />
+            <text x="487" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Replica #1</text>
+            <text x="487" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">CPU Spike</text>
+            <rect x="566" y="176" width="132" height="126" rx="10" fill="#14B8A6" />
+            <text x="632" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Replica #2</text>
+            <text x="632" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">Autoscaled</text>
+
+            <!-- Node 3 Pods -->
+            <rect x="772" y="176" width="130" height="126" rx="10" fill="#4F46E5" />
+            <text x="837" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">API Pod</text>
+            <text x="837" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#E0E7FF">Auto Failover</text>
+            <rect x="916" y="176" width="132" height="126" rx="10" fill="#6366F1" />
+            <text x="982" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Worker Pod</text>
+            <text x="982" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#E0E7FF">Self-Healing</text>
+          </g>
+
+          <!-- STEP 6: Callout Box 1 — Zero-Downtime & Autoscaling -->
+          <g class="build-step" data-step="6">
+            <rect x="50" y="340" width="495" height="54" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+            <text x="297" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">
+              Rolling Updates • Blue/Green • CPU Autoscaling
+            </text>
+          </g>
+
+          <!-- STEP 7: Callout Box 2 — Provider-Agnostic Portability -->
+          <g class="build-step" data-step="7">
+            <rect x="575" y="340" width="495" height="54" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+            <text x="822" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#92400E">
+              Provider-Agnostic API (AWS • GCP • Azure • On-Prem)
+            </text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 6: KUBERNETES LIMITS & SERVERLESS (FAAS)                      -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-3xl font-black text-slate-900">5. Kubernetes Limits &amp; Serverless FaaS</h2>
+        <span class="mono text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Not a Panacea • Event-Driven Compute</span>
+      </div>
+
+      <div class="visual-panel flex-1 p-6 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full">
+          <!-- STEP 1: Stateful Database Coordination Box (Left) -->
+          <g class="build-step" data-step="1">
+            <rect x="35" y="35" width="420" height="360" rx="20" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2.5" />
+            <text x="245" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C" class="mono">KUBERNETES IS NOT A PANACEA</text>
+            <text x="245" y="104" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Stateful Databases</text>
+
+            <!-- Coordinated DB Replicas -->
+            <rect x="65" y="132" width="110" height="86" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+            <text x="120" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">DB Node 1</text>
+            <text x="120" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">Unique State</text>
+
+            <rect x="190" y="132" width="110" height="86" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+            <text x="245" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">DB Node 2</text>
+            <text x="245" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">Schema Sync</text>
+
+            <rect x="315" y="132" width="110" height="86" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+            <text x="370" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">DB Node 3</text>
+            <text x="370" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">Consistency</text>
+
+            <line x1="175" y1="175" x2="190" y2="175" stroke="#E11D48" stroke-width="3" />
+            <line x1="300" y1="175" x2="315" y2="175" stroke="#E11D48" stroke-width="3" />
+
+            <rect x="65" y="242" width="360" height="60" rx="12" fill="#FFE4E6" />
+            <text x="245" y="277" text-anchor="middle" font-size="14" font-weight="800" fill="#9F1239">
+              Better Fit: Managed Database Services
+            </text>
+
+            <rect x="65" y="316" width="360" height="54" rx="12" fill="#0F172A" />
+            <text x="245" y="348" text-anchor="middle" font-size="13" font-weight="800" fill="#38BDF8">
+              Also: GCP Autopilot Automates K8s Plumbing
+            </text>
+          </g>
+
+          <!-- STEP 2: FaaS / Serverless Outer Box (Right) -->
+          <g class="build-step" data-step="2">
+            <rect x="490" y="35" width="595" height="360" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" />
+            <text x="787" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#4338CA" class="mono">SERVERLESS • FUNCTIONS AS A SERVICE (FaaS)</text>
+            <text x="787" y="104" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">AWS Lambda • Google Cloud Functions • Azure</text>
+          </g>
+
+          <!-- STEP 3: Inner Box 1 — Event Function 1 -->
+          <g class="build-step" data-step="3">
+            <rect x="520" y="130" width="166" height="122" rx="14" fill="#2563EB" />
+            <text x="603" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Event Fn #1</text>
+            <text x="603" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#DBEAFE">HTTP Trigger</text>
+            <text x="603" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#93C5FD" class="mono">≤ 15 min max</text>
+          </g>
+
+          <!-- STEP 4: Inner Box 2 — Event Function 2 -->
+          <g class="build-step" data-step="4">
+            <rect x="704" y="130" width="166" height="122" rx="14" fill="#0D9488" />
+            <text x="787" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Event Fn #2</text>
+            <text x="787" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Vision / AI API</text>
+            <text x="787" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#99F6E4" class="mono">ms Billing</text>
+          </g>
+
+          <!-- STEP 5: Inner Box 3 — Event Function 3 -->
+          <g class="build-step" data-step="5">
+            <rect x="888" y="130" width="166" height="122" rx="14" fill="#D97706" />
+            <text x="971" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Event Fn #3</text>
+            <text x="971" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#FEF3C7">Queue Worker</text>
+            <text x="971" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#FDE68A" class="mono">Zero Idle Cost</text>
+          </g>
+
+          <!-- STEP 6: Knative / OpenFaaS Bridge Box -->
+          <g class="build-step" data-step="6">
+            <rect x="520" y="276" width="534" height="94" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+            <text x="787" y="314" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">
+              Knative &amp; OpenFaaS Bridge
+            </text>
+            <text x="787" y="342" text-anchor="middle" font-size="13" font-weight="700" fill="#7DD3FC">
+              Run Short Event Functions + Long Containers Together on Kubernetes
+            </text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 7: 6 CHARACTERISTICS OF CLOUD NATIVE (OUTER + 6 INNER BOXES)  -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-3xl font-black text-slate-900">6. What Makes a System Cloud Native?</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">CNCF (2015) • Prometheus • Envoy • Helm • gRPC</span>
+      </div>
+
+      <div class="visual-panel flex-1 p-6 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full">
+          <!-- STEP 1: Outer Cloud Native Architecture Frame -->
+          <g class="build-step" data-step="1">
+            <rect x="30" y="18" width="1060" height="394" rx="22" fill="#F8FAFC" stroke="#2563EB" stroke-width="3" />
+            <text x="560" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#1E3A8A" class="mono">
+              CLOUD NATIVE ARCHITECTURE (HOW YOUR APPLICATION WORKS, NOT WHERE IT RUNS)
+            </text>
+          </g>
+
+          <!-- STEP 2: Trait 1 — Automatable -->
+          <g class="build-step" data-step="2">
+            <rect x="60" y="76" width="315" height="145" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+            <text x="217" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#1E3A8A">1. Automatable</text>
+            <text x="217" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">Standard APIs &amp; Formats</text>
+            <text x="217" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Managed by Machines, Not Humans</text>
+          </g>
+
+          <!-- STEP 3: Trait 2 — Ubiquitous & Flexible -->
+          <g class="build-step" data-step="3">
+            <rect x="402" y="76" width="315" height="145" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
+            <text x="560" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#115E59">2. Ubiquitous &amp; Flexible</text>
+            <text x="560" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#0D9488">Decoupled from Hardware</text>
+            <text x="560" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Move Freely Across Nodes &amp; Clouds</text>
+          </g>
+
+          <!-- STEP 4: Trait 3 — Resilient & Scalable -->
+          <g class="build-step" data-step="4">
+            <rect x="745" y="76" width="315" height="145" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" />
+            <text x="902" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#312E81">3. Resilient &amp; Scalable</text>
+            <text x="902" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">No Single Point of Failure</text>
+            <text x="902" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Redundancy &amp; Graceful Degradation</text>
+          </g>
+
+          <!-- STEP 5: Trait 4 — Dynamic -->
+          <g class="build-step" data-step="5">
+            <rect x="60" y="242" width="315" height="145" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" />
+            <text x="217" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#92400E">4. Dynamic</text>
+            <text x="217" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Smart Resource Scheduling</text>
+            <text x="217" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Live Replicas &amp; Zero-Drop Upgrades</text>
+          </g>
+
+          <!-- STEP 6: Trait 5 — Observable -->
+          <g class="build-step" data-step="6">
+            <rect x="402" y="242" width="315" height="145" rx="16" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5" />
+            <text x="560" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#881337">5. Observable</text>
+            <text x="560" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#BE123C">Deep System Visibility</text>
+            <text x="560" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Monitoring • Logging • Tracing • Metrics</text>
+          </g>
+
+          <!-- STEP 7: Trait 6 — Distributed Microservices -->
+          <g class="build-step" data-step="7">
+            <rect x="745" y="242" width="315" height="145" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" />
+            <text x="902" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#065F46">6. Distributed</text>
+            <text x="902" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Cooperating Microservices</text>
+            <text x="902" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Replacing Hard-to-Scale Monoliths</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 8: THE FUTURE OF OPERATIONS & PLATFORM ENGINEERING            -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="7">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-3xl font-black text-slate-900">7. The Future of Engineering</h2>
+        <span class="mono text-xs font-bold bg-slate-900 text-white px-3 py-1 rounded-full">“It’s All Just Software Now”</span>
+      </div>
+
+      <div class="visual-panel flex-1 p-6 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full">
+          <!-- STEP 1: Dev + Ops Merged Top Banner -->
+          <g class="build-step" data-step="1">
+            <rect x="190" y="18" width="740" height="58" rx="14" fill="#2563EB" />
+            <text x="560" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">
+              Dev + Ops Merged: No Devs Who Can’t Ops • No Ops Who Don’t Dev
+            </text>
+          </g>
+
+          <!-- STEP 2: Central Platform / Developer Productivity Engineering Box -->
+          <g class="build-step" data-step="2">
+            <rect x="280" y="94" width="560" height="106" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
+            <text x="560" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#38BDF8" class="mono">
+              CENTRAL TEAM (~75+ ENGINEERS • MATT KLEIN)
+            </text>
+            <text x="560" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">
+              Developer Productivity Engineering
+            </text>
+            <text x="560" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#CBD5E1">
+              Shared Tooling • CI/CD Pipelines • Incident &amp; Core Infrastructure
+            </text>
+          </g>
+
+          <!-- STEP 3: Product Squad A + Inner Embedded SRE Box -->
+          <g class="build-step" data-step="3">
+            <line x1="420" y1="200" x2="210" y2="246" stroke="#0D9488" stroke-width="3.5" class="anim-dash" />
+            <rect x="55" y="246" width="310" height="162" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+            <text x="210" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Squad A</text>
+            <rect x="82" y="298" width="256" height="88" rx="12" fill="#0D9488" />
+            <text x="210" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Embedded SRE</text>
+            <text x="210" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Kubernetes &amp; Reliability</text>
+          </g>
+
+          <!-- STEP 4: Product Squad B + Inner Embedded SRE Box -->
+          <g class="build-step" data-step="4">
+            <line x1="560" y1="200" x2="560" y2="246" stroke="#0D9488" stroke-width="3.5" class="anim-dash" />
+            <rect x="405" y="246" width="310" height="162" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+            <text x="560" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Squad B</text>
+            <rect x="432" y="298" width="256" height="88" rx="12" fill="#0D9488" />
+            <text x="560" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Embedded SRE</text>
+            <text x="560" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Networking &amp; Performance</text>
+          </g>
+
+          <!-- STEP 5: Product Squad C + Inner Embedded SRE Box -->
+          <g class="build-step" data-step="5">
+            <line x1="700" y1="200" x2="910" y2="246" stroke="#0D9488" stroke-width="3.5" class="anim-dash" />
+            <rect x="755" y="246" width="310" height="162" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+            <text x="910" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Squad C</text>
+            <rect x="782" y="298" width="256" height="88" rx="12" fill="#0D9488" />
+            <text x="910" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Embedded SRE</text>
+            <text x="910" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">We Are All Engineers</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Minimal Floating Controls (Press 'H' to hide completely before screen recording) -->
+  <div id="hud-bar">
+    <button id="btn-prev" class="px-2 py-1 rounded hover:bg-white/15 font-bold" title="Previous (Left Arrow)">◀</button>
+    <span id="hud-status" class="mono text-xs font-semibold px-1">--/-- • Step --/--</span>
+    <button id="btn-next" class="px-2 py-1 rounded hover:bg-white/15 font-bold" title="Next (Space / Right Arrow)">▶</button>
+    <span class="text-slate-500">|</span>
+    <button id="btn-mascot" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold" title="Pop Guide Figure In/Out (M)">Mascot [M]</button>
+    <button id="btn-bg" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-semibold" title="Load normalpage-bg.png (I)">BG Image [I]</button>
+    <button id="btn-script" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 font-semibold" title="Narration Script (S)">Script [S]</button>
+    <button id="btn-fs" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 font-semibold" title="Fullscreen (F)">Fullscreen [F]</button>
+    <button id="btn-hide" class="px-2 py-1 rounded hover:bg-white/15 text-slate-300" title="Hide Bar (H)">Hide [H]</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SYNCHRONIZED ~8.5-MINUTE VOICEOVER SCRIPT DRAWER                      -->
+  <!-- ===================================================================== -->
+  <aside id="script-drawer">
+    <div class="p-4 border-b border-slate-700 flex items-center justify-between bg-slate-900">
+      <div>
+        <div class="mono text-[11px] uppercase tracking-wider text-sky-400 font-bold">Narration Script (~8.5 Minutes)</div>
+        <div class="text-sm font-bold text-white">Chapter 1: Revolution in the Cloud</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-copy-script" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Copy All</button>
+        <button id="btn-close-script" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">Close [S]</button>
+      </div>
+    </div>
+
+    <div id="script-content" class="p-5 overflow-y-auto space-y-5 text-sm leading-relaxed text-slate-200">
+      <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
+        <strong>Workflow:</strong> Click <strong>BG Image [I]</strong> (or place <code>normalpage-bg.png</code> next to <code>index.html</code>), press <strong>F</strong> for fullscreen, press <strong>H</strong> to hide the bottom bar, and press <strong>Space</strong> at each <span class="cue-badge">STEP</span> cue. The animated guide figure automatically bobs in &amp; out on key beats (or press <strong>M</strong> anytime).
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="0">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 1 — THE THREE REVOLUTIONS (~60 sec)</div>
+        <p>“Welcome to Chapter 1: <em>Revolution in the Cloud</em>. Philosopher Alan Watts once observed that the world goes round and round like a circle, with no place where it begins. The word <em>revolution</em> literally means circular movement—and modern computing has come full circle. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">Today, three interlinked waves are building a new Cloud Native foundation: first, the creation of the cloud <span class="cue-badge">NEXT STEP</span>; second, the dawn of DevOps <span class="cue-badge">NEXT STEP</span>; and third, the wide adoption of containers. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">Where these three waves converge, a new paradigm emerges: the Cloud Native world—managed dynamically by automation, with Kubernetes acting as its operating system.”</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="1">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 2 — CREATION OF THE CLOUD (~65 sec)</div>
+        <p>“Let’s examine the first revolution: the creation of the cloud. <span class="cue-badge">NEXT STEP</span> Back in the 1960s—the bare-metal ‘Iron Age’—computers were gigantic mainframes like NASA’s IBM System/360 housed in remote datacenters. <span class="cue-badge">NEXT STEP</span> Hundreds of users shared those machines remotely and paid strictly for the processor time they used. Even though today’s Apple Watch packs roughly the power of three of those mainframes, that pay-per-use model has come full circle as utility computing. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">The core idea is simple: <strong>buy compute, not a computer</strong>—shifting CapEx into flexible OpEx. <span class="cue-badge">NEXT STEP</span> Through IaaS, we rent raw compute, storage, and networking. <span class="cue-badge">NEXT STEP</span> Through SaaS platforms like PagerDuty, we rent complete cloud applications. <span class="cue-badge">NEXT STEP</span> And through managed services, cloud providers handle databases, queues, and high availability for us.”</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="2">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 3 — DAWN OF DEVOPS &amp; IaC (~70 sec)</div>
+        <p>“Cloud complexity sparked our second revolution: DevOps. <span class="cue-badge">NEXT STEP</span> Historically, developers and operations teams sat behind a brick wall of conflicting incentives—developers rushed out features while operations guarded stability. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">DevOps replaces that wall with a continuous feedback loop across building, testing, deploying, and telemetry. John Willis captures DevOps through four pillars called CAMS: first, Culture <span class="cue-badge">NEXT STEP</span>; second, Automation <span class="cue-badge">NEXT STEP</span>; third, Measurement <span class="cue-badge">NEXT STEP</span>; and fourth, Sharing. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">Meanwhile, Infrastructure as Code—or IaC—turns cloud provisioning into version-controlled software, automatically configuring networks, load balancers, and DNS. <span class="cue-badge">NEXT STEP</span> And contrary to the ‘NoOps’ fallacy, operations work doesn’t vanish—it shifts left into automated CI/CD tests and security checks before release.”</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="3">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 4 — CONTAINERS VS. VIRTUAL MACHINES (~75 sec)</div>
+        <p>“Inspired by Malcolm McLean’s 1950s intermodal shipping containers, software containers solved the deployment problem—and overtook Virtual Machines. <span class="cue-badge">NEXT STEP</span> A typical Virtual Machine image is around 1 gibibyte or larger. <span class="cue-badge">NEXT STEP</span> It runs atop a hypervisor emulating physical hardware, imposing roughly a 30% CPU performance penalty. <span class="cue-badge">NEXT STEP</span> Inside, each VM bundles a full Guest OS alongside unused libraries <span class="cue-badge">NEXT STEP</span>—duplicating heavy operating systems for every app. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">By contrast, containers can be a hundred times smaller, sharing the host Linux kernel at native binary speed. <span class="cue-badge">NEXT STEP</span> A container runtime assembles addressable filesystem layers—like a shared Debian base layer cached once on disk. <span class="cue-badge">NEXT STEP</span> Inside, Container 1 hermetically packages its own code and binaries <span class="cue-badge">NEXT STEP</span>; Container 2 stays portable across laptops and clouds <span class="cue-badge">NEXT STEP</span>; and Container 3 acts as a reusable, scalable unit.”</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="4">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 5 — KUBERNETES ORCHESTRATION (~70 sec)</div>
+        <p>“Running thousands of containers requires an orchestrator. <span class="cue-badge">NEXT STEP</span> Drawing on Google’s internal Borg and Omega systems, Kubernetes—Greek for ‘helmsman’—unifies machines into one compute substrate. <span class="cue-badge">NEXT STEP</span> It joins Worker Node 1 <span class="cue-badge">NEXT STEP</span>, Worker Node 2 <span class="cue-badge">NEXT STEP</span>, and Worker Node 3 into a single fault-tolerant cluster. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">Inside those nodes, Kubernetes schedules and manages application pods automatically. <span class="cue-badge">NEXT STEP</span> Out of the box, you get zero-downtime rolling updates, canary and blue-green rollouts, and CPU-driven autoscaling. <span class="cue-badge">NEXT STEP</span> Best of all, Kubernetes is provider-agnostic—mapping your workloads cleanly across AWS, GCP, Azure, or on-prem clusters.”</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="5">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 6 — KUBERNETES LIMITS &amp; SERVERLESS FAAS (~65 sec)</div>
+        <p>“Still, Kubernetes is not a panacea. <span class="cue-badge">NEXT STEP</span> Stateful databases require strict node coordination for schema changes and data consistency, making managed database services more cost-effective—while tools like GCP Autopilot automate Kubernetes plumbing itself. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">For event-driven workloads, serverless Functions as a Service—like AWS Lambda and Google Cloud Functions—execute short jobs without server management: <span class="cue-badge">NEXT STEP</span> Function 1 handles HTTP triggers up to 15 minutes <span class="cue-badge">NEXT STEP</span>; Function 2 integrates cloud AI APIs with millisecond billing <span class="cue-badge">NEXT STEP</span>; and Function 3 processes queues with zero idle cost. <span class="cue-badge">NEXT STEP</span> Finally, Knative and OpenFaaS bridge serverless functions directly onto Kubernetes.”</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="6">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 7 — 6 CHARACTERISTICS OF CLOUD NATIVE (~65 sec)</div>
+        <p>“Founded in 2015 alongside Prometheus, Envoy, Helm, and gRPC, the CNCF defines cloud native systems around how applications work, not just where they run. <span class="cue-badge">NEXT STEP</span> Six core traits define this architecture: <span class="cue-badge">NEXT STEP</span> first, Automatable via standard machine-readable APIs; <span class="cue-badge">NEXT STEP</span> second, Ubiquitous and flexible across nodes and clouds; <span class="cue-badge">NEXT STEP</span> third, Resilient and scalable with zero single points of failure; <span class="cue-badge">NEXT STEP</span> fourth, Dynamic resource scheduling with live updates; <span class="cue-badge">NEXT STEP</span> fifth, Observable through logging, metrics, and tracing; <span class="cue-badge">NEXT STEP</span> and sixth, Distributed into cooperating microservices rather than giant monoliths.”</p>
+      </div>
+
+      <div class="script-sec pb-6" data-sec="7">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 8 — THE FUTURE OF ENGINEERING (~55 sec)</div>
+        <p>“Finally, what does this mean for engineering teams? <span class="cue-badge">NEXT STEP</span> Dev and Ops are merging—there is no longer room for devs who can’t ops, or ops who don’t dev. <span class="cue-badge">NEXT STEP</span> As Lyft’s Matt Klein noted, past roughly 75 engineers, a central Developer Productivity Engineering—or Platform—team builds shared tooling and core infrastructure. <span class="cue-badge">NEXT STEP</span></p>
+        <p class="mt-2">To bridge that central platform to product teams, embedded Site Reliability Engineers join Product Squad A <span class="cue-badge">NEXT STEP</span>, Product Squad B <span class="cue-badge">NEXT STEP</span>, and Product Squad C—bringing Kubernetes, networking, and reliability expertise directly into every squad. It’s all just software now, and we are all engineers. Thanks for watching!”</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 8 — Closing &amp; Q&amp;A</h4>
+        <p><span class="cue-badge">[STEP 10]</span> Thank you for exploring the cloud native foundations that bring cloud platforms, DevOps, containers, and Kubernetes together.</p>
+        <p class="mt-2"><span class="cue-badge">[STEP 11]</span> The floor is open for questions about architecture, workflow, or implementation.</p>
+        <p class="mt-2"><span class="cue-badge">[STEP 12]</span> Up next, we will build and run our first container on Kubernetes using Go and kubectl.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('slide-stage');
+      const slides = Array.from(document.querySelectorAll('.slide-layer'))
+        .sort((a, b) => Number(a.dataset.slide) - Number(b.dataset.slide));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+      let currentStep = 0;
+
+      const slideCounter = document.getElementById('slide-counter');
+      const hudStatus = document.getElementById('hud-status');
+      const hudBar = document.getElementById('hud-bar');
+      const scriptDrawer = document.getElementById('script-drawer');
+      const bgFileInput = document.getElementById('bg-file-input');
+
+      // Guide Mascot Elements & Choreography Map
+      const guideMascot = document.getElementById('guide-mascot');
+      const mascotCallout = document.getElementById('mascot-callout');
+      let manualMascotOverride = null;
+
+      const slideQuotes = {
+        8: "Thanks for watching! Up next: building and running our first container on Kubernetes."
+      };
+      if (slides[8]) slides[8].setAttribute('aria-label', slideQuotes[8]);
+
+      // Choreographed appearances: [slideIndex]: { [stepIndex]: { show, side, pose, text } }
+      const mascotChoreography = {
+        0: {
+          0: { show: true, side: 'left', pose: 'wave', text: 'Welcome!' },
+          1: { show: true, side: 'left', pose: 'point', text: 'Cloud Native!' },
+          4: { show: true, side: 'left', pose: 'cheer', text: '3 Revolutions!' },
+          5: { show: false }
+        },
+        1: {
+          2: { show: true, side: 'right', pose: 'think', text: 'Full Circle!' },
+          6: { show: true, side: 'left', pose: 'point', text: 'CapEx → OpEx' }
+        },
+        2: {
+          2: { show: true, side: 'right', pose: 'point', text: 'C-A-M-S!' },
+          6: { show: false },
+          8: { show: true, side: 'left', pose: 'point', text: 'NoOps = Myth!' }
+        },
+        3: {
+          4: { show: true, side: 'right', pose: 'think', text: 'Heavy VMs!' },
+          5: { show: false },
+          9: { show: true, side: 'left', pose: 'cheer', text: '100× Smaller!' }
+        },
+        4: {
+          1: { show: true, side: 'left', pose: 'point', text: 'The Helmsman!' },
+          2: { show: false },
+          7: { show: true, side: 'right', pose: 'cheer', text: 'Any Cloud!' }
+        },
+        5: {
+          1: { show: true, side: 'right', pose: 'think', text: 'Stateful DBs!' },
+          2: { show: false },
+          6: { show: true, side: 'left', pose: 'point', text: 'Knative Bridge' }
+        },
+        6: {
+          1: { show: true, side: 'left', pose: 'point', text: '6 Core Traits!' },
+          2: { show: false },
+          7: { show: true, side: 'left', pose: 'cheer', text: 'Microservices!' }
+        },
+        7: {
+          2: { show: true, side: 'left', pose: 'point', text: 'Platform Team' },
+          3: { show: false },
+          5: { show: true, side: 'right', pose: 'cheer', text: 'All Engineers!' }
+        },
+        8: {
+          3: { show: true, side: 'right', pose: 'wave', text: 'Goodbye!' }
+        }
+      };
+
+      function updateMascot() {
+        const slidePlan = mascotChoreography[currentSlide] || {};
+        const cue = slidePlan[currentStep] || { show: false };
+
+        const shouldShow = manualMascotOverride !== null ? manualMascotOverride : Boolean(cue.show);
+
+        if (!shouldShow) {
+          guideMascot.classList.remove('visible');
+          return;
+        }
+
+        const side = cue.side || 'left';
+        const pose = cue.pose || 'wave';
+        const text = cue.text || '';
+
+        guideMascot.classList.toggle('pos-right', side === 'right');
+        guideMascot.setAttribute('data-pose', pose);
+
+        if (text) {
+          mascotCallout.textContent = text;
+          guideMascot.classList.add('has-callout');
+        } else {
+          guideMascot.classList.remove('has-callout');
+        }
+
+        guideMascot.classList.add('visible');
+      }
+
+      function toggleMascotManual() {
+        const currentlyVisible = guideMascot.classList.contains('visible');
+        manualMascotOverride = !currentlyVisible;
+        updateMascot();
+      }
+
+      // Restore cached background image if user previously uploaded it in browser
+      try {
+        const savedBg = localStorage.getItem('rvce_custom_bg');
+        if (savedBg) {
+          stage.style.backgroundImage = `url('${savedBg}')`;
+        }
+      } catch (e) {}
+
+      function getSteps(slideIndex) {
+        const s = slides[slideIndex];
+        if (!s) return [];
+        const stepNums = new Set();
+        s.querySelectorAll('.build-step').forEach((el) => {
+          stepNums.add(parseInt(el.dataset.step || '0', 10));
+        });
+        return Array.from(stepNums).sort((a, b) => a - b);
+      }
+
+      function render() {
+        slides.forEach((slide, idx) => {
+          slide.classList.remove('active', 'prev');
+          if (idx === currentSlide) slide.classList.add('active');
+          else if (idx < currentSlide) slide.classList.add('prev');
+
+          const stepNumbers = getSteps(idx);
+          const activeThreshold = stepNumbers[currentStep - 1] || 0;
+
+          slide.querySelectorAll('.build-step').forEach((stepEl) => {
+            const elStep = parseInt(stepEl.dataset.step || '0', 10);
+            if (idx === currentSlide) {
+              stepEl.classList.toggle('visible', currentStep > 0 && elStep <= activeThreshold);
+            } else if (idx < currentSlide) {
+              stepEl.classList.add('visible');
+            } else {
+              stepEl.classList.remove('visible');
+            }
+          });
+        });
+
+        const maxSteps = getSteps(currentSlide).length;
+        slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        hudStatus.textContent = `${currentSlide + 1}/${totalSlides} • Step ${currentStep}/${maxSteps}`;
+
+        document.querySelectorAll('.script-sec').forEach((sec) => {
+          const isCurrent = parseInt(sec.dataset.sec, 10) === currentSlide;
+          sec.style.background = isCurrent ? 'rgba(56, 189, 248, 0.1)' : 'transparent';
+          sec.style.borderRadius = isCurrent ? '10px' : '0';
+          sec.style.padding = isCurrent ? '12px' : '0 0 16px 0';
+        });
+
+        updateMascot();
+      }
+
+      function nextStep() {
+        manualMascotOverride = null;
+        const maxSteps = getSteps(currentSlide).length;
+        if (currentStep < maxSteps) {
+          currentStep++;
+          render();
+        } else if (currentSlide < totalSlides - 1) {
+          currentSlide++;
+          currentStep = 0;
+          render();
+        }
+      }
+
+      function prevStep() {
+        manualMascotOverride = null;
+        if (currentStep > 0) {
+          currentStep--;
+          render();
+        } else if (currentSlide > 0) {
+          currentSlide--;
+          currentStep = getSteps(currentSlide).length;
+          render();
+        }
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function toggleScript() {
+        scriptDrawer.classList.toggle('open');
+        const activeSec = document.querySelector(`.script-sec[data-sec="${currentSlide}"]`);
+        if (activeSec && scriptDrawer.classList.contains('open')) {
+          activeSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      function toggleHud() {
+        hudBar.classList.toggle('hidden-hud');
+      }
+
+      // Load normalpage-bg.png directly via file picker
+      bgFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          stage.style.backgroundImage = `url('${dataUrl}')`;
+          try {
+            localStorage.setItem('rvce_custom_bg', dataUrl);
+          } catch (err) {}
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btn-mascot').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMascotManual();
+      });
+
+      document.getElementById('btn-bg').addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgFileInput.click();
+      });
+
+      document.getElementById('btn-next').addEventListener('click', (e) => { e.stopPropagation(); nextStep(); });
+      document.getElementById('btn-prev').addEventListener('click', (e) => { e.stopPropagation(); prevStep(); });
+      document.getElementById('btn-fs').addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
+      document.getElementById('btn-script').addEventListener('click', (e) => { e.stopPropagation(); toggleScript(); });
+      document.getElementById('btn-close-script').addEventListener('click', toggleScript);
+      document.getElementById('btn-hide').addEventListener('click', (e) => { e.stopPropagation(); toggleHud(); });
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => {
+        const sections = Array.from(document.querySelectorAll('.script-sec'))
+          .map(s => s.innerText.replace(/STEP/g, '[NEXT ANIMATION]'))
+          .join('\n\n');
+        const ta = document.createElement('textarea');
+        ta.value = sections;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        const btn = document.getElementById('btn-copy-script');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy All'; }, 1800);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextStep();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevStep();
+        } else if (e.key.toLowerCase() === 'm') {
+          e.preventDefault();
+          toggleMascotManual();
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          toggleScript();
+        } else if (e.key.toLowerCase() === 'h') {
+          e.preventDefault();
+          toggleHud();
+        } else if (e.key.toLowerCase() === 'i') {
+          e.preventDefault();
+          bgFileInput.click();
+        }
+      });
+
+      stage.addEventListener('click', nextStep);
+
+      render();
+    })();
+  </script>
+</body>
+</html>

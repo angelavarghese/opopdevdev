@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Getting Kubernetes — Visual Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rv-navy: #0f2537;
+      --rv-blue: #1b4f72;
+      --rv-accent: #0077b6;
+      --rv-teal: #00a896;
+      --rv-amber: #e67e22;
+      --rv-purple: #6c5ce7;
+      --rv-red: #d63031;
+      --rv-ink: #1e293b;
+      --rv-muted: #64748b;
+      --code-bg: #0f172a;
+      --code-bar: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #111827;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--rv-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 16:9 Stage locked to your RVCE template */
+    #stage-wrapper {
+      width: 100vw;
+      height: 56.25vw;
+      max-height: 100vh;
+      max-width: 177.78vh;
+      position: relative;
+      background-color: #ffffff;
+      /* Place normalpage-bg.png in the same folder OR press [I] to load it */
+      background-image: url('./normalpage-bg.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* Safe zone clears top-left RVCE logo & top-right tagline */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 180px 54px 36px 54px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* Header Pill */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .chapter-badge {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--rv-navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    .slide-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--rv-navy);
+      letter-spacing: -0.4px;
+    }
+
+    /* Sequential Box-by-Box Reveal System */
+    .reveal-box {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .reveal-box.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Layout Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .outer-box {
+      background: var(--card-bg);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(15, 37, 55, 0.06);
+      position: relative;
+    }
+
+    .outer-box.compact {
+      padding: 11px 14px;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    .outer-box.navy-border { border-color: var(--rv-navy); }
+    .outer-box.blue-border { border-color: var(--rv-accent); }
+    .outer-box.teal-border { border-color: var(--rv-teal); }
+    .outer-box.amber-border { border-color: var(--rv-amber); }
+    .outer-box.purple-border { border-color: var(--rv-purple); }
+
+    .box-label {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--rv-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .inner-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .outer-box.compact .inner-box {
+      padding: 6px 10px;
+      gap: 9px;
+      flex: 0 0 auto;
+    }
+
+    /* Slide 1 distributes its 5 Control Plane & 3 Worker boxes evenly */
+    .slide[data-slide="1"] .outer-box {
+      padding: 12px 16px;
+      gap: 8px;
+    }
+
+    .slide[data-slide="1"] .outer-box.cp-box .inner-box {
+      padding: 8px 14px;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .slide[data-slide="1"] .outer-box.worker-box .inner-box {
+      padding: 14px 18px;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .slide[data-slide="1"] .outer-box.worker-box .item-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .slide[data-slide="1"] .outer-box.worker-box .item-sub {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .inner-box.highlight-blue { background: #eff6ff; border-color: #93c5fd; }
+    .inner-box.highlight-teal { background: #f0fdfa; border-color: #5eead4; }
+    .inner-box.highlight-amber { background: #fffbeb; border-color: #fcd34d; }
+    .inner-box.highlight-red { background: #fef2f2; border-color: #fca5a5; }
+    .inner-box.highlight-purple { background: #f5f3ff; border-color: #c4b5fd; }
+
+    .tag-pill {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--rv-navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-pill.teal { background: #ccfbf1; color: #0f766e; }
+    .tag-pill.blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-pill.amber { background: #fef3c7; color: #b45309; }
+    .tag-pill.red { background: #fee2e2; color: #b91c1c; }
+    .tag-pill.purple { background: #ede9fe; color: #5b21b6; }
+
+    .item-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--rv-navy);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .item-sub {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      color: var(--rv-muted);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .outer-box.compact .item-title {
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .outer-box.compact .item-sub {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .box-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .grid-3 .inner-box {
+      padding: 12px 15px;
+      gap: 12px;
+    }
+
+    .grid-3 .item-title {
+      font-size: 16px;
+    }
+
+    .grid-3 .item-sub {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .arch-flow-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(15, 37, 55, 0.05);
+    }
+
+    .flow-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .flow-arrow {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--rv-accent);
+    }
+
+    code.inline-code {
+      font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(15, 37, 55, 0.08);
+      color: var(--rv-navy);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Animated Presenter Mascot */
+    #guide-mascot {
+      position: absolute;
+      bottom: 58px;
+      right: 26px;
+      width: 124px;
+      height: 138px;
+      z-index: 40;
+      pointer-events: none;
+      transform: translateY(200px) scale(0.85);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  opacity 0.35s ease,
+                  left 0.5s ease,
+                  right 0.5s ease;
+    }
+
+    #guide-mascot.visible {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #guide-mascot.left-pos {
+      right: auto;
+      left: 26px;
+    }
+
+    .mascot-bob {
+      animation: floatBob 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    .mascot-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blinkEye 4.2s infinite;
+    }
+
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .mascot-arm-wave {
+      transform-box: view-box;
+      transform-origin: 88px 108px;
+      animation: waveArm 1.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveArm {
+      0% { transform: rotate(8deg); }
+      100% { transform: rotate(26deg); }
+    }
+
+    /* Slide-Specific Speech Bubble */
+    #mascot-bubble {
+      position: absolute;
+      top: 4px;
+      right: 128px;
+      width: max-content;
+      max-width: 245px;
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--rv-navy);
+      border: 2px solid var(--rv-navy);
+      border-left: 4px solid var(--rv-teal);
+      border-radius: 13px;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+      box-shadow: 0 10px 24px rgba(15, 37, 55, 0.16);
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #mascot-bubble::before,
+    #mascot-bubble::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    /* Tail pointing right toward mascot when mascot is in right corner */
+    #mascot-bubble::before {
+      right: -10px;
+      border-width: 6px 0 6px 10px;
+      border-color: transparent transparent transparent var(--rv-navy);
+    }
+
+    #mascot-bubble::after {
+      right: -7px;
+      top: 17px;
+      border-width: 5px 0 5px 8px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.97);
+    }
+
+    /* Flip bubble & tail when mascot is in left corner */
+    #guide-mascot.left-pos #mascot-bubble {
+      right: auto;
+      left: 128px;
+      border-left: 2px solid var(--rv-navy);
+      border-right: 4px solid var(--rv-teal);
+    }
+
+    #guide-mascot.left-pos #mascot-bubble::before {
+      right: auto;
+      left: -10px;
+      border-width: 6px 10px 6px 0;
+      border-color: transparent var(--rv-navy) transparent transparent;
+    }
+
+    #guide-mascot.left-pos #mascot-bubble::after {
+      right: auto;
+      left: -7px;
+      top: 17px;
+      border-width: 5px 8px 5px 0;
+      border-color: transparent rgba(255, 255, 255, 0.97) transparent transparent;
+    }
+
+    /* Bottom-Right Floating Control Pill */
+    #controls-pill {
+      position: fixed;
+      bottom: 16px;
+      right: 22px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      z-index: 100;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #controls-pill.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: 0 2px;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .ctrl-btn.primary {
+      background: rgba(0, 119, 182, 0.35);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: rgba(0, 119, 182, 0.55);
+      color: #ffffff;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    #step-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 0 4px;
+    }
+
+    /* Teleprompter / Narration Script Drawer */
+    #script-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 440px;
+      max-width: 92vw;
+      height: 100vh;
+      background: #0f172a;
+      color: #e2e8f0;
+      z-index: 200;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.6);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #334155;
+      user-select: text;
+    }
+
+    #script-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .script-block {
+      background: #1e293b;
+      border-left: 3px solid var(--rv-teal);
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    .script-block h4 {
+      color: #38bdf8;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .cue {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="file" id="bg-file-input" accept="image/*" style="display:none" />
+
+  <div id="stage-wrapper">
+
+    <!-- =========================================================
+         SLIDE 1: KUBERNETES CLUSTER ARCHITECTURE
+         ========================================================= -->
+    <section class="slide active" data-slide="1">
+      <div class="slide-header">
+        <span class="chapter-badge">Chapter 3</span>
+        <h1 class="slide-title">Kubernetes Cluster Architecture: Control Plane vs. Worker Nodes</h1>
+      </div>
+
+      <!-- Compact Figure 3-1 Flow Diagram -->
+      <div class="arch-flow-strip reveal-box" data-step="1" data-mascot="show-right">
+        <span class="flow-node" style="background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Users (API • CLI • UI)
+        </span>
+        <span class="flow-arrow">➔</span>
+        <span class="flow-node" style="background:#fef2f2; color:#b91c1c; border:1px solid #fca5a5;">
+          Control Plane (Cluster Brain)
+        </span>
+        <span class="flow-arrow">➔</span>
+        <span class="flow-node" style="background:#f0fdfa; color:#0f766e; border:1px solid #5eead4;">
+          Worker Nodes (Run Workloads)
+        </span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: Control Plane -->
+        <div class="outer-box compact cp-box navy-border reveal-box" data-step="2">
+          <div class="box-label">Control Plane <span class="tag-pill red">Cluster Brain</span></div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="3">
+            <span class="tag-pill red">API</span>
+            <div>
+              <div class="item-title"><code class="inline-code">kube-apiserver</code></div>
+              <div class="item-sub">Frontend server handling all cluster API requests</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="4">
+            <span class="tag-pill amber">DB</span>
+            <div>
+              <div class="item-title"><code class="inline-code">etcd</code></div>
+              <div class="item-sub">Key-value store holding all nodes &amp; cluster resources</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="5">
+            <span class="tag-pill blue">Place</span>
+            <div>
+              <div class="item-title"><code class="inline-code">kube-scheduler</code></div>
+              <div class="item-sub">Decides which node runs each newly created Pod</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="6">
+            <span class="tag-pill blue">Sync</span>
+            <div>
+              <div class="item-title"><code class="inline-code">kube-controller-manager</code></div>
+              <div class="item-sub">Runs resource controllers such as Deployments</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="7">
+            <span class="tag-pill">Cloud</span>
+            <div>
+              <div class="item-title"><code class="inline-code">cloud-controller-manager</code></div>
+              <div class="item-sub">Manages cloud load balancers &amp; disk volumes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Worker Nodes -->
+        <div class="outer-box compact worker-box teal-border reveal-box" data-step="8">
+          <div class="box-label">Worker Nodes <span class="tag-pill teal">Run Workloads</span></div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="9">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">kubelet</code> <span class="tag-pill teal" style="margin-left:6px;">Node Agent</span></div>
+              <div class="item-sub">Drives the container runtime to start scheduled Pods and continuously monitors their status</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="10">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">kube-proxy</code> <span class="tag-pill blue" style="margin-left:6px;">Networking</span></div>
+              <div class="item-sub">Handles networking magic routing traffic between Pods across nodes and out to the internet</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-purple reveal-box" data-step="11">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <div>
+              <div class="item-title">Container Runtime <span class="tag-pill purple" style="margin-left:6px;">Execution</span></div>
+              <div class="item-sub">Starts, stops, and connects containers via <code class="inline-code">containerd</code>, <code class="inline-code">CRI-O</code>, or Docker</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2: HIGH AVAILABILITY & FAILURE RESILIENCE
+         ========================================================= -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <span class="chapter-badge">Resilience</span>
+        <h1 class="slide-title">High Availability &amp; Failure Resilience</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: Control Plane HA & Quorum -->
+        <div class="outer-box navy-border reveal-box" data-step="12" data-mascot="show-left">
+          <div class="box-label">Control Plane HA &amp; Quorum <span class="tag-pill blue">Min 3 Nodes</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="13">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <div>
+              <div class="item-title">Multiple Control Plane Nodes</div>
+              <div class="item-sub">Cluster keeps operating cleanly through individual node reboots, crashes, and network partitions</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="14">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">etcd</code> Replication &amp; Quorum (&gt;50%)</div>
+              <div class="item-sub">Survives node loss while &gt;50% of replicas remain; workable production minimum is 3 control plane nodes</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="15">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <div class="item-title">If the Control Plane Goes Down</div>
+              <div class="item-sub">Existing Pods keep running for a while, but no new deployments or resource controllers can execute</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Worker Node Failure & Multi-Zone Spread -->
+        <div class="outer-box teal-border reveal-box" data-step="16">
+          <div class="box-label">Worker Failure &amp; Multi-Zone <span class="tag-pill teal">Self-Healing</span></div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="17">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <div>
+              <div class="item-title">Automatic Pod Rescheduling</div>
+              <div class="item-sub">When apps run &gt;1 replica, Kubernetes detects failed worker nodes and reschedules Pods onto healthy ones</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="18">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <div>
+              <div class="item-title">Multi-Zone Node Distribution (2–3 AZs)</div>
+              <div class="item-sub">Distribute worker nodes across 2–3 cloud Availability Zones so losing an entire datacenter stays non-fatal</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="19">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <div>
+              <div class="item-title">"Trust, But Verify" Resilience Testing</div>
+              <div class="item-sub">Verify HA during maintenance windows by rebooting worker/control nodes or using Netflix Chaos Monkey</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3: BUY VS. BUILD — HIDDEN COSTS OF SELF-HOSTING
+         ========================================================= -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <span class="chapter-badge">Buy vs. Build</span>
+        <h1 class="slide-title">The Hidden Costs of Self-Hosting Kubernetes</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: Production Readiness Checklist -->
+        <div class="outer-box amber-border reveal-box" data-step="20" data-mascot="show-right">
+          <div class="box-label">Production Readiness Checklist <span class="tag-pill red">Day-2 Ops</span></div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="21">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>
+              <div class="item-title">HA Setup, TLS Encryption &amp; RBAC</div>
+              <div class="item-sub">Trusted cert rotation, least-privilege RBAC, container security defaults &amp; authenticated <code class="inline-code">etcd</code> / API</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="22">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <div>
+              <div class="item-title">CNCF Conformance &amp; OS Patching</div>
+              <div class="item-sub">Verify CNCF conformance standards and keep nodes config-managed with regular OS &amp; kernel security patches</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="23">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <div>
+              <div class="item-title">Backups, 24/7 Alerting &amp; Upgrades</div>
+              <div class="item-sub"><code class="inline-code">etcd</code> &amp; persistent volume restore drills, paging alerts, policy enforcement &amp; continuous K8s upgrades</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Engineering & Operations Overhead -->
+        <div class="outer-box navy-border reveal-box" data-step="24">
+          <div class="box-label">Engineering &amp; Operations Overhead <span class="tag-pill amber">Reality Check</span></div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="25">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <div class="item-title">Point-and-Click Installers Fall Short</div>
+              <div class="item-sub">"Zero-effort" installers only solve easy Day-1 setup problems while ignoring hard Day-2 operations</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="26">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <div>
+              <div class="item-title"><em>Kubernetes the Hard Way</em></div>
+              <div class="item-sub">Kelsey Hightower's tutorial illustrates how many complex moving parts run under the hood</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="27">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div>
+              <div class="item-title">Startups vs. Large Enterprises</div>
+              <div class="item-sub">Large orgs can fund dedicated cluster ops teams; for startups and SMBs, self-hosting overhead is prohibitive</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: RUN LESS SOFTWARE & VENDOR LOCK-IN REALITY
+         ========================================================= -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <span class="chapter-badge">Strategy</span>
+        <h1 class="slide-title">"Run Less Software" &amp; Vendor Lock-In Reality</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: Run Less Software -->
+        <div class="outer-box teal-border reveal-box" data-step="28" data-mascot="show-left">
+          <div class="box-label">Run Less Software (Rich Archbold) <span class="tag-pill teal">3 Pillars</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="29">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+            <div>
+              <div class="item-title">1. Choose Standard ("Boring") Technology</div>
+              <div class="item-sub">Pick mature, widely supported Kubernetes stacks instead of taking on bleeding-edge operational risk</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="30">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title">2. Outsource Undifferentiated Heavy Lifting</div>
+              <div class="item-sub">Cluster setup, patching, securing, and upgrades cost money instead of making your business money</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="31">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div>
+              <div class="item-title">3. Create Enduring Competitive Advantage</div>
+              <div class="item-sub">Focus engineering talent and budget directly on core business workloads, not cluster plumbing</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Vendor Lock-In Reality -->
+        <div class="outer-box blue-border reveal-box" data-step="32">
+          <div class="box-label">The Truth About Vendor Lock-In <span class="tag-pill blue">Portability</span></div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="33">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <div>
+              <div class="item-title">Standard K8s APIs Stay Portable</div>
+              <div class="item-sub">Apps built for a managed provider like GKE run on any certified Kubernetes cluster with minor tweaks</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="34">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            <div>
+              <div class="item-title">Self-Hosting Creates <em>More</em> Lock-In</div>
+              <div class="item-sub">Custom VM, VPC, and cloud provisioning scripts tie your setup tightly to one cloud vendor's API</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="35">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <div>
+              <div class="item-title">Target Kubernetes, Not Raw Infrastructure</div>
+              <div class="item-sub">Design automation around standard Kubernetes manifests so deployments stay portable across clouds or bare metal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: MANAGED KUBERNETES SERVICES
+         ========================================================= -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <span class="chapter-badge">Managed Cloud</span>
+        <h1 class="slide-title">Managed Kubernetes Services: GKE, EKS, AKS &amp; More</h1>
+      </div>
+
+      <div class="grid-4" style="align-items: start; padding-top: 12px;">
+        <!-- Card 1: GKE -->
+        <div class="outer-box compact teal-border reveal-box" data-step="36" data-mascot="show-right">
+          <div class="box-label">Google GKE <span class="tag-pill teal">GCP</span></div>
+          <div class="inner-box highlight-teal">
+            <div>
+              <div class="item-title">Originators of K8s</div>
+              <div class="item-sub">Multizone HA, auto-patching, Cluster Autoscaling &amp; <code class="inline-code">gcloud</code>/Terraform</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="37">
+            <div>
+              <div class="item-title">GKE Autopilot</div>
+              <div class="item-sub">Abstracts worker VMs completely; pay per Pod CPU &amp; memory</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Amazon EKS -->
+        <div class="outer-box compact amber-border reveal-box" data-step="38">
+          <div class="box-label">Amazon EKS <span class="tag-pill amber">AWS</span></div>
+          <div class="inner-box highlight-amber">
+            <div>
+              <div class="item-title">Deep AWS Integration</div>
+              <div class="item-sub">Managed control plane with EC2 workers, IAM, VPC &amp; <code class="inline-code">eksctl</code> / Terraform</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="39">
+            <div>
+              <div class="item-title">Configurable Add-Ons</div>
+              <div class="item-sub">CloudWatch logging &amp; cluster autoscaling configured separately</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Azure AKS -->
+        <div class="outer-box compact blue-border reveal-box" data-step="40">
+          <div class="box-label">Azure AKS <span class="tag-pill blue">Microsoft</span></div>
+          <div class="inner-box highlight-blue">
+            <div>
+              <div class="item-title">Latest K8s Versions First</div>
+              <div class="item-sub">Early version rollouts via Portal, <code class="inline-code">az</code> CLI, or Terraform</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-teal reveal-box" data-step="41">
+            <div>
+              <div class="item-title">Free Control Plane</div>
+              <div class="item-sub">Billed only for worker nodes; supports cluster autoscaling</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: IBM & DigitalOcean -->
+        <div class="outer-box compact navy-border reveal-box" data-step="42">
+          <div class="box-label">IBM &amp; DO <span class="tag-pill">Dev Cloud</span></div>
+          <div class="inner-box">
+            <div>
+              <div class="item-title">IBM Cloud K8s Service</div>
+              <div class="item-sub">Straightforward vanilla Kubernetes clusters for IBM Cloud</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="43">
+            <div>
+              <div class="item-title">DigitalOcean K8s</div>
+              <div class="item-sub">Developer-friendly docs &amp; free managed control plane nodes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6: SELF-HOSTING KUBERNETES INSTALLER TOOLS
+         ========================================================= -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <span class="chapter-badge">Self-Hosted Tools</span>
+        <h1 class="slide-title">Self-Hosting Kubernetes Installer Tools</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: kubeadm & kops -->
+        <div class="outer-box navy-border reveal-box" data-step="44" data-mascot="show-left">
+          <div class="box-label">Core &amp; Cloud Installers <span class="tag-pill blue">CLI Tools</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="45">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">kubeadm</code> <span class="tag-pill blue" style="margin-left:6px;">Official Bootstrapper</span></div>
+              <div class="item-sub">Part of the official Kubernetes distribution for installing and maintaining clusters by best practices on existing bare-metal or cloud VMs—used internally by many other tools</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="46">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">kops</code> <span class="tag-pill teal" style="margin-left:6px;">Declarative HA CLI</span></div>
+              <div class="item-sub">Mature CLI under the Kubernetes project that provisions cloud resources, scales clusters, resizes nodes, and performs upgrades for HA deployments (strongest on AWS; expanding to GCP, Azure &amp; DO)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Kubespray, RKE, Puppet -->
+        <div class="outer-box amber-border reveal-box" data-step="47">
+          <div class="box-label">Automation &amp; Config-Managed <span class="tag-pill amber">Playbooks</span></div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="48">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">Kubespray</code> (formerly Kargo)</div>
+              <div class="item-sub">Uses Ansible Playbooks to deploy production-ready HA clusters on existing bare-metal, on-prem &amp; private clouds</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="49">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <div>
+              <div class="item-title"><code class="inline-code">RKE</code> (Rancher Kubernetes Engine)</div>
+              <div class="item-sub">Simple, fast installer supporting HA control planes on existing nodes (requires Docker pre-installed)</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-purple reveal-box" data-step="50">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <div>
+              <div class="item-title">Puppet Kubernetes Module</div>
+              <div class="item-sub">Officially supported configuration management module for HA control planes and <code class="inline-code">etcd</code> clusters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7: BARE-METAL & MULTICLOUD CONTROL PLANES
+         ========================================================= -->
+    <section class="slide" data-slide="7">
+      <div class="slide-header">
+        <span class="chapter-badge">Hybrid &amp; On-Prem</span>
+        <h1 class="slide-title">On-Prem Bare-Metal &amp; Multicloud Control Planes</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: Bare-Metal & On-Prem -->
+        <div class="outer-box navy-border reveal-box" data-step="51" data-mascot="show-right">
+          <div class="box-label">Bare-Metal &amp; On-Premise K8s <span class="tag-pill blue">In-House</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="52">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <div>
+              <div class="item-title">Cloud Native ≠ Public Cloud <span class="tag-pill blue" style="margin-left:6px;">Anywhere</span></div>
+              <div class="item-sub">Same container &amp; Kubernetes workflows apply cleanly to colocated servers and on-premise datacenters without outsourcing to AWS or Azure</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="53">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            <div>
+              <div class="item-title">Private VM Clouds &amp; Raspberry Pi Clusters <span class="tag-pill teal" style="margin-left:6px;">Hardware</span></div>
+              <div class="item-sub">Run private clouds of VMs on local hardware—or build an inexpensive learning cluster on a stack of Raspberry Pis</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Multicloud Platforms -->
+        <div class="outer-box purple-border reveal-box" data-step="54">
+          <div class="box-label">Multicloud &amp; Hybrid Platforms <span class="tag-pill purple">Unified</span></div>
+
+          <div class="inner-box highlight-purple reveal-box" data-step="55">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+            <div>
+              <div class="item-title">VMware Tanzu Mission Control</div>
+              <div class="item-sub">Centrally manage, build, deploy, and monitor multiple Kubernetes clusters across public clouds and on-prem</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="56">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <div>
+              <div class="item-title">Red Hat OpenShift (Full PaaS)</div>
+              <div class="item-sub">Full SDLC platform (CI/CD, builds, test runner, monitoring) spanning bare-metal, VMs, private &amp; public clouds</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="57">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title">Google Anthos</div>
+              <div class="item-sub">Unified workload management across GKE, AWS &amp; on-prem, hooked into Google Cloud registry &amp; networking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 8: CLUSTERLESS CONTAINER SERVICES
+         ========================================================= -->
+    <section class="slide" data-slide="8">
+      <div class="slide-header">
+        <span class="chapter-badge">Clusterless</span>
+        <h1 class="slide-title">Clusterless Container Services (Serverless Containers)</h1>
+      </div>
+
+      <div class="grid-3">
+        <!-- Card 1: AWS Fargate -->
+        <div class="outer-box amber-border reveal-box" data-step="58" data-mascot="show-left">
+          <div class="box-label">AWS Fargate <span class="tag-pill amber">AWS</span></div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="59">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <div>
+              <div class="item-title">How It Works</div>
+              <div class="item-sub">Define a task (container image, CPU, memory) and launch—no EC2 nodes or control plane to provision</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="60">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <div class="item-title">Billing &amp; Scaling Model</div>
+              <div class="item-sub">Per-second billing based strictly on the CPU and memory resources each running task consumes</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="61">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <div>
+              <div class="item-title">Best Use Cases &amp; Fit</div>
+              <div class="item-sub">Self-contained compute tasks, batch data crunching &amp; short-lived build containers without node overhead</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Azure Container Instances (ACI) -->
+        <div class="outer-box blue-border reveal-box" data-step="62">
+          <div class="box-label">Azure Container Instances <span class="tag-pill blue">ACI</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="63">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div>
+              <div class="item-title">How It Works</div>
+              <div class="item-sub">Server-free container execution on demand without maintaining idle nodes or <code class="inline-code">kubectl</code> access</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="64">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div>
+              <div class="item-title">Billing &amp; Scaling Model</div>
+              <div class="item-sub">Instant elastic burst capacity—AKS clusters can spin up temporary extra Pods inside ACI during traffic spikes</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="65">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+            <div>
+              <div class="item-title">Best Use Cases &amp; Integrations</div>
+              <div class="item-sub">Ad-hoc batch jobs plus Azure Event Grid, Azure Functions &amp; Power Automate event-driven workflows</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Google Cloud Run -->
+        <div class="outer-box teal-border reveal-box" data-step="66">
+          <div class="box-label">Google Cloud Run <span class="tag-pill teal">GCP</span></div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="67">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title">How It Works</div>
+              <div class="item-sub">Container-as-a-Service hiding all servers—publish an image and Cloud Run runs it on demand</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="68">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <div class="item-title">Billing &amp; Scaling Model</div>
+              <div class="item-sub">Scales automatically per request/event with a 5-minute default timeout (extendable up to 60 minutes)</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="69">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <div>
+              <div class="item-title">Best Use Cases &amp; Integrations</div>
+              <div class="item-sub">Stateless web APIs and event handlers triggered by incoming HTTP requests or Google Cloud Pub/Sub messages</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="9">
+      <div class="outer-box navy-border reveal-box" data-step="70" data-mascot="show-right"
+           style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+          <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
+            <circle cx="24" cy="24" r="23" fill="#00a896" />
+            <path d="M13 24.5 20.5 32 35 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
+        </div>
+        <p style="font-size: 16px; font-weight: 600; color: #475569;">Understand cluster operations and choose the right way to run Kubernetes.</p>
+        <div class="inner-box highlight-blue reveal-box" data-step="71" style="width: 100%; justify-content: center;">
+          <span class="tag-pill blue">Q&amp;A</span>
+          <div>
+            <div class="item-title">Questions &amp; Discussion</div>
+            <div class="item-sub">Open floor for architecture, workflow, or implementation questions.</div>
+          </div>
+        </div>
+        <div class="inner-box highlight-teal reveal-box" data-step="72" style="width: 100%; justify-content: center;">
+          <span class="tag-pill teal">UP NEXT</span>
+          <div>
+            <div class="item-title">Working with Kubernetes Objects: Pods, Deployments &amp; Services</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ANIMATED PRESENTER FIGURE (CHIBI FLAT-VECTOR + SPEECH BUBBLE)
+         ========================================================= -->
+    <div id="guide-mascot">
+      <div id="mascot-bubble"></div>
+      <svg class="mascot-bob" viewBox="0 0 140 156" width="124" height="138">
+        <!-- Soft drop shadow -->
+        <ellipse cx="66" cy="148" rx="30" ry="5" fill="rgba(15, 37, 55, 0.16)" />
+
+        <!-- Waving Arm (anchored at outer right shoulder joint, waves beside body) -->
+        <g class="mascot-arm-wave">
+          <path d="M85 103 C93 101, 101 95, 107 84 C109 80, 115 83, 113 88 C107 101, 98 111, 88 113 C83 113, 82 105, 85 103 Z" fill="#0f2537" />
+          <circle cx="112" cy="80.5" r="6" fill="#f6c7a6" />
+          <ellipse cx="107" cy="79" rx="2.3" ry="3.6" transform="rotate(-25 107 79)" fill="#f6c7a6" />
+        </g>
+
+        <!-- Navy Suit Blazer Torso -->
+        <path d="M42 144 C42 114, 48 103, 66 103 C84 103, 90 114, 90 144 Z" fill="#0f2537" />
+        <!-- White Shirt & Teal Tie -->
+        <polygon points="56,103 76,103 66,127" fill="#ffffff" />
+        <polygon points="63,104 69,104 68,110 64,110" fill="#00a896" />
+        <polygon points="64,110 68,110 69.5,126 66,130 62.5,126" fill="#00a896" />
+        <!-- Blazer Lapel Accents -->
+        <path d="M56 103 L52 115 L58 118 L65 129" fill="none" stroke="#1e3a52" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M76 103 L80 115 L74 118 L67 129" fill="none" stroke="#1e3a52" stroke-width="1.4" stroke-linejoin="round" />
+
+        <!-- Resting Opposite Arm (neatly tucked on left side) -->
+        <path d="M43 106 C36 108, 34 120, 36 135 C37 139, 43 139, 45 135 L46 112 Z" fill="#0f2537" />
+        <path d="M45 113 L44 134" stroke="#1e3a52" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="40.5" cy="138" r="5.2" fill="#f6c7a6" />
+
+        <!-- Neck -->
+        <rect x="60" y="90" width="12" height="16" rx="6" fill="#eab38f" />
+
+        <!-- Back Hair Volume -->
+        <path d="M36 68 C35 34, 97 34, 96 68 L94 76 L38 76 Z" fill="#1e293b" />
+
+        <!-- Ears -->
+        <circle cx="38.5" cy="69" r="5" fill="#f6c7a6" />
+        <circle cx="93.5" cy="69" r="5" fill="#f6c7a6" />
+
+        <!-- Rounded Head -->
+        <ellipse cx="66" cy="66" rx="27" ry="26" fill="#f6c7a6" />
+        <ellipse cx="47" cy="75" rx="4.2" ry="2.4" fill="rgba(244, 114, 100, 0.28)" />
+        <ellipse cx="85" cy="75" rx="4.2" ry="2.4" fill="rgba(244, 114, 100, 0.28)" />
+
+        <!-- Styled Dark Hair with Soft Fringe -->
+        <path d="M37 64
+                 C37 36, 54 27, 68 29
+                 C83 31, 95 43, 95 64
+                 C92 54, 86 48, 79 47
+                 C73 53, 63 54, 54 48
+                 C47 51, 41 56, 37 64 Z" fill="#1e293b" />
+        <path d="M54 48 Q64 56 75 48" fill="#1e293b" />
+        <path d="M49 36 Q66 30 82 37" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Eyebrows -->
+        <path d="M50 56.5 Q55.5 54.5 60.5 56.5" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round" />
+        <path d="M71.5 56.5 Q76.5 54.5 82 56.5" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round" />
+
+        <!-- Friendly Eyes with Blink Animation -->
+        <g class="mascot-eye">
+          <ellipse cx="55.5" cy="67.5" rx="2.7" ry="3.2" fill="#0f2537" />
+          <circle cx="56.4" cy="66.3" r="0.9" fill="#ffffff" />
+        </g>
+        <g class="mascot-eye">
+          <ellipse cx="76.5" cy="67.5" rx="2.7" ry="3.2" fill="#0f2537" />
+          <circle cx="77.4" cy="66.3" r="0.9" fill="#ffffff" />
+        </g>
+
+        <!-- Glasses -->
+        <rect x="46.5" y="60.5" width="17.5" height="13" rx="4.5" fill="rgba(255,255,255,0.26)" stroke="#0f2537" stroke-width="2" />
+        <rect x="68" y="60.5" width="17.5" height="13" rx="4.5" fill="rgba(255,255,255,0.26)" stroke="#0f2537" stroke-width="2" />
+        <path d="M64 66.5 Q66 65 68 66.5" fill="none" stroke="#0f2537" stroke-width="2" stroke-linecap="round" />
+        <line x1="39.5" y1="65.5" x2="46.5" y2="65.5" stroke="#0f2537" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="85.5" y1="65.5" x2="92.5" y2="65.5" stroke="#0f2537" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Friendly Smile -->
+        <path d="M58.5 79.5 Q66 86 73.5 79.5" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Bottom-Right Floating Control Bar -->
+  <div id="controls-pill">
+    <button class="ctrl-btn" id="btn-prev" title="Previous Step"><kbd>←</kbd></button>
+    <span id="step-counter">--/-- • --/--</span>
+    <button class="ctrl-btn primary" id="btn-next" title="Next Step">Next <kbd>Space</kbd></button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" id="btn-mascot">Mascot <kbd>M</kbd></button>
+    <button class="ctrl-btn" id="btn-bg">BG <kbd>I</kbd></button>
+    <button class="ctrl-btn" id="btn-script">Script <kbd>S</kbd></button>
+    <button class="ctrl-btn" id="btn-fs">Full <kbd>F</kbd></button>
+    <button class="ctrl-btn" id="btn-hide">Hide <kbd>H</kbd></button>
+  </div>
+
+  <!-- Teleprompter Script Drawer -->
+  <aside id="script-drawer">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:14px; color:#fff;">Chapter 3 Voiceover Script (~9 Mins)</strong>
+        <div style="font-size:11px; color:#94a3b8;">Strictly grounded in Chapter 3 PDF • Press [S] to close</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="ctrl-btn primary" id="btn-copy-script">Copy All</button>
+        <button class="ctrl-btn" id="btn-close-script">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="script-content">
+      <div class="script-block">
+        <h4>Slide 1 — Cluster Architecture (0:00 – 1:15)</h4>
+        <p>Welcome to Chapter 3: Getting Kubernetes. In Chapter 2, we ran a single Pod locally. Now let's ask the big production question: how should you actually get and run Kubernetes? Before deciding between buying a managed service or building it yourself, let's look at how a cluster works.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 1]</span> Users interact via the API, CLI, or UI with the cluster's brain—the Control Plane—which coordinates Worker Nodes that run your workloads. <span class="cue">[STEP 2]</span> Inside the Control Plane, <span class="cue">[STEP 3]</span> <code>kube-apiserver</code> serves as the frontend handling every API request. <span class="cue">[STEP 4]</span> <code>etcd</code> is the database storing all nodes and cluster resources. <span class="cue">[STEP 5]</span> <code>kube-scheduler</code> decides which node runs newly created Pods. <span class="cue">[STEP 6]</span> <code>kube-controller-manager</code> runs resource controllers like Deployments, and <span class="cue">[STEP 7]</span> <code>cloud-controller-manager</code> manages cloud resources such as load balancers and disk volumes.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 8]</span> On each Worker Node, <span class="cue">[STEP 9]</span> <code>kubelet</code> drives the container runtime to start scheduled workloads and monitor their status. <span class="cue">[STEP 10]</span> <code>kube-proxy</code> handles the networking magic routing traffic between Pods and the internet, and <span class="cue">[STEP 11]</span> the Container Runtime—such as <code>containerd</code>, <code>CRI-O</code>, or Docker—actually starts and stops containers.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 2 — High Availability &amp; Resilience (1:15 – 2:25)</h4>
+        <p><span class="cue">[STEP 12]</span> A production cluster must be highly available so a single node failure never breaks your operations. <span class="cue">[STEP 13]</span> Running multiple control plane nodes protects against node crashes and network partitions. <span class="cue">[STEP 14]</span> Because <code>etcd</code> replicates across nodes and requires a quorum of over half its replicas, the workable production minimum is three control plane nodes. <span class="cue">[STEP 15]</span> Remember: if all control plane nodes go down, existing Pods keep running for a while, but you cannot deploy containers or run Deployment controllers.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 16]</span> On the worker side, <span class="cue">[STEP 17]</span> losing a single worker node shouldn't hurt apps with multiple replicas—Kubernetes automatically reschedules those Pods onto healthy nodes. <span class="cue">[STEP 18]</span> To survive an entire datacenter outage, distribute worker nodes across two or three cloud Availability Zones. <span class="cue">[STEP 19]</span> Finally, follow "trust, but verify": test resilience during maintenance windows by rebooting nodes or using automated tools like Netflix's Chaos Monkey.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 3 — Hidden Costs of Self-Hosting (2:25 – 3:35)</h4>
+        <p><span class="cue">[STEP 20]</span> Setting up a basic Kubernetes cluster is easy—making it production-ready is a huge leap. <span class="cue">[STEP 21]</span> You must engineer HA for both control plane and workers, enforce TLS encryption and trusted certificates, lock down RBAC permissions, and authenticate access to <code>etcd</code> and the API. <span class="cue">[STEP 22]</span> You need CNCF conformance checks, config-managed nodes, and regular OS and kernel security patches. <span class="cue">[STEP 23]</span> Plus, you need tested backups and restores for <code>etcd</code> and persistent storage, 24/7 monitoring and paging alerts, and continuous Kubernetes upgrades.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 24]</span> What about tooling? <span class="cue">[STEP 25]</span> Most "zero-effort" point-and-click installers only solve the easy initial setup problems and ignore hard Day-2 operations. <span class="cue">[STEP 26]</span> Kelsey Hightower's <em>Kubernetes the Hard Way</em> is a great learning exercise precisely because it reveals how many moving parts exist under the hood. <span class="cue">[STEP 27]</span> While a large enterprise can fund a dedicated cluster ops team, for startups and mid-sized teams that administration overhead is prohibitive.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 4 — Run Less Software &amp; Vendor Lock-In (3:35 – 4:45)</h4>
+        <p><span class="cue">[STEP 28]</span> That brings us to Rich Archbold's "Run Less Software" philosophy. <span class="cue">[STEP 29]</span> First, choose standard, "boring," proven technology—Kubernetes itself is the safe, well-supported bet. <span class="cue">[STEP 30]</span> Second, outsource undifferentiated heavy lifting: installing, patching, securing, and upgrading clusters costs money instead of making money. <span class="cue">[STEP 31]</span> Third, use those freed-up engineers to create enduring competitive advantage for your business.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 32]</span> Wait—doesn't a managed service cause vendor lock-in? <span class="cue">[STEP 33]</span> Actually, it's the opposite. Because Kubernetes is a standard certified platform, apps built for GKE run on any other certified provider with only minor tweaks. <span class="cue">[STEP 34]</span> Self-hosting creates <em>more</em> lock-in because provisioning cloud VMs, VPCs, and storage ties your automation directly to one cloud's API. <span class="cue">[STEP 35]</span> As long as you target Kubernetes manifests rather than raw infrastructure APIs, you remain portable across clouds and bare metal.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 5 — Managed Kubernetes Services (4:45 – 6:00)</h4>
+        <p><span class="cue">[STEP 36]</span> Let's compare the major managed services. First, Google Kubernetes Engine (GKE), built by the originators of Kubernetes, integrates tightly with GCP via the console, <code>gcloud</code>, or Terraform, offering multizone HA, auto-patching, and Cluster Autoscaling. <span class="cue">[STEP 37]</span> Its Autopilot tier goes even further—abstracting away worker node VMs so you only pay for the CPU and memory your Pods request.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 38]</span> Amazon EKS is the most popular public cloud option for teams already on AWS, connecting managed control planes to EC2 workers via <code>eksctl</code> or Terraform, <span class="cue">[STEP 39]</span> though CloudWatch logging and autoscaling require extra setup. <span class="cue">[STEP 40]</span> Microsoft's Azure AKS often rolls out newer Kubernetes versions before competitors, <span class="cue">[STEP 41]</span> charges nothing for the control plane, and supports cluster autoscaling. <span class="cue">[STEP 42]</span> Finally, IBM Cloud Kubernetes Service offers straightforward vanilla clusters, and <span class="cue">[STEP 43]</span> DigitalOcean Kubernetes pairs great developer docs with a free managed control plane.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 6 — Self-Hosting Installer Tools (6:00 – 7:05)</h4>
+        <p><span class="cue">[STEP 44]</span> If you truly have special requirements that prevent using a managed service, don't build from scratch—use mature open-source installers. <span class="cue">[STEP 45]</span> <code>kubeadm</code> is the official Kubernetes tool for bootstrapping best-practice clusters on existing bare-metal or cloud VMs, and many other tools rely on it internally. <span class="cue">[STEP 46]</span> <code>kops</code> is a mature declarative CLI for provisioning, scaling, resizing, and upgrading HA clusters—widely used on AWS and expanding to GCP, Azure, and DigitalOcean.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 47]</span> On the automation side, <span class="cue">[STEP 48]</span> <code>Kubespray</code> (formerly Kargo) uses Ansible Playbooks to deploy production HA clusters, especially on-premise and on bare metal. <span class="cue">[STEP 49]</span> Rancher Kubernetes Engine (<code>RKE</code>) offers a fast HA control plane installer if Docker is already installed on your nodes, and <span class="cue">[STEP 50]</span> the official Puppet Kubernetes Module configures HA control planes and <code>etcd</code> via configuration management.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 7 — Bare-Metal &amp; Multicloud Platforms (7:05 – 8:00)</h4>
+        <p><span class="cue">[STEP 51]</span> Remember that being cloud native doesn't require public cloud. <span class="cue">[STEP 52]</span> Everything we've discussed applies equally to colocated servers and on-premise datacenters. <span class="cue">[STEP 53]</span> You can run private VM clouds on-prem—or even learn on a budget Raspberry Pi stack, as shown in Figure 3-2.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 54]</span> For large organizations spanning public clouds and on-prem infrastructure, multicloud platforms unify operations. <span class="cue">[STEP 55]</span> VMware Tanzu Mission Control centrally manages clusters wherever they run. <span class="cue">[STEP 56]</span> Red Hat OpenShift provides a full Platform-as-a-Service with CI/CD, builds, testing, and orchestration across bare-metal, VMs, and clouds. <span class="cue">[STEP 57]</span> Google Anthos similarly manages workloads across GKE, AWS, and on-prem while connecting to Google Cloud's registry and networking. Still, small and mid-sized teams shouldn't take on multicloud complexity prematurely.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 8 — Clusterless Container Services (8:00 – 9:00)</h4>
+        <p>Want even less overhead than managed Kubernetes? Look at clusterless container services—there is still a cluster under the hood, but you never manage nodes or run <code>kubectl</code>.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 58]</span> First, AWS Fargate is like EC2 for containers. <span class="cue">[STEP 59]</span> You define a task with your container image, CPU, and memory and launch it—without provisioning EC2 nodes. <span class="cue">[STEP 60]</span> Pricing is per second based on consumed CPU and memory, making it ideal <span class="cue">[STEP 61]</span> for self-contained compute, batch data crunching, and short-lived build containers.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 62]</span> Second, Azure Container Instances (ACI) offers <span class="cue">[STEP 63]</span> server-free container execution on demand. <span class="cue">[STEP 64]</span> Better yet, AKS clusters can burst temporary extra Pods into ACI to handle traffic spikes, <span class="cue">[STEP 65]</span> and ACI integrates with Azure Event Grid, Azure Functions, and Power Automate for ad-hoc batch and event workflows.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 66]</span> Third, Google Cloud Run <span class="cue">[STEP 67]</span> hides all server infrastructure as a Container-as-a-Service offering: just publish an image. <span class="cue">[STEP 68]</span> Launched containers scale automatically with a 5-minute default timeout, extendable up to 60 minutes, and <span class="cue">[STEP 69]</span> trigger directly from incoming HTTP web requests or Cloud Pub/Sub messages.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 9 — Closing &amp; Q&amp;A</h4>
+        <p><span class="cue">[STEP 70]</span> Thank you for exploring cluster architecture, high availability, and the options for running Kubernetes.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 71]</span> The floor is open for questions about architecture, workflow, or implementation.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 72]</span> Up next, we will work with Kubernetes objects, including Pods, Deployments, and Services.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const allBoxes = Array.from(document.querySelectorAll('.reveal-box'))
+        .sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
+
+      const maxStep = allBoxes.length;
+      let currentStep = 0;
+      let manualMascotOverride = null;
+
+      const stage = document.getElementById('stage-wrapper');
+      const counter = document.getElementById('step-counter');
+      const mascot = document.getElementById('guide-mascot');
+      const mascotBubble = document.getElementById('mascot-bubble');
+      const controls = document.getElementById('controls-pill');
+      const drawer = document.getElementById('script-drawer');
+      const fileInput = document.getElementById('bg-file-input');
+
+      const slideQuotes = {
+        1: 'Control Plane is the brain (apiserver, etcd, scheduler); Worker Nodes run your Pods!',
+        2: 'Minimum 3 control plane nodes for etcd quorum—and test failovers with Chaos Monkey!',
+        3: 'Spinning up a demo cluster is easy; TLS, backups, patching, and 24/7 ops are hard!',
+        4: 'Outsource undifferentiated heavy lifting—standard K8s APIs prevent vendor lock-in!',
+        5: 'GKE Autopilot, EKS, AKS, and DigitalOcean handle the control plane so you ship faster.',
+        6: 'Need self-hosting? Start with kubeadm, kops (AWS), Kubespray (Ansible), RKE, or Puppet.',
+        7: 'Cloud native works on-prem too—even on Raspberry Pis—with Tanzu, OpenShift, or Anthos!',
+        8: 'No nodes or kubectl needed with Fargate, ACI, or Cloud Run—just bring your container image!',
+        9: "Thanks for watching! You're ready to choose and launch your Kubernetes cluster."
+      };
+
+      function getSlideForStep(step) {
+        if (step <= 0) return 1;
+        const box = allBoxes[step - 1];
+        const parentSlide = box.closest('.slide');
+        return parentSlide ? Number(parentSlide.dataset.slide) : 1;
+      }
+
+      function render() {
+        const activeSlideNum = getSlideForStep(currentStep);
+
+        slides.forEach((s) => {
+          s.classList.toggle('active', Number(s.dataset.slide) === activeSlideNum);
+        });
+
+        let autoMascotState = null;
+
+        allBoxes.forEach((box) => {
+          const stepNum = Number(box.dataset.step);
+          const isShown = stepNum <= currentStep;
+          box.classList.toggle('shown', isShown);
+
+          if (isShown && box.dataset.mascot) {
+            autoMascotState = box.dataset.mascot;
+          }
+        });
+
+        if (!autoMascotState) {
+          autoMascotState = activeSlideNum % 2 === 0 ? 'show-left' : 'show-right';
+        }
+
+        const isLeftCorner = autoMascotState === 'show-left';
+        mascot.classList.toggle('left-pos', isLeftCorner);
+
+        const isMascotVisible = manualMascotOverride !== null ? manualMascotOverride : true;
+        mascot.classList.toggle('visible', isMascotVisible);
+
+        mascotBubble.textContent = slideQuotes[activeSlideNum] || slideQuotes[1];
+
+        counter.textContent = `${activeSlideNum}/${slides.length} • ${currentStep}/${maxStep}`;
+      }
+
+      function nextStep() {
+        if (currentStep < maxStep) {
+          currentStep++;
+          render();
+        }
+      }
+
+      function prevStep() {
+        if (currentStep > 0) {
+          currentStep--;
+          render();
+        }
+      }
+
+      document.getElementById('btn-next').addEventListener('click', nextStep);
+      document.getElementById('btn-prev').addEventListener('click', prevStep);
+
+      document.getElementById('btn-mascot').addEventListener('click', () => {
+        const currentlyVisible = mascot.classList.contains('visible');
+        manualMascotOverride = !currentlyVisible;
+        render();
+      });
+
+      document.getElementById('btn-bg').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          stage.style.backgroundImage = `url('${ev.target.result}')`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const toggleScript = () => drawer.classList.toggle('open');
+      document.getElementById('btn-script').addEventListener('click', toggleScript);
+      document.getElementById('btn-close-script').addEventListener('click', toggleScript);
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => {
+        const text = document.getElementById('script-content').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = document.getElementById('btn-copy-script');
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy All'), 1600);
+        });
+      });
+
+      const toggleFullscreen = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+      document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
+
+      const toggleControls = () => controls.classList.toggle('hidden');
+      document.getElementById('btn-hide').addEventListener('click', toggleControls);
+
+      document.addEventListener('keydown', (e) => {
+        if (drawer.classList.contains('open') && e.key !== 'Escape' && e.key.toLowerCase() !== 's') {
+          return;
+        }
+        if (e.code === 'Space' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextStep();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevStep();
+        } else if (e.key.toLowerCase() === 'm') {
+          const currentlyVisible = mascot.classList.contains('visible');
+          manualMascotOverride = !currentlyVisible;
+          render();
+        } else if (e.key.toLowerCase() === 'i') {
+          fileInput.click();
+        } else if (e.key.toLowerCase() === 's') {
+          toggleScript();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === 'h') {
+          toggleControls();
+        } else if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          drawer.classList.remove('open');
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

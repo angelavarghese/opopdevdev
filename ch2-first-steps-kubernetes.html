@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: First Steps with Kubernetes — Visual Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rv-navy: #0f2537;
+      --rv-blue: #1b4f72;
+      --rv-accent: #0077b6;
+      --rv-teal: #00a896;
+      --rv-amber: #e67e22;
+      --rv-purple: #6c5ce7;
+      --rv-red: #d63031;
+      --rv-ink: #1e293b;
+      --rv-muted: #64748b;
+      --code-bg: #0f172a;
+      --code-bar: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #111827;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--rv-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 16:9 Stage locked to your RVCE template */
+    #stage-wrapper {
+      width: 100vw;
+      height: 56.25vw;
+      max-height: 100vh;
+      max-width: 177.78vh;
+      position: relative;
+      background-color: #ffffff;
+      /* Place normalpage-bg.png in the same folder OR press [I] to load it */
+      background-image: url('./normalpage-bg.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* Safe zone clears top-left RVCE logo & top-right tagline */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 180px 54px 36px 54px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* Header Pill */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .chapter-badge {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--rv-navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    .slide-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--rv-navy);
+      letter-spacing: -0.4px;
+    }
+
+    /* Sequential Box-by-Box Reveal System */
+    .reveal-box {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .reveal-box.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Layout Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .outer-box {
+      background: var(--card-bg);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 10px 25px rgba(15, 37, 55, 0.06);
+      position: relative;
+    }
+
+    .outer-box.navy-border { border-color: var(--rv-navy); }
+    .outer-box.blue-border { border-color: var(--rv-accent); }
+    .outer-box.teal-border { border-color: var(--rv-teal); }
+    .outer-box.amber-border { border-color: var(--rv-amber); }
+
+    .box-label {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--rv-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    .inner-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inner-box.highlight-blue { background: #eff6ff; border-color: #93c5fd; }
+    .inner-box.highlight-teal { background: #f0fdfa; border-color: #5eead4; }
+    .inner-box.highlight-amber { background: #fffbeb; border-color: #fcd34d; }
+    .inner-box.highlight-red { background: #fef2f2; border-color: #fca5a5; }
+
+    .tag-pill {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--rv-navy);
+    }
+
+    .tag-pill.teal { background: #ccfbf1; color: #0f766e; }
+    .tag-pill.blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-pill.amber { background: #fef3c7; color: #b45309; }
+    .tag-pill.red { background: #fee2e2; color: #b91c1c; }
+
+    .item-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--rv-navy);
+    }
+
+    .item-sub {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      color: var(--rv-muted);
+      font-weight: 700;
+    }
+
+    /* Crisp Syntax-Highlighted Code & Terminal Windows */
+    .code-window {
+      background: var(--code-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #334155;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.25);
+      display: flex;
+      flex-direction: column;
+      font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+    }
+
+    .code-header {
+      background: var(--code-bar);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+
+    .code-filename {
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .code-body {
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .kw { color: #38bdf8; font-weight: 700; }
+    .fn { color: #fbbf24; }
+    .str { color: #34d399; }
+    .cmt { color: #64748b; font-style: italic; }
+    .cmd { color: #a7f3d0; font-weight: 600; }
+    .flag { color: #f472b6; }
+    .out { color: #94a3b8; }
+
+    /* Visual Size Comparison Bars */
+    .bar-track {
+      width: 100%;
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Animated Presenter Mascot */
+    #guide-mascot {
+      position: absolute;
+      bottom: 58px;
+      right: 26px;
+      width: 124px;
+      height: 138px;
+      z-index: 40;
+      pointer-events: none;
+      transform: translateY(200px) scale(0.85);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  opacity 0.35s ease,
+                  left 0.5s ease,
+                  right 0.5s ease;
+    }
+
+    #guide-mascot.visible {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #guide-mascot.left-pos {
+      right: auto;
+      left: 26px;
+    }
+
+    .mascot-bob {
+      animation: floatBob 2.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    .mascot-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blinkEye 4.2s infinite;
+    }
+
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .mascot-arm-wave {
+      transform-box: view-box;
+      transform-origin: 88px 108px;
+      animation: waveArm 1.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveArm {
+      0% { transform: rotate(8deg); }
+      100% { transform: rotate(26deg); }
+    }
+
+    /* Slide-Specific Speech Bubble */
+    #mascot-bubble {
+      position: absolute;
+      top: 4px;
+      right: 128px;
+      width: max-content;
+      max-width: 235px;
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--rv-navy);
+      border: 2px solid var(--rv-navy);
+      border-left: 4px solid var(--rv-teal);
+      border-radius: 13px;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+      box-shadow: 0 10px 24px rgba(15, 37, 55, 0.16);
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #mascot-bubble::before,
+    #mascot-bubble::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    /* Tail pointing right toward mascot when mascot is in right corner */
+    #mascot-bubble::before {
+      right: -10px;
+      border-width: 6px 0 6px 10px;
+      border-color: transparent transparent transparent var(--rv-navy);
+    }
+
+    #mascot-bubble::after {
+      right: -7px;
+      top: 17px;
+      border-width: 5px 0 5px 8px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.97);
+    }
+
+    /* Flip bubble & tail when mascot is in left corner */
+    #guide-mascot.left-pos #mascot-bubble {
+      right: auto;
+      left: 128px;
+      border-left: 2px solid var(--rv-navy);
+      border-right: 4px solid var(--rv-teal);
+    }
+
+    #guide-mascot.left-pos #mascot-bubble::before {
+      right: auto;
+      left: -10px;
+      border-width: 6px 10px 6px 0;
+      border-color: transparent var(--rv-navy) transparent transparent;
+    }
+
+    #guide-mascot.left-pos #mascot-bubble::after {
+      right: auto;
+      left: -7px;
+      top: 17px;
+      border-width: 5px 8px 5px 0;
+      border-color: transparent rgba(255, 255, 255, 0.97) transparent transparent;
+    }
+
+    /* Chapter 1 Style Bottom-Right Floating Control Pill */
+    #controls-pill {
+      position: fixed;
+      bottom: 16px;
+      right: 22px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      z-index: 100;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #controls-pill.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: 0 2px;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .ctrl-btn.primary {
+      background: rgba(0, 119, 182, 0.35);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: rgba(0, 119, 182, 0.55);
+      color: #ffffff;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    #step-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 0 4px;
+    }
+
+    /* Teleprompter / Narration Script Drawer */
+    #script-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 430px;
+      max-width: 92vw;
+      height: 100vh;
+      background: #0f172a;
+      color: #e2e8f0;
+      z-index: 200;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.6);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #334155;
+      user-select: text;
+    }
+
+    #script-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .script-block {
+      background: #1e293b;
+      border-left: 3px solid var(--rv-teal);
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    .script-block h4 {
+      color: #38bdf8;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .cue {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="file" id="bg-file-input" accept="image/*" style="display:none" />
+
+  <div id="stage-wrapper">
+
+    <!-- =========================================================
+         SLIDE 1: CHAPTER 2 TOOLCHAIN & WORKFLOW MAP
+         ========================================================= -->
+    <section class="slide active" data-slide="1">
+      <div class="slide-header">
+        <span class="chapter-badge">Chapter 2</span>
+        <h1 class="slide-title">First Steps with Kubernetes: End-to-End Workflow</h1>
+      </div>
+
+      <div class="grid-4" style="align-items: start; padding-top: 22px;">
+        <!-- Box 1: Source Code -->
+        <div class="outer-box navy-border reveal-box" data-step="1" data-mascot="show-right">
+          <div class="box-label">1. Source Code <span class="tag-pill blue">Git + Go</span></div>
+          <div class="inner-box highlight-blue reveal-box" data-step="2">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+            <div>
+              <div class="item-title">Git Clone</div>
+              <div class="item-sub">demo/hello repo</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="3">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <div>
+              <div class="item-title">main.go</div>
+              <div class="item-sub">HTTP server :8888</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2: Container Build -->
+        <div class="outer-box blue-border reveal-box" data-step="4">
+          <div class="box-label">2. Containerize <span class="tag-pill blue">Docker</span></div>
+          <div class="inner-box highlight-blue reveal-box" data-step="5">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div>
+              <div class="item-title">Dockerfile</div>
+              <div class="item-sub">Multistage recipe</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <div>
+              <div class="item-title">myhello Image</div>
+              <div class="item-sub">Self-contained binary</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 3: Registry -->
+        <div class="outer-box amber-border reveal-box" data-step="7">
+          <div class="box-label">3. Distribute <span class="tag-pill amber">Registry</span></div>
+          <div class="inner-box highlight-amber reveal-box" data-step="8">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title">Docker Hub</div>
+              <div class="item-sub">docker login &amp; push</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="9">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <div>
+              <div class="item-title">Unique Tag</div>
+              <div class="item-sub">ID/myhello:latest</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 4: Kubernetes -->
+        <div class="outer-box teal-border reveal-box" data-step="10">
+          <div class="box-label">4. Orchestrate <span class="tag-pill teal">K8s</span></div>
+          <div class="inner-box highlight-teal reveal-box" data-step="11">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+            <div>
+              <div class="item-title">Local Cluster</div>
+              <div class="item-sub">Docker Desktop / Minikube</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="12">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div>
+              <div class="item-title">kubectl CLI</div>
+              <div class="item-sub">Deploy &amp; inspect Pods</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2: DOCKER ARCHITECTURE & RUNNING FIRST CONTAINER
+         ========================================================= -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <span class="chapter-badge">Docker Engine</span>
+        <h1 class="slide-title">What Is Docker &amp; Running Your First Image</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Outer Box: 4 Pillars of Docker -->
+        <div class="outer-box blue-border reveal-box" data-step="13" data-mascot="show-left">
+          <div class="box-label">Docker = 4 Core Components <span class="tag-pill blue">Platform</span></div>
+          <div class="inner-box highlight-blue reveal-box" data-step="14">
+            <span class="tag-pill blue">01</span>
+            <div>
+              <div class="item-title">Container Image Format</div>
+              <div class="item-sub">Single immutable binary ("ZIP-like") with unique ID</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="15">
+            <span class="tag-pill blue">02</span>
+            <div>
+              <div class="item-title">Container Runtime Library</div>
+              <div class="item-sub">Manages full container execution lifecycle</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="16">
+            <span class="tag-pill blue">03</span>
+            <div>
+              <div class="item-title">Command-Line Tool (CLI)</div>
+              <div class="item-sub">docker build, run, tag, push commands</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="17">
+            <span class="tag-pill blue">04</span>
+            <div>
+              <div class="item-title">Management API</div>
+              <div class="item-sub">Programmatic control over daemon &amp; containers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Outer Box: Terminal Execution -->
+        <div class="outer-box navy-border reveal-box" data-step="18">
+          <div class="box-label">Live Container Execution <span class="tag-pill teal">Demo App</span></div>
+
+          <div class="code-window reveal-box" data-step="19">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — verify &amp; run</span>
+            </div>
+            <div class="code-body"><span class="cmt"># 1. Verify Docker installation</span>
+$ <span class="cmd">docker version</span>
+<span class="out">Version: 20.10.7</span>
+
+<span class="cmt"># 2. Pull &amp; run prebuilt demo container</span>
+$ <span class="cmd">docker container run</span> <span class="flag">-p 9999:8888 --name hello</span> <span class="str">cloudnatived/demo:hello</span></div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="20">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div>
+              <div class="item-title">http://localhost:9999/ → "Hello, 世界"</div>
+              <div class="item-sub">Auto-downloads image, unpacks, and serves HTTP traffic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3: INSIDE THE GO DEMO APPLICATION (main.go)
+         ========================================================= -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <span class="chapter-badge">Application Code</span>
+        <h1 class="slide-title">Inside the Demo App: Git &amp; Go (main.go)</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Code Window -->
+        <div class="outer-box navy-border reveal-box" data-step="21" data-mascot="show-right">
+          <div class="box-label">demo/hello/main.go <span class="tag-pill blue">Go 1.17+</span></div>
+          <div class="code-window reveal-box" data-step="22" style="flex:1;">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">main.go — HTTP Server</span>
+            </div>
+            <div class="code-body"><span class="kw">package</span> main
+
+<span class="kw">import</span> (
+    <span class="str">"fmt"</span>
+    <span class="str">"log"</span>
+    <span class="str">"net/http"</span>
+)
+
+<span class="kw">func</span> <span class="fn">handler</span>(w http.ResponseWriter, r *http.Request) {
+    fmt.<span class="fn">Fprintln</span>(w, <span class="str">"Hello, 世界"</span>)
+}
+
+<span class="kw">func</span> <span class="fn">main</span>() {
+    http.<span class="fn">HandleFunc</span>(<span class="str">"/"</span>, handler)
+    fmt.<span class="fn">Println</span>(<span class="str">"Running demo app. Press Ctrl+C to exit..."</span>)
+    log.<span class="fn">Fatal</span>(http.<span class="fn">ListenAndServe</span>(<span class="str">":8888"</span>, <span class="kw">nil</span>))
+}</div>
+          </div>
+        </div>
+
+        <!-- Right: Code Breakdown Boxes -->
+        <div class="outer-box blue-border reveal-box" data-step="23">
+          <div class="box-label">How It Works <span class="tag-pill teal">Cloud Native Language</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="24">
+            <span class="tag-pill blue">net/http</span>
+            <div>
+              <div class="item-title">Built-in Standard Library</div>
+              <div class="item-sub">Production-grade HTTP server with zero external frameworks</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="25">
+            <span class="tag-pill teal">handler()</span>
+            <div>
+              <div class="item-title">Unicode ResponseWriter</div>
+              <div class="item-sub">Native UTF-8 support outputs "Hello, 世界" to browser</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="26">
+            <span class="tag-pill amber">:8888</span>
+            <div>
+              <div class="item-title">ListenAndServe(":8888")</div>
+              <div class="item-sub">Binds HTTP listener inside container on port 8888</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="27">
+            <span class="tag-pill">Ecosystem</span>
+            <div>
+              <div class="item-title">Why Go Powers Cloud Native</div>
+              <div class="item-sub">Kubernetes, Docker &amp; Terraform are all written in Go</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: MULTISTAGE DOCKERFILE & MINIMAL IMAGES
+         ========================================================= -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <span class="chapter-badge">Container Builds</span>
+        <h1 class="slide-title">Multistage Dockerfiles &amp; Minimal Scratch Images</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Dockerfile Code -->
+        <div class="outer-box navy-border reveal-box" data-step="28" data-mascot="show-left">
+          <div class="box-label">demo/hello/Dockerfile <span class="tag-pill amber">2-Stage Build</span></div>
+          <div class="code-window reveal-box" data-step="29">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">Dockerfile</span>
+            </div>
+            <div class="code-body"><span class="cmt"># Stage 1: Compile static binary</span>
+<span class="kw">FROM</span> <span class="str">golang:1.17-alpine</span> <span class="kw">AS</span> build
+<span class="kw">WORKDIR</span> /src/
+<span class="kw">COPY</span> main.go go.* /src/
+<span class="kw">RUN</span> CGO_ENABLED=0 go build -o /bin/demo
+
+<span class="cmt"># Stage 2: Empty scratch runtime image</span>
+<span class="kw">FROM</span> <span class="str">scratch</span>
+<span class="kw">COPY</span> <span class="flag">--from=build</span> /bin/demo /bin/demo
+<span class="kw">ENTRYPOINT</span> [<span class="str">"/bin/demo"</span>]</div>
+          </div>
+
+          <div class="code-window reveal-box" data-step="30">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — build &amp; tag</span>
+            </div>
+            <div class="code-body">$ <span class="cmd">docker image build</span> <span class="flag">-t myhello</span> .
+<span class="out">Successfully tagged myhello:latest</span></div>
+          </div>
+        </div>
+
+        <!-- Right: Visual Image Size Comparison -->
+        <div class="outer-box teal-border reveal-box" data-step="31">
+          <div class="box-label">Image Footprint Comparison <span class="tag-pill teal">98% Smaller</span></div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="32" style="flex-direction:column; align-items:stretch; gap:6px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="item-title">Official Ruby Base Image</span>
+              <span class="tag-pill red">850 MB (140x larger)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:#dc2626;">850 MB</div></div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="33" style="flex-direction:column; align-items:stretch; gap:6px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="item-title">Single-Stage Go + Alpine</span>
+              <span class="tag-pill amber">~350 MiB (98% build bloat)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:42%; background:#d97706;">350 MiB</div></div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="34" style="flex-direction:column; align-items:stretch; gap:6px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="item-title">Multistage FROM scratch</span>
+              <span class="tag-pill teal">~6 MiB (Production Binary Only)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:8%; background:#0d9488;">6 MiB</div></div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="35">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div>
+              <div class="item-title">Faster Startups + Smaller Attack Surface</div>
+              <div class="item-sub">No shell, package manager, or unused OS binaries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: PORT FORWARDING & CONTAINER REGISTRIES
+         ========================================================= -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <span class="chapter-badge">Networking &amp; Sharing</span>
+        <h1 class="slide-title">Port Forwarding (-p) &amp; Container Registries</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Port Forwarding Diagram -->
+        <div class="outer-box blue-border reveal-box" data-step="36" data-mascot="show-right">
+          <div class="box-label">Host-to-Container Port Mapping <span class="tag-pill blue">-p 9999:8888</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="37">
+            <span class="tag-pill blue">HOST</span>
+            <div>
+              <div class="item-title">Local Machine Port 9999</div>
+              <div class="item-sub">Ports &lt; 1024 are privileged (require root); use &gt; 1024</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="38" style="justify-content:center; background:#e0f2fe; border-color:#38bdf8;">
+            <span class="item-title" style="color:#0369a1;">⬇ Traffic Forwarded: localhost:9999 → Container:8888 ⬇</span>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="39">
+            <span class="tag-pill teal">ISOLATED</span>
+            <div>
+              <div class="item-title">Private Container Port 8888</div>
+              <div class="item-sub">Isolated network namespace inside myhello container</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Docker Hub Push Workflow -->
+        <div class="outer-box amber-border reveal-box" data-step="40">
+          <div class="box-label">Publishing to Docker Hub <span class="tag-pill amber">Registry</span></div>
+
+          <div class="code-window reveal-box" data-step="41" style="flex:1;">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — authenticate, tag &amp; push</span>
+            </div>
+            <div class="code-body"><span class="cmt"># 1. Authenticate with Docker ID</span>
+$ <span class="cmd">docker login</span>
+
+<span class="cmt"># 2. Namespace image with your Docker ID</span>
+$ <span class="cmd">docker image tag</span> myhello <span class="str">YOUR_DOCKER_ID/myhello</span>
+
+<span class="cmt"># 3. Push image layers to Docker Hub</span>
+$ <span class="cmd">docker image push</span> <span class="str">YOUR_DOCKER_ID/myhello</span>
+<span class="out">latest: digest: sha256:7ac57776e2df... size: 528</span></div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="42">
+            <span class="tag-pill amber">GLOBAL</span>
+            <div>
+              <div class="item-title">Run Anywhere on the Internet</div>
+              <div class="item-sub">Any Docker host or Kubernetes node can now pull your image</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6: HELLO KUBERNETES — DEPLOYING & TROUBLESHOOTING
+         ========================================================= -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <span class="chapter-badge">Hello, Kubernetes</span>
+        <h1 class="slide-title">Running &amp; Debugging Pods with kubectl</h1>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: kubectl Commands -->
+        <div class="outer-box teal-border reveal-box" data-step="43" data-mascot="show-left">
+          <div class="box-label">Deploying to Local Cluster <span class="tag-pill teal">kubectl CLI</span></div>
+          <div class="code-window reveal-box" data-step="44" style="flex:1;">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — kubectl workflow</span>
+            </div>
+            <div class="code-body"><span class="cmt"># 1. Create a Pod running our image</span>
+$ <span class="cmd">kubectl run</span> demo <span class="flag">--image=</span><span class="str">YOUR_DOCKER_ID/myhello</span> \
+  <span class="flag">--port=</span>9999 <span class="flag">--labels</span> app=demo
+<span class="out">pod/demo created</span>
+
+<span class="cmt"># 2. Forward local port 9999 to Pod port 8888</span>
+$ <span class="cmd">kubectl port-forward</span> pod/demo <span class="flag">9999:8888</span>
+
+<span class="cmt"># 3. Check Pod health &amp; clean up</span>
+$ <span class="cmd">kubectl get pods</span> <span class="flag">--selector</span> app=demo
+$ <span class="cmd">kubectl delete pod</span> demo</div>
+          </div>
+        </div>
+
+        <!-- Right: Pod States & Local Cluster Options -->
+        <div class="outer-box navy-border reveal-box" data-step="45">
+          <div class="box-label">Pod Lifecycle &amp; Local Clusters <span class="tag-pill blue">Diagnostics</span></div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="46">
+            <span class="tag-pill teal">Running (1/1)</span>
+            <div>
+              <div class="item-title">Healthy Active Pod</div>
+              <div class="item-sub">Container started and serving localhost:9999</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="47">
+            <span class="tag-pill amber">ContainerCreating</span>
+            <div>
+              <div class="item-title">Pulling Image Layers</div>
+              <div class="item-sub">Normal startup state — wait a few seconds</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="48">
+            <span class="tag-pill red">ErrImagePull / BackOff</span>
+            <div>
+              <div class="item-title">Image Pull Failed</div>
+              <div class="item-sub">Check image name typo or registry permissions</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="49">
+            <span class="tag-pill blue">Cluster</span>
+            <div>
+              <div class="item-title">Docker Desktop (Mac/Win) vs. Minikube (Linux)</div>
+              <div class="item-sub">Single-node local clusters for fast experimentation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="outer-box navy-border reveal-box" data-step="50" data-mascot="show-right"
+           style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+          <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
+            <circle cx="24" cy="24" r="23" fill="#00a896" />
+            <path d="M13 24.5 20.5 32 35 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
+        </div>
+        <p style="font-size: 16px; font-weight: 600; color: #475569;">Build a Go app, package it in a container, and run it on Kubernetes.</p>
+        <div class="inner-box highlight-blue reveal-box" data-step="51" style="width: 100%; justify-content: center;">
+          <span class="tag-pill blue">Q&amp;A</span>
+          <div>
+            <div class="item-title">Questions &amp; Discussion</div>
+            <div class="item-sub">Open floor for architecture, workflow, or implementation questions.</div>
+          </div>
+        </div>
+        <div class="inner-box highlight-teal reveal-box" data-step="52" style="width: 100%; justify-content: center;">
+          <span class="tag-pill teal">UP NEXT</span>
+          <div>
+            <div class="item-title">Getting Kubernetes: Cluster Architecture &amp; Managed vs. Self-Hosted</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ANIMATED PRESENTER FIGURE (CHIBI FLAT-VECTOR + SPEECH BUBBLE)
+         ========================================================= -->
+    <div id="guide-mascot">
+      <div id="mascot-bubble"></div>
+      <svg class="mascot-bob" viewBox="0 0 140 156" width="124" height="138">
+        <!-- Soft drop shadow -->
+        <ellipse cx="66" cy="148" rx="30" ry="5" fill="rgba(15, 37, 55, 0.16)" />
+
+        <!-- Waving Arm (anchored at outer right shoulder joint, waves beside body) -->
+        <g class="mascot-arm-wave">
+          <path d="M85 103 C93 101, 101 95, 107 84 C109 80, 115 83, 113 88 C107 101, 98 111, 88 113 C83 113, 82 105, 85 103 Z" fill="#0f2537" />
+          <circle cx="112" cy="80.5" r="6" fill="#f6c7a6" />
+          <ellipse cx="107" cy="79" rx="2.3" ry="3.6" transform="rotate(-25 107 79)" fill="#f6c7a6" />
+        </g>
+
+        <!-- Navy Suit Blazer Torso -->
+        <path d="M42 144 C42 114, 48 103, 66 103 C84 103, 90 114, 90 144 Z" fill="#0f2537" />
+        <!-- White Shirt & Teal Tie -->
+        <polygon points="56,103 76,103 66,127" fill="#ffffff" />
+        <polygon points="63,104 69,104 68,110 64,110" fill="#00a896" />
+        <polygon points="64,110 68,110 69.5,126 66,130 62.5,126" fill="#00a896" />
+        <!-- Blazer Lapel Accents -->
+        <path d="M56 103 L52 115 L58 118 L65 129" fill="none" stroke="#1e3a52" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M76 103 L80 115 L74 118 L67 129" fill="none" stroke="#1e3a52" stroke-width="1.4" stroke-linejoin="round" />
+
+        <!-- Resting Opposite Arm (neatly tucked on left side) -->
+        <path d="M43 106 C36 108, 34 120, 36 135 C37 139, 43 139, 45 135 L46 112 Z" fill="#0f2537" />
+        <path d="M45 113 L44 134" stroke="#1e3a52" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="40.5" cy="138" r="5.2" fill="#f6c7a6" />
+
+        <!-- Neck -->
+        <rect x="60" y="90" width="12" height="16" rx="6" fill="#eab38f" />
+
+        <!-- Back Hair Volume -->
+        <path d="M36 68 C35 34, 97 34, 96 68 L94 76 L38 76 Z" fill="#1e293b" />
+
+        <!-- Ears -->
+        <circle cx="38.5" cy="69" r="5" fill="#f6c7a6" />
+        <circle cx="93.5" cy="69" r="5" fill="#f6c7a6" />
+
+        <!-- Rounded Head -->
+        <ellipse cx="66" cy="66" rx="27" ry="26" fill="#f6c7a6" />
+        <ellipse cx="47" cy="75" rx="4.2" ry="2.4" fill="rgba(244, 114, 100, 0.28)" />
+        <ellipse cx="85" cy="75" rx="4.2" ry="2.4" fill="rgba(244, 114, 100, 0.28)" />
+
+        <!-- Styled Dark Hair with Soft Fringe -->
+        <path d="M37 64
+                 C37 36, 54 27, 68 29
+                 C83 31, 95 43, 95 64
+                 C92 54, 86 48, 79 47
+                 C73 53, 63 54, 54 48
+                 C47 51, 41 56, 37 64 Z" fill="#1e293b" />
+        <path d="M54 48 Q64 56 75 48" fill="#1e293b" />
+        <path d="M49 36 Q66 30 82 37" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Eyebrows -->
+        <path d="M50 56.5 Q55.5 54.5 60.5 56.5" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round" />
+        <path d="M71.5 56.5 Q76.5 54.5 82 56.5" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round" />
+
+        <!-- Friendly Eyes with Blink Animation -->
+        <g class="mascot-eye">
+          <ellipse cx="55.5" cy="67.5" rx="2.7" ry="3.2" fill="#0f2537" />
+          <circle cx="56.4" cy="66.3" r="0.9" fill="#ffffff" />
+        </g>
+        <g class="mascot-eye">
+          <ellipse cx="76.5" cy="67.5" rx="2.7" ry="3.2" fill="#0f2537" />
+          <circle cx="77.4" cy="66.3" r="0.9" fill="#ffffff" />
+        </g>
+
+        <!-- Glasses -->
+        <rect x="46.5" y="60.5" width="17.5" height="13" rx="4.5" fill="rgba(255,255,255,0.26)" stroke="#0f2537" stroke-width="2" />
+        <rect x="68" y="60.5" width="17.5" height="13" rx="4.5" fill="rgba(255,255,255,0.26)" stroke="#0f2537" stroke-width="2" />
+        <path d="M64 66.5 Q66 65 68 66.5" fill="none" stroke="#0f2537" stroke-width="2" stroke-linecap="round" />
+        <line x1="39.5" y1="65.5" x2="46.5" y2="65.5" stroke="#0f2537" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="85.5" y1="65.5" x2="92.5" y2="65.5" stroke="#0f2537" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Friendly Smile -->
+        <path d="M58.5 79.5 Q66 86 73.5 79.5" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Chapter 1 Style Bottom-Right Floating Control Bar -->
+  <div id="controls-pill">
+    <button class="ctrl-btn" id="btn-prev" title="Previous Step"><kbd>←</kbd></button>
+    <span id="step-counter">--/-- • --/--</span>
+    <button class="ctrl-btn primary" id="btn-next" title="Next Step">Next <kbd>Space</kbd></button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" id="btn-mascot">Mascot <kbd>M</kbd></button>
+    <button class="ctrl-btn" id="btn-bg">BG <kbd>I</kbd></button>
+    <button class="ctrl-btn" id="btn-script">Script <kbd>S</kbd></button>
+    <button class="ctrl-btn" id="btn-fs">Full <kbd>F</kbd></button>
+    <button class="ctrl-btn" id="btn-hide">Hide <kbd>H</kbd></button>
+  </div>
+
+  <!-- Teleprompter Script Drawer -->
+  <aside id="script-drawer">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:14px; color:#fff;">Chapter 2 Voiceover Script (~8.5 Mins)</strong>
+        <div style="font-size:11px; color:#94a3b8;">Strictly grounded in Chapter 2 PDF • Press [S] to close</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="ctrl-btn primary" id="btn-copy-script">Copy All</button>
+        <button class="ctrl-btn" id="btn-close-script">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="script-content">
+      <div class="script-block">
+        <h4>Slide 1 — End-to-End Workflow (0:00 – 1:30)</h4>
+        <p>Welcome back. In Chapter 1, we explored the three revolutions driving cloud native computing. Now in Chapter 2, we move from theory to hands-on practice by building a real containerized application and deploying it onto a local Kubernetes cluster.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 1]</span> Our journey follows a four-stage cloud native workflow. First, we start with source code. <span class="cue">[STEP 2]</span> We use Git to clone the official demo repository and inspect the <code>demo/hello</code> subdirectory. <span class="cue">[STEP 3]</span> Inside, we find <code>main.go</code>, a lightweight HTTP web server written in Go that listens on port 8888.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 4]</span> Second, we containerize that application using Docker. <span class="cue">[STEP 5]</span> Using a text recipe called a <code>Dockerfile</code>, <span class="cue">[STEP 6]</span> we compile our code into a single, self-contained binary container image named <code>myhello</code>.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 7]</span> Third, we distribute that image using a container registry. <span class="cue">[STEP 8]</span> By logging into Docker Hub, <span class="cue">[STEP 9]</span> we tag the image with our unique Docker ID and push it to the cloud so any machine can download it.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 10]</span> Finally, we orchestrate the application on Kubernetes. <span class="cue">[STEP 11]</span> Using a local single-node cluster via Docker Desktop or Minikube, <span class="cue">[STEP 12]</span> we use the <code>kubectl</code> command-line tool to launch, inspect, and manage our container as a Kubernetes Pod.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 2 — What Is Docker &amp; First Container (1:30 – 3:00)</h4>
+        <p><span class="cue">[STEP 13]</span> Before running Kubernetes, let's clarify what Docker actually is. Rather than a single program, Docker comprises four related components. <span class="cue">[STEP 14]</span> First is the container image format—think of an image like a single binary ZIP file with a unique ID that bundles everything your app needs to run. <span class="cue">[STEP 15]</span> Second is the container runtime library that manages the execution lifecycle. <span class="cue">[STEP 16]</span> Third is the Docker CLI for packaging and running containers, <span class="cue">[STEP 17]</span> and fourth is the underlying management API.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 18]</span> Let's see Docker in action. <span class="cue">[STEP 19]</span> After installing Docker Desktop on Mac or Windows—or Docker Engine on Linux—we verify our setup with <code>docker version</code>. Then we run <code>docker container run -p 9999:8888 --name hello cloudnatived/demo:hello</code>. Even though we don't have this image locally, Docker automatically locates, downloads, unpacks, and starts it. <span class="cue">[STEP 20]</span> Opening <code>http://localhost:9999/</code> in our browser greets us with "Hello, 世界".</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 3 — Inside the Go Demo App (3:00 – 4:25)</h4>
+        <p><span class="cue">[STEP 21]</span> How does that container work under the hood? After cloning the Git repository and opening <code>demo/hello/main.go</code>, <span class="cue">[STEP 22]</span> we see just seventeen lines of Go code.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 23]</span> Go—created at Google in 2009—is designed for simplicity, safety, and large-scale concurrent network services. <span class="cue">[STEP 24]</span> Using Go's built-in <code>net/http</code> standard library, we don't need any external web frameworks. <span class="cue">[STEP 25]</span> The <code>handler</code> function takes an <code>http.ResponseWriter</code> and writes back "Hello, 世界"—taking advantage of Go's native Unicode support. <span class="cue">[STEP 26]</span> Inside <code>main()</code>, <code>http.HandleFunc</code> routes root requests to our handler, and <code>ListenAndServe(":8888", nil)</code> starts the HTTP server on port 8888. <span class="cue">[STEP 27]</span> Because Kubernetes, Docker, and Terraform are all written in Go, it is an ideal language for cloud native systems.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 4 — Multistage Dockerfiles &amp; Minimal Images (4:25 – 5:55)</h4>
+        <p><span class="cue">[STEP 28]</span> Next, how do we package <code>main.go</code> into our own image? <span class="cue">[STEP 29]</span> We examine the <code>Dockerfile</code>, which uses a powerful pattern called a multistage build. In stage one, we start from <code>golang:1.17-alpine</code> and run <code>go build</code> with <code>CGO_ENABLED=0</code> to compile a standalone executable binary named <code>/bin/demo</code>. In stage two, we start <code>FROM scratch</code>—a completely empty container image—and copy only the compiled <code>/bin/demo</code> binary into it. <span class="cue">[STEP 30]</span> Running <code>docker image build -t myhello .</code> executes each instruction sequentially and tags our image.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 31]</span> Why use two build stages? Look at the footprint comparison. <span class="cue">[STEP 32]</span> An official Ruby base image starts at 850 megabytes before adding a single line of application code. <span class="cue">[STEP 33]</span> A single-stage Go image with Alpine Linux weighs around 350 mebibytes—meaning 98 percent of it is build tooling never used at runtime. <span class="cue">[STEP 34]</span> Our multistage <code>scratch</code> image is just 6 mebibytes. <span class="cue">[STEP 35]</span> Smaller images download and boot dramatically faster, and because they contain no shell or extra utilities, they dramatically reduce your security attack surface.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 5 — Port Forwarding &amp; Registries (5:55 – 7:10)</h4>
+        <p><span class="cue">[STEP 36]</span> When we run <code>myhello</code>, why do we pass the <code>-p 9999:8888</code> flag? <span class="cue">[STEP 37]</span> Containers are isolated from the host machine's network. Any port below 1024 is a privileged port requiring root permissions, so we pick host port 9999. <span class="cue">[STEP 38]</span> Docker forwards incoming browser traffic from <code>HOST_PORT</code> 9999 <span class="cue">[STEP 39]</span> directly into the container's private <code>CONTAINER_PORT</code> 8888.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 40]</span> To run this image on Kubernetes or share it with teammates, we push it to a container registry—by default, Docker Hub. <span class="cue">[STEP 41]</span> First we authenticate via <code>docker login</code>. Next, without rebuilding, we run <code>docker image tag myhello YOUR_DOCKER_ID/myhello</code> so Docker knows which account owns the repository, and then run <code>docker image push</code>. <span class="cue">[STEP 42]</span> Your container image is now globally accessible from any internet-connected machine.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 6 — Hello, Kubernetes &amp; kubectl (7:10 – 8:30)</h4>
+        <p><span class="cue">[STEP 43]</span> Now for the main event: running our container in Kubernetes. After enabling Kubernetes in Docker Desktop—or starting Minikube on Linux—we use <code>kubectl</code>, the primary CLI for interacting with Kubernetes clusters. <span class="cue">[STEP 44]</span> We execute <code>kubectl run demo --image=YOUR_DOCKER_ID/myhello --port=9999 --labels app=demo</code>. In Kubernetes, containers run inside Pods, which are the smallest deployable units. Just like with Docker, we forward local port 9999 to the Pod's port 8888 using <code>kubectl port-forward pod/demo 9999:8888</code>, and verify health with <code>kubectl get pods</code>.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 45]</span> When inspecting Pods, three status values tell you what's happening. <span class="cue">[STEP 46]</span> <code>Running</code> with <code>1/1</code> ready means your container is live and serving traffic. <span class="cue">[STEP 47]</span> <code>ContainerCreating</code> means Kubernetes is still downloading layers and starting up—just wait a few seconds. <span class="cue">[STEP 48]</span> However, <code>ErrImagePull</code> or <code>ImagePullBackOff</code> indicates a typo in your image name or a private repository issue. Finally, we clean up with <code>kubectl delete pod demo</code>. <span class="cue">[STEP 49]</span> Whether you use Docker Desktop or Minikube, you now have a working local Kubernetes lab ready for the rest of the book!</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 7 — Closing &amp; Q&amp;A</h4>
+        <p><span class="cue">[STEP 50]</span> Thank you for following the workflow from Go source code through a container image to a running Kubernetes Pod.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 51]</span> The floor is open for questions about architecture, workflow, or implementation.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 52]</span> Up next, we will explore Kubernetes architecture and compare managed with self-hosted clusters.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const allBoxes = Array.from(document.querySelectorAll('.reveal-box'))
+        .sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
+
+      const maxStep = allBoxes.length;
+      let currentStep = 0;
+      let manualMascotOverride = null;
+
+      const stage = document.getElementById('stage-wrapper');
+      const counter = document.getElementById('step-counter');
+      const mascot = document.getElementById('guide-mascot');
+      const mascotBubble = document.getElementById('mascot-bubble');
+      const controls = document.getElementById('controls-pill');
+      const drawer = document.getElementById('script-drawer');
+      const fileInput = document.getElementById('bg-file-input');
+
+      const slideQuotes = {
+        1: 'Code in Go, package with Docker, push to Hub, run on Kubernetes!',
+        2: 'A container image is a single immutable ZIP-like binary with everything inside.',
+        3: 'Go\'s built-in net/http serves "Hello, 世界" on port 8888 in 17 lines!',
+        4: 'Multistage FROM scratch shrinks our image from 350 MiB down to ~6 MiB!',
+        5: 'Map -p 9999:8888 for host traffic, then tag & push to Docker Hub.',
+        6: 'kubectl run launches a Pod—check Running (1/1) or spot ErrImagePull!',
+        7: 'Thanks for watching! Up next: exploring Kubernetes architecture and managed clusters.'
+      };
+
+      function getSlideForStep(step) {
+        if (step <= 0) return 1;
+        const box = allBoxes[step - 1];
+        const parentSlide = box.closest('.slide');
+        return parentSlide ? Number(parentSlide.dataset.slide) : 1;
+      }
+
+      function render() {
+        const activeSlideNum = getSlideForStep(currentStep);
+
+        slides.forEach((s) => {
+          s.classList.toggle('active', Number(s.dataset.slide) === activeSlideNum);
+        });
+
+        let autoMascotState = null;
+
+        allBoxes.forEach((box) => {
+          const stepNum = Number(box.dataset.step);
+          const isShown = stepNum <= currentStep;
+          box.classList.toggle('shown', isShown);
+
+          if (isShown && box.dataset.mascot) {
+            autoMascotState = box.dataset.mascot;
+          }
+        });
+
+        if (!autoMascotState) {
+          autoMascotState = activeSlideNum % 2 === 0 ? 'show-left' : 'show-right';
+        }
+
+        const isLeftCorner = autoMascotState === 'show-left';
+        mascot.classList.toggle('left-pos', isLeftCorner);
+
+        const isMascotVisible = manualMascotOverride !== null ? manualMascotOverride : true;
+        mascot.classList.toggle('visible', isMascotVisible);
+
+        mascotBubble.textContent = slideQuotes[activeSlideNum] || slideQuotes[1];
+
+        counter.textContent = `${activeSlideNum}/${slides.length} • ${currentStep}/${maxStep}`;
+      }
+
+      function nextStep() {
+        if (currentStep < maxStep) {
+          currentStep++;
+          render();
+        }
+      }
+
+      function prevStep() {
+        if (currentStep > 0) {
+          currentStep--;
+          render();
+        }
+      }
+
+      document.getElementById('btn-next').addEventListener('click', nextStep);
+      document.getElementById('btn-prev').addEventListener('click', prevStep);
+
+      document.getElementById('btn-mascot').addEventListener('click', () => {
+        const currentlyVisible = mascot.classList.contains('visible');
+        manualMascotOverride = !currentlyVisible;
+        render();
+      });
+
+      document.getElementById('btn-bg').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          stage.style.backgroundImage = `url('${ev.target.result}')`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const toggleScript = () => drawer.classList.toggle('open');
+      document.getElementById('btn-script').addEventListener('click', toggleScript);
+      document.getElementById('btn-close-script').addEventListener('click', toggleScript);
+
+      document.getElementById('btn-copy-script').addEventListener('click', () => {
+        const text = document.getElementById('script-content').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = document.getElementById('btn-copy-script');
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy All'), 1600);
+        });
+      });
+
+      const toggleFullscreen = () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+      document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
+
+      const toggleControls = () => controls.classList.toggle('hidden');
+      document.getElementById('btn-hide').addEventListener('click', toggleControls);
+
+      document.addEventListener('keydown', (e) => {
+        if (drawer.classList.contains('open') && e.key !== 'Escape' && e.key.toLowerCase() !== 's') {
+          return;
+        }
+        if (e.code === 'Space' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextStep();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevStep();
+        } else if (e.key.toLowerCase() === 'm') {
+          const currentlyVisible = mascot.classList.contains('visible');
+          manualMascotOverride = !currentlyVisible;
+          render();
+        } else if (e.key.toLowerCase() === 'i') {
+          fileInput.click();
+        } else if (e.key.toLowerCase() === 's') {
+          toggleScript();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === 'h') {
+          toggleControls();
+        } else if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          drawer.classList.remove('open');
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 1: Revolution in the Cloud — Visual Presentation</title>
+  <title>Chapter 1: Introduction to DevOps &amp; Cloud Native — Visual Presentation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -335,40 +335,6 @@
       -- / --
     </div>
 
-    <!-- =================================================================== -->
-    <!-- ANIMATED VECTOR GUIDE / PRESENTER FIGURE (BOBS IN & OUT ON BEATS)   -->
-    <!-- =================================================================== -->
-    <section class="slide slide-layer" data-slide="8">
-      <div class="outer-box navy-border reveal-box build-step"
-           data-step="10"
-           role="group"
-           style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px; background: rgba(255,255,255,0.96); border: 2px solid #0f2537; border-radius: 20px; box-shadow: 0 16px 40px rgba(15,37,55,0.12);">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
-          <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
-            <circle cx="24" cy="24" r="23" fill="#00a896" />
-            <path d="M13 24.5 20.5 32 35 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
-        </div>
-        <p style="font-size: 16px; font-weight: 600; color: #475569;">Cloud, DevOps, containers, and Kubernetes come together in cloud native systems.</p>
-        <div class="inner-box highlight-blue reveal-box build-step" data-step="11"
-             style="width: 100%; justify-content: center; gap: 12px; padding: 14px 18px; border: 1px solid #93c5fd; border-radius: 12px; background: #eff6ff;">
-          <span class="tag-pill blue" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8;">Q&amp;A</span>
-          <div>
-            <div class="item-title" style="font-size: 16px; font-weight: 800; color: #0f2537;">Questions &amp; Discussion</div>
-            <div class="item-sub" style="font-size: 12px; font-weight: 700; color: #64748b;">Open floor for architecture, workflow, or implementation questions.</div>
-          </div>
-        </div>
-        <div class="inner-box highlight-teal reveal-box build-step" data-step="12"
-             style="width: 100%; justify-content: center; gap: 12px; padding: 14px 18px; border: 1px solid #5eead4; border-radius: 12px; background: #f0fdfa;">
-          <span class="tag-pill teal" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ccfbf1; color: #0f766e;">UP NEXT</span>
-          <div>
-            <div class="item-title" style="font-size: 16px; font-weight: 800; color: #0f2537;">First Steps with Kubernetes: Containers, Go &amp; kubectl</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div id="guide-mascot" data-pose="wave" aria-hidden="true">
       <div id="mascot-callout">3 Revolutions!</div>
       <div class="mascot-bob-wrap">
@@ -435,43 +401,125 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 1: TITLE & CONVERGENCE OF THE THREE REVOLUTIONS               -->
+    <!-- SLIDE 1: INTRODUCTION TO DEVOPS (CHAPTER OPENER)                    -->
     <!-- =================================================================== -->
     <section class="slide-layer active" data-slide="0">
       <div class="grid grid-cols-12 gap-5 items-center min-h-0 flex-1">
-        <!-- Left: Minimal Title & 3 Revolution Badges -->
+        <div class="col-span-5 flex flex-col justify-center space-y-2.5 min-h-0">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 w-fit">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+            <span class="mono text-xs font-bold uppercase tracking-wider text-blue-800">Chapter 1 • Unit I</span>
+          </div>
+
+          <h1 class="text-[44px] font-black tracking-tight text-slate-900 leading-[1.08]">
+            Introduction to <span class="text-blue-700">DevOps</span>
+          </h1>
+
+          <div class="build-step bg-white border-2 border-slate-200 rounded-2xl px-4 py-3 shadow-sm" data-step="1">
+            <div class="mono text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">In One Sentence</div>
+            <div class="text-[15px] font-semibold text-slate-700 leading-snug">
+              DevOps is a way of working in which the people who <b class="text-blue-700">build</b> software and the people who <b class="text-teal-700">run</b> it share responsibility, using automation and fast feedback to release changes often and safely.
+            </div>
+          </div>
+
+          <div class="build-step bg-slate-100/80 border-2 border-dashed border-slate-300 rounded-2xl p-2.5 space-y-1.5" data-step="2">
+            <div class="mono text-[11px] font-extrabold uppercase tracking-wider text-slate-500 px-1">Three Ingredients</div>
+            <div class="build-step flex items-center gap-3 bg-white border border-blue-200 rounded-xl px-3.5 py-2 shadow-sm" data-step="2">
+              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-sm">01</div>
+              <div><div class="font-extrabold text-[15px] text-slate-800">People &amp; Culture</div><div class="text-xs font-semibold text-slate-500">Shared goals • blameless learning</div></div>
+            </div>
+            <div class="build-step flex items-center gap-3 bg-white border border-teal-200 rounded-xl px-3.5 py-2 shadow-sm" data-step="3">
+              <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-black text-sm">02</div>
+              <div><div class="font-extrabold text-[15px] text-slate-800">Practices</div><div class="text-xs font-semibold text-slate-500">CI/CD • Infrastructure as Code • monitoring</div></div>
+            </div>
+            <div class="build-step flex items-center gap-3 bg-white border border-amber-200 rounded-xl px-3.5 py-2 shadow-sm" data-step="4">
+              <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-black text-sm">03</div>
+              <div><div class="font-extrabold text-[15px] text-slate-800">Tools &amp; Automation</div><div class="text-xs font-semibold text-slate-500">Git • pipelines • containers • Kubernetes</div></div>
+            </div>
+          </div>
+
+          <div class="build-step inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 text-white w-fit" data-step="8">
+            <span class="mono text-[11px] font-bold text-sky-300">ORIGIN</span>
+            <span class="text-xs font-semibold">Popularised by the first DevOpsDays — Ghent, 2009</span>
+          </div>
+        </div>
+
+        <div class="col-span-7 flex items-center justify-center min-h-0">
+          <div class="w-full max-w-[560px] max-h-full">
+            <svg viewBox="0 0 540 460" class="w-full h-auto max-h-full drop-shadow-md">
+              <!-- STEP 5: Infinity loop -->
+              <g class="build-step" data-step="5">
+                <path d="M270,230 C230,140 60,140 60,230 C60,320 230,320 270,230 C310,140 480,140 480,230 C480,320 310,320 270,230 Z"
+                      fill="none" stroke="#CBD5E1" stroke-width="22" stroke-linejoin="round" />
+                <path d="M270,230 C230,140 60,140 60,230 C60,320 230,320 270,230 C310,140 480,140 480,230 C480,320 310,320 270,230 Z"
+                      fill="none" stroke="#0D9488" stroke-width="5" class="anim-dash" />
+                <text x="160" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#1D4ED8">DEV</text>
+                <text x="380" y="240" text-anchor="middle" font-size="28" font-weight="900" fill="#0F766E">OPS</text>
+                <text x="270" y="345" text-anchor="middle" font-size="11" font-weight="800" fill="#64748B" class="mono">CONTINUOUS FEEDBACK</text>
+              </g>
+
+              <!-- STEP 6: Dev-side phases -->
+              <g class="build-step" data-step="6">
+                <text x="270" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8" class="mono">BUILD THE CHANGE</text>
+                <g transform="translate(22,44)">
+                  <rect x="0" y="0" width="112" height="40" rx="20" fill="#2563EB" /><text x="56" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">1 Plan</text>
+                  <rect x="126" y="0" width="112" height="40" rx="20" fill="#2563EB" /><text x="182" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">2 Code</text>
+                  <rect x="252" y="0" width="112" height="40" rx="20" fill="#2563EB" /><text x="308" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">3 Build</text>
+                  <rect x="378" y="0" width="112" height="40" rx="20" fill="#2563EB" /><text x="434" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">4 Test</text>
+                </g>
+              </g>
+
+              <!-- STEP 7: Ops-side phases -->
+              <g class="build-step" data-step="7">
+                <g transform="translate(22,376)">
+                  <rect x="0" y="0" width="112" height="40" rx="20" fill="#0D9488" /><text x="56" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">5 Release</text>
+                  <rect x="126" y="0" width="112" height="40" rx="20" fill="#0D9488" /><text x="182" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">6 Deploy</text>
+                  <rect x="252" y="0" width="112" height="40" rx="20" fill="#0D9488" /><text x="308" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">7 Operate</text>
+                  <rect x="378" y="0" width="112" height="40" rx="20" fill="#0D9488" /><text x="434" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF">8 Monitor</text>
+                </g>
+                <text x="270" y="442" text-anchor="middle" font-size="11" font-weight="800" fill="#0F766E" class="mono">RUN THE CHANGE • LEARN • REPEAT</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 2: THREE FORCES BEHIND CLOUD NATIVE                            -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="1">
+      <div class="grid grid-cols-12 gap-5 items-center min-h-0 flex-1">
         <div class="col-span-5 flex flex-col justify-center space-y-4 min-h-0">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 w-fit">
             <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
-            <span class="mono text-xs font-bold uppercase tracking-wider text-blue-800">Chapter 1</span>
+            <span class="mono text-xs font-bold uppercase tracking-wider text-blue-800">Chapter Roadmap</span>
           </div>
 
           <h1 class="text-5xl font-black tracking-tight text-slate-900 leading-[1.08]">
-            Revolution in the <span class="text-blue-700">Cloud</span>
+            Three Forces Behind <span class="text-blue-700">Cloud Native</span>
           </h1>
 
-          <!-- Nested Boxes Within Outer Frame: Reveal One at a Time -->
           <div class="build-step bg-slate-100/80 border-2 border-dashed border-slate-300 rounded-2xl p-3.5 space-y-2.5" data-step="1">
-            <div class="mono text-[11px] font-extrabold uppercase tracking-wider text-slate-500 px-1">Cloud Native Foundation</div>
+            <div class="mono text-[11px] font-extrabold uppercase tracking-wider text-slate-500 px-1">What Changed How We Ship Software</div>
 
             <div class="build-step flex items-center gap-3.5 bg-white border border-blue-200 rounded-xl px-4 py-2.5 shadow-sm" data-step="2">
               <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-sm">01</div>
-              <div class="font-extrabold text-base text-slate-800">Creation of the Cloud</div>
+              <div class="font-extrabold text-base text-slate-800">On-Demand Cloud Computing</div>
             </div>
 
             <div class="build-step flex items-center gap-3.5 bg-white border border-teal-200 rounded-xl px-4 py-2.5 shadow-sm" data-step="3">
               <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-black text-sm">02</div>
-              <div class="font-extrabold text-base text-slate-800">Dawn of DevOps</div>
+              <div class="font-extrabold text-base text-slate-800">DevOps Culture &amp; Automation</div>
             </div>
 
             <div class="build-step flex items-center gap-3.5 bg-white border border-amber-200 rounded-xl px-4 py-2.5 shadow-sm" data-step="4">
               <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-black text-sm">03</div>
-              <div class="font-extrabold text-base text-slate-800">Adoption of Containers</div>
+              <div class="font-extrabold text-base text-slate-800">Containers &amp; Orchestration</div>
             </div>
           </div>
         </div>
 
-        <!-- Right: Large Animated Venn / Orbit Convergence Diagram -->
         <div class="col-span-7 flex items-center justify-center min-h-0">
           <div class="w-full max-w-[540px] max-h-full">
             <svg viewBox="0 0 540 460" class="w-full h-auto max-h-full drop-shadow-md">
@@ -481,14 +529,10 @@
                   <stop offset="100%" stop-color="#0F172A" />
                 </radialGradient>
               </defs>
-
-              <!-- Step 1: Outer Cloud Native Orbit Frame -->
               <g class="build-step" data-step="1">
                 <circle cx="270" cy="235" r="195" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 8" class="anim-spin" />
                 <circle cx="270" cy="235" r="142" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-dasharray="14 6" class="anim-spin-rev" />
               </g>
-
-              <!-- Step 2: Cloud Circle (Top) -->
               <g class="build-step" data-step="2">
                 <circle cx="270" cy="148" r="102" fill="rgba(37, 99, 235, 0.12)" stroke="#2563EB" stroke-width="2.5" />
                 <g transform="translate(270, 92)">
@@ -496,18 +540,13 @@
                   <text x="0" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1E3A8A">CLOUD</text>
                 </g>
               </g>
-
-              <!-- Step 3: DevOps Circle (Bottom-Left) -->
               <g class="build-step" data-step="3">
                 <circle cx="192" cy="285" r="102" fill="rgba(13, 148, 136, 0.12)" stroke="#0D9488" stroke-width="2.5" />
                 <g transform="translate(152, 315)">
-                  <path d="M-22,0 C-22,-12 -4,-12 0,0 C4,12 22,12 22,0 C22,-12 4,-12 0,0 C-4,12 -22,12 -22,0 Z"
-                        fill="none" stroke="#0D9488" stroke-width="4" />
+                  <path d="M-22,0 C-22,-12 -4,-12 0,0 C4,12 22,12 22,0 C22,-12 4,-12 0,0 C-4,12 -22,12 -22,0 Z" fill="none" stroke="#0D9488" stroke-width="4" />
                   <text x="0" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#115E59">DEVOPS</text>
                 </g>
               </g>
-
-              <!-- Step 4: Containers Circle (Bottom-Right) -->
               <g class="build-step" data-step="4">
                 <circle cx="348" cy="285" r="102" fill="rgba(217, 119, 6, 0.12)" stroke="#D97706" stroke-width="2.5" />
                 <g transform="translate(388, 315)">
@@ -518,8 +557,6 @@
                   <text x="0" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">CONTAINERS</text>
                 </g>
               </g>
-
-              <!-- Step 5: Center Intersection Hub: Cloud Native + Kubernetes -->
               <g class="build-step" data-step="5">
                 <g transform="translate(270, 235)">
                   <g class="anim-pulse">
@@ -539,38 +576,30 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 2: REVOLUTION 1 — MAINFRAMES TO CLOUD (FULL CIRCLE)           -->
+    <!-- SLIDE 3: FROM TIME-SHARING TO ON-DEMAND CLOUD                        -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="1">
+    <section class="slide-layer" data-slide="2">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-3xl font-black text-slate-900">1. Creation of the Cloud</h2>
-        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Buy Compute, Not a Computer</span>
+        <h2 class="text-3xl font-black text-slate-900">From Time-Sharing Mainframes to the On-Demand Cloud</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Rent Capacity, Don't Buy Hardware</span>
       </div>
 
       <div class="visual-panel flex-1 min-h-0 max-h-full p-4 flex items-center justify-center">
         <svg viewBox="0 0 1120 430" class="w-full h-full max-h-full">
-          <!-- STEP 1: 1960s Mainframe Outer Box -->
           <g class="build-step" data-step="1">
             <rect x="30" y="45" width="320" height="330" rx="20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5" />
-            <text x="190" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B" class="mono">1960s • IRON AGE (CapEx)</text>
-            <text x="190" y="108" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Shared Mainframes</text>
-
+            <text x="190" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B" class="mono">1960s–70s • OWN THE HARDWARE</text>
+            <text x="190" y="108" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Time-Shared Mainframes</text>
             <g transform="translate(75, 130)">
               <rect x="0" y="0" width="68" height="130" rx="6" fill="#334155" />
               <rect x="10" y="12" width="48" height="26" rx="3" fill="#0F172A" />
-              <circle cx="20" cy="25" r="3" fill="#38BDF8" />
-              <circle cx="32" cy="25" r="3" fill="#F59E0B" />
-              <circle cx="44" cy="25" r="3" fill="#10B981" />
+              <circle cx="20" cy="25" r="3" fill="#38BDF8" /><circle cx="32" cy="25" r="3" fill="#F59E0B" /><circle cx="44" cy="25" r="3" fill="#10B981" />
               <line x1="12" y1="52" x2="56" y2="52" stroke="#64748B" stroke-width="3" />
               <line x1="12" y1="66" x2="56" y2="66" stroke="#64748B" stroke-width="3" />
               <line x1="12" y1="80" x2="56" y2="80" stroke="#64748B" stroke-width="3" />
-
               <rect x="82" y="0" width="68" height="130" rx="6" fill="#475569" />
-              <circle cx="116" cy="34" r="18" fill="#E2E8F0" stroke="#0F172A" stroke-width="3" />
-              <circle cx="116" cy="34" r="5" fill="#0F172A" />
-              <circle cx="116" cy="82" r="18" fill="#E2E8F0" stroke="#0F172A" stroke-width="3" />
-              <circle cx="116" cy="82" r="5" fill="#0F172A" />
-
+              <circle cx="116" cy="34" r="18" fill="#E2E8F0" stroke="#0F172A" stroke-width="3" /><circle cx="116" cy="34" r="5" fill="#0F172A" />
+              <circle cx="116" cy="82" r="18" fill="#E2E8F0" stroke="#0F172A" stroke-width="3" /><circle cx="116" cy="82" r="5" fill="#0F172A" />
               <rect x="164" y="0" width="68" height="130" rx="6" fill="#334155" />
               <rect x="174" y="14" width="48" height="34" rx="4" fill="#0284C7" />
               <line x1="180" y1="26" x2="210" y2="26" stroke="#BAE6FD" stroke-width="2.5" />
@@ -578,20 +607,19 @@
             </g>
           </g>
 
-          <!-- STEP 2: Inner Pay-Per-Use Box + Circular Arrows -->
           <g class="build-step" data-step="2">
             <rect x="65" y="286" width="250" height="58" rx="12" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
-            <text x="190" y="313" text-anchor="middle" font-size="14" font-weight="900" fill="#1E293B">Pay-Per-Use Compute</text>
-            <text x="190" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Billed by Processor Time</text>
+            <text x="190" y="313" text-anchor="middle" font-size="14" font-weight="900" fill="#1E293B">Many Users, One Machine</text>
+            <text x="190" y="331" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Billed for the CPU time they used</text>
 
             <path d="M 375 140 Q 560 30 745 140" fill="none" stroke="#2563EB" stroke-width="4" class="anim-dash" />
             <polygon points="752,144 734,142 743,128" fill="#2563EB" />
-            <rect x="445" y="55" width="230" height="42" rx="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
-            <text x="560" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">Apple Watch ≈ 3× Mainframes</text>
+            <rect x="430" y="55" width="260" height="42" rx="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+            <text x="560" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">Same Idea, Internet Scale</text>
 
-            <circle cx="560" cy="215" r="52" fill="#0F172A" class="anim-pulse" />
-            <text x="560" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#38BDF8" class="mono">FULL</text>
-            <text x="560" y="229" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">CIRCLE</text>
+            <circle cx="560" cy="215" r="66" fill="#0F172A" class="anim-pulse" />
+            <text x="560" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#38BDF8" class="mono">PAY FOR</text>
+            <text x="560" y="230" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">WHAT YOU USE</text>
 
             <path d="M 745 290 Q 560 400 375 290" fill="none" stroke="#0D9488" stroke-width="4" class="anim-dash" />
             <polygon points="368,286 386,288 377,302" fill="#0D9488" />
@@ -599,64 +627,160 @@
             <text x="560" y="360" text-anchor="middle" font-size="14" font-weight="800" fill="#0F766E">Utility Computing</text>
           </g>
 
-          <!-- STEP 3: Outer Modern Cloud Container -->
           <g class="build-step" data-step="3">
             <rect x="770" y="45" width="320" height="330" rx="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
-            <text x="930" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">MODERN CLOUD (OpEx)</text>
-            <text x="930" y="108" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Elastic Cloud Platform</text>
-
-            <g transform="translate(930, 152)">
+            <text x="930" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">TODAY • RENT ON DEMAND</text>
+            <text x="930" y="108" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Elastic Cloud Platforms</text>
+            <g transform="translate(930, 158)">
               <g class="anim-float">
-                <path d="M-50,15 A24,24 0 0,1 -24,-24 A32,32 0 0,1 38,-14 A20,20 0 0,1 50,15 Z" fill="#2563EB" />
-                <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">AWS • GCP • Azure</text>
+                <path d="M-50,15 A24,24 0 0,1 -24,-24 A32,32 0 0,1 38,-14 A20,20 0 0,1 50,15 Z" fill="#2563EB" transform="scale(1.7,1.0)" />
+                <text x="0" y="6" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">AWS • GCP • Azure</text>
               </g>
             </g>
           </g>
 
-          <!-- STEP 4: Inner Box 1 — IaaS -->
           <g class="build-step" data-step="4">
             <rect x="795" y="182" width="270" height="52" rx="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
-            <text x="930" y="205" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">IaaS (Raw Compute)</text>
-            <text x="930" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">VMs • Cloud Storage • Networking</text>
+            <text x="930" y="205" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">Capital Cost → Operating Cost</text>
+            <text x="930" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">No up-front server purchase</text>
           </g>
 
-          <!-- STEP 5: Inner Box 2 — SaaS -->
           <g class="build-step" data-step="5">
             <rect x="795" y="244" width="270" height="52" rx="11" fill="#0D9488" />
-            <text x="930" y="267" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">SaaS (Rented Apps)</text>
-            <text x="930" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="#CCFBF1">Monitoring &amp; Alerts (PagerDuty)</text>
+            <text x="930" y="267" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Minutes, Not Months</text>
+            <text x="930" y="285" text-anchor="middle" font-size="11" font-weight="600" fill="#CCFBF1">Self-service APIs replace purchase orders</text>
           </g>
 
-          <!-- STEP 6: Inner Box 3 — Managed Services -->
           <g class="build-step" data-step="6">
             <rect x="795" y="306" width="270" height="52" rx="11" fill="#0F172A" />
             <text x="930" y="329" text-anchor="middle" font-size="14" font-weight="900" fill="#38BDF8">Managed Services</text>
-            <text x="930" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#CBD5E1">Databases • Queues • High Availability</text>
+            <text x="930" y="347" text-anchor="middle" font-size="11" font-weight="600" fill="#CBD5E1">Databases • Queues • Monitoring run for you</text>
           </g>
         </svg>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 3: REVOLUTION 2 — BREAKING THE DEV & OPS SILO + IaC           -->
+    <!-- SLIDE 4 (NEW): NIST CLOUD MODELS                                    -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="2">
+    <section class="slide-layer" data-slide="3">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-3xl font-black text-slate-900">2. The Dawn of DevOps &amp; IaC</h2>
-        <span class="mono text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">CAMS • Feedback Loops • Infrastructure as Code</span>
+        <h2 class="text-3xl font-black text-slate-900">What Counts as "Cloud"? Characteristics &amp; Models</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Based on NIST SP 800-145</span>
+      </div>
+
+      <div class="visual-panel flex-1 min-h-0 max-h-full p-4 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full max-h-full">
+          <!-- STEP 1: Five essential characteristics -->
+          <g class="build-step" data-step="1">
+            <rect x="20" y="16" width="340" height="398" rx="18" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.5" />
+            <text x="190" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">5 ESSENTIAL CHARACTERISTICS</text>
+            <g transform="translate(40,62)">
+              <rect x="0" y="0" width="300" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+              <text x="14" y="25" font-size="14" font-weight="900" fill="#0F172A">On-Demand Self-Service</text>
+              <text x="14" y="45" font-size="11" font-weight="700" fill="#475569">Provision through a portal or API, no ticket</text>
+              <rect x="0" y="69" width="300" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+              <text x="14" y="94" font-size="14" font-weight="900" fill="#0F172A">Broad Network Access</text>
+              <text x="14" y="114" font-size="11" font-weight="700" fill="#475569">Reachable over standard networks &amp; devices</text>
+              <rect x="0" y="138" width="300" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+              <text x="14" y="163" font-size="14" font-weight="900" fill="#0F172A">Resource Pooling</text>
+              <text x="14" y="183" font-size="11" font-weight="700" fill="#475569">Shared, multi-tenant hardware behind the scenes</text>
+              <rect x="0" y="207" width="300" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+              <text x="14" y="232" font-size="14" font-weight="900" fill="#0F172A">Rapid Elasticity</text>
+              <text x="14" y="252" font-size="11" font-weight="700" fill="#475569">Scale out and back in as demand changes</text>
+              <rect x="0" y="276" width="300" height="60" rx="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+              <text x="14" y="301" font-size="14" font-weight="900" fill="#0F172A">Measured Service</text>
+              <text x="14" y="321" font-size="11" font-weight="700" fill="#475569">Usage is metered — and billed accordingly</text>
+            </g>
+          </g>
+
+          <!-- STEP 2: Service model frame + layer labels -->
+          <g class="build-step" data-step="2">
+            <rect x="378" y="16" width="420" height="398" rx="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" />
+            <text x="588" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A" class="mono">3 SERVICE MODELS • WHO MANAGES WHAT?</text>
+            <text x="455" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#475569">LAYER</text>
+            <text x="455" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">Application</text>
+            <text x="455" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">Runtime &amp; Data</text>
+            <text x="455" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">Operating System</text>
+            <text x="455" y="272" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">Servers, Storage,</text>
+            <text x="455" y="287" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">Network</text>
+            <rect x="400" y="380" width="16" height="14" rx="3" fill="#2563EB" /><text x="422" y="392" font-size="11" font-weight="800" fill="#1E3A8A">You manage</text>
+            <rect x="520" y="380" width="16" height="14" rx="3" fill="#94A3B8" /><text x="542" y="392" font-size="11" font-weight="800" fill="#334155">Provider manages</text>
+          </g>
+
+          <!-- STEP 3: IaaS column -->
+          <g class="build-step" data-step="3">
+            <text x="567" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8">IaaS</text>
+            <rect x="522" y="106" width="90" height="38" rx="7" fill="#2563EB" />
+            <rect x="522" y="156" width="90" height="38" rx="7" fill="#2563EB" />
+            <rect x="522" y="206" width="90" height="38" rx="7" fill="#2563EB" />
+            <rect x="522" y="256" width="90" height="44" rx="7" fill="#94A3B8" />
+            <text x="567" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">virtual machines</text>
+            <text x="567" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">e.g. EC2</text>
+          </g>
+
+          <!-- STEP 4: PaaS column -->
+          <g class="build-step" data-step="4">
+            <text x="667" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#0F766E">PaaS</text>
+            <rect x="622" y="106" width="90" height="38" rx="7" fill="#2563EB" />
+            <rect x="622" y="156" width="90" height="38" rx="7" fill="#94A3B8" />
+            <rect x="622" y="206" width="90" height="38" rx="7" fill="#94A3B8" />
+            <rect x="622" y="256" width="90" height="44" rx="7" fill="#94A3B8" />
+            <text x="667" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">app platforms</text>
+            <text x="667" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">e.g. App Engine</text>
+          </g>
+
+          <!-- STEP 5: SaaS column -->
+          <g class="build-step" data-step="5">
+            <text x="757" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#B45309">SaaS</text>
+            <rect x="722" y="106" width="70" height="38" rx="7" fill="#94A3B8" />
+            <rect x="722" y="156" width="70" height="38" rx="7" fill="#94A3B8" />
+            <rect x="722" y="206" width="70" height="38" rx="7" fill="#94A3B8" />
+            <rect x="722" y="256" width="70" height="44" rx="7" fill="#94A3B8" />
+            <text x="757" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">ready apps</text>
+            <text x="757" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">e.g. Gmail</text>
+          </g>
+
+          <!-- STEP 6: Deployment models -->
+          <g class="build-step" data-step="6">
+            <rect x="816" y="16" width="284" height="398" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
+            <text x="958" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#0F766E" class="mono">4 DEPLOYMENT MODELS</text>
+            <g transform="translate(834,62)">
+              <rect x="0" y="0" width="248" height="78" rx="12" fill="#0D9488" />
+              <text x="124" y="32" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">Public</text>
+              <text x="124" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">Shared provider, open to anyone</text>
+              <rect x="0" y="88" width="248" height="78" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+              <text x="124" y="120" text-anchor="middle" font-size="16" font-weight="900" fill="#115E59">Private</text>
+              <text x="124" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Dedicated to one organisation</text>
+              <rect x="0" y="176" width="248" height="78" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+              <text x="124" y="208" text-anchor="middle" font-size="16" font-weight="900" fill="#115E59">Community</text>
+              <text x="124" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Shared by groups with common needs</text>
+              <rect x="0" y="264" width="248" height="78" rx="12" fill="#0F172A" />
+              <text x="124" y="296" text-anchor="middle" font-size="16" font-weight="900" fill="#38BDF8">Hybrid</text>
+              <text x="124" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#CBD5E1">Two or more models joined together</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 5: TEARING DOWN THE DEV/OPS WALL                              -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-3xl font-black text-slate-900">Tearing Down the Wall Between Dev and Ops</h2>
+        <span class="mono text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">CAMS • Fast Feedback • Infrastructure as Code</span>
       </div>
 
       <div class="visual-panel flex-1 min-h-0 max-h-full p-4 flex items-center justify-center overflow-visible">
         <svg viewBox="0 0 1120 430" class="w-full h-full max-h-full">
-          <!-- STEP 1: The Old Silo Wall -->
           <g class="build-step" data-step="1">
             <rect x="35" y="45" width="380" height="150" rx="16" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2" />
-            <text x="225" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C" class="mono">BEFORE: SILOED TEAMS</text>
-
+            <text x="225" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C" class="mono">THE OLD WAY: SEPARATE SILOS</text>
             <rect x="55" y="92" width="135" height="82" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
             <text x="122" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">DEV</text>
-            <text x="122" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Fast Features</text>
-
+            <text x="122" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Rewarded for change</text>
             <g transform="translate(206, 90)">
               <g class="anim-shake">
                 <rect x="0" y="0" width="38" height="86" rx="4" fill="#E11D48" />
@@ -665,30 +789,23 @@
                 <line x1="0" y1="66" x2="38" y2="66" stroke="#FFE4E6" stroke-width="2" />
               </g>
             </g>
-
             <rect x="260" y="92" width="135" height="82" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
             <text x="327" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">OPS</text>
-            <text x="327" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Stability &amp; Uptime</text>
+            <text x="327" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Rewarded for stability</text>
           </g>
 
-          <!-- STEP 2: Outer DevOps Container + Infinity Loop -->
           <g class="build-step" data-step="2">
             <rect x="35" y="215" width="635" height="175" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
-            <text x="295" y="245" text-anchor="middle" font-size="13" font-weight="800" fill="#0F766E" class="mono">DEVOPS: CONTINUOUS FEEDBACK LOOP</text>
-
-            <path d="M 145 312 C 145 256, 265 256, 305 312 C 345 368, 465 368, 465 312 C 465 256, 345 256, 305 312 C 265 368, 145 368, 145 312 Z"
-                  fill="none" stroke="#0D9488" stroke-width="6" class="anim-dash" />
-
+            <text x="295" y="245" text-anchor="middle" font-size="13" font-weight="800" fill="#0F766E" class="mono">THE DEVOPS WAY: ONE SHARED LOOP</text>
+            <path d="M 145 312 C 145 256, 265 256, 305 312 C 345 368, 465 368, 465 312 C 465 256, 345 256, 305 312 C 265 368, 145 368, 145 312 Z" fill="none" stroke="#0D9488" stroke-width="6" class="anim-dash" />
             <circle cx="145" cy="312" r="46" fill="#2563EB" />
-            <text x="145" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">BUILD</text>
-            <text x="145" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#BFDBFE">CI / Tests</text>
-
+            <text x="145" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">SHIP</text>
+            <text x="145" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#BFDBFE">small changes</text>
             <circle cx="465" cy="312" r="46" fill="#0F172A" />
-            <text x="465" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">OPERATE</text>
-            <text x="465" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#5EEAD4">Telemetry</text>
+            <text x="465" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">LEARN</text>
+            <text x="465" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#5EEAD4">from production</text>
           </g>
 
-          <!-- STEPS 3–6: CAMS Inner Boxes Appearing One at a Time -->
           <g transform="translate(545, 240)">
             <g class="build-step" data-step="3">
               <rect x="0" y="0" width="104" height="30" rx="7" fill="#0F766E" />
@@ -708,442 +825,562 @@
             </g>
           </g>
 
-          <!-- STEP 7: Infrastructure as Code (IaC) -->
           <g class="build-step" data-step="7">
             <rect x="445" y="45" width="640" height="150" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
             <text x="765" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">INFRASTRUCTURE AS CODE (IaC)</text>
-
             <rect x="480" y="92" width="175" height="82" rx="12" fill="#0F172A" />
-            <text x="567" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#38BDF8" class="mono">{ infra.tf }</text>
-            <text x="567" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="#CBD5E1">Declarative Code</text>
-
+            <text x="567" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#38BDF8" class="mono">{ network.tf }</text>
+            <text x="567" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="#CBD5E1">Reviewed in Git</text>
             <line x1="668" y1="133" x2="745" y2="133" stroke="#2563EB" stroke-width="4" class="anim-dash" />
             <polygon points="755,133 740,124 740,142" fill="#2563EB" />
-
             <rect x="768" y="92" width="285" height="82" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
-            <text x="910" y="124" text-anchor="middle" font-size="15" font-weight="900" fill="#0F172A">Auto-Provisioned Cloud</text>
-            <text x="910" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">Networks • Load Balancers • DNS</text>
+            <text x="910" y="124" text-anchor="middle" font-size="15" font-weight="900" fill="#0F172A">Repeatable Environments</text>
+            <text x="910" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">Same code → same infrastructure, every time</text>
           </g>
 
-          <!-- STEP 8: Debunking NoOps -->
           <g class="build-step" data-step="8">
             <rect x="690" y="215" width="395" height="175" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" />
-            <text x="887" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309" class="mono">NOOPS = FALLACY</text>
-            <text x="887" y="292" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">Ops Shifts Left</text>
+            <text x="887" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309" class="mono">MYTH: "NO MORE OPS"</text>
+            <text x="887" y="292" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">Ops Work Moves Earlier</text>
             <rect x="720" y="316" width="335" height="48" rx="10" fill="#FEF3C7" />
-            <text x="887" y="345" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">CI/CD Tests • Security Scans • Policies</text>
+            <text x="887" y="345" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">Pipeline Tests • Security Scans • Policy Checks</text>
           </g>
         </svg>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 4: VIRTUAL MACHINES VS. CONTAINERS (BOXES WITHIN BOXES)       -->
+    <!-- SLIDE 6 (NEW): CI/CD PIPELINE & DORA METRICS                        -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="3">
+    <section class="slide-layer" data-slide="5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-3xl font-black text-slate-900">Delivery Pipelines and How to Measure Them</h2>
+        <span class="mono text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">CI/CD • DORA Metrics (dora.dev)</span>
+      </div>
+
+      <div class="visual-panel flex-1 min-h-0 max-h-full p-4 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full max-h-full">
+          <!-- STEP 1: Pipeline frame -->
+          <g class="build-step" data-step="1">
+            <rect x="20" y="10" width="1080" height="208" rx="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5" />
+            <text x="44" y="38" font-size="13" font-weight="800" fill="#0F172A" class="mono">AN AUTOMATED DELIVERY PIPELINE</text>
+          </g>
+          <!-- STEP 2: CI stages -->
+          <g class="build-step" data-step="2">
+            <g transform="translate(44,56)">
+              <polygon points="0,0 150,0 170,32 150,64 0,64 20,32" fill="#2563EB" />
+              <text x="88" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF">Commit</text>
+              <text x="88" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DBEAFE">push to Git</text>
+              <polygon points="174,0 324,0 344,32 324,64 174,64 194,32" fill="#2563EB" />
+              <text x="262" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF">Build</text>
+              <text x="262" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DBEAFE">compile / package</text>
+              <polygon points="348,0 498,0 518,32 498,64 348,64 368,32" fill="#2563EB" />
+              <text x="436" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF">Test</text>
+              <text x="436" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DBEAFE">unit • security scan</text>
+              <path d="M 4 82 L 4 94 L 514 94 L 514 82" fill="none" stroke="#2563EB" stroke-width="2.5" />
+              <text x="259" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">Continuous Integration: every change merged, built &amp; tested</text>
+            </g>
+          </g>
+          <!-- STEP 3: CD stages -->
+          <g class="build-step" data-step="3">
+            <g transform="translate(566,56)">
+              <polygon points="0,0 150,0 170,32 150,64 0,64 20,32" fill="#0D9488" />
+              <text x="88" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF">Package</text>
+              <text x="88" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#CCFBF1">container image</text>
+              <polygon points="174,0 324,0 344,32 324,64 174,64 194,32" fill="#0D9488" />
+              <text x="262" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF">Deploy</text>
+              <text x="262" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#CCFBF1">staging → prod</text>
+              <polygon points="348,0 498,0 518,32 498,64 348,64 368,32" fill="#0F172A" />
+              <text x="436" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF">Observe</text>
+              <text x="436" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5EEAD4">metrics • logs</text>
+              <path d="M 4 82 L 4 94 L 514 94 L 514 82" fill="none" stroke="#0D9488" stroke-width="2.5" />
+              <text x="259" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">Continuous Delivery / Deployment: always releasable</text>
+            </g>
+          </g>
+          <!-- STEP 4: Feedback arrow -->
+          <g class="build-step" data-step="4">
+            <path d="M 1010 200 L 110 200" fill="none" stroke="#D97706" stroke-width="3" class="anim-dash" />
+            <polygon points="100,200 116,192 116,208" fill="#D97706" />
+            <rect x="400" y="188" width="320" height="24" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+            <text x="560" y="205" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">Feedback from production shapes the next commit</text>
+          </g>
+          <!-- STEP 5: DORA frame -->
+          <g class="build-step" data-step="5">
+            <rect x="20" y="228" width="1080" height="196" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+            <text x="44" y="254" font-size="13" font-weight="800" fill="#1D4ED8" class="mono">DORA SOFTWARE-DELIVERY METRICS — SPEED AND STABILITY TOGETHER</text>
+          </g>
+          <!-- STEP 6: Throughput -->
+          <g class="build-step" data-step="6">
+            <text x="358" y="278" text-anchor="middle" font-size="11" font-weight="900" fill="#0F766E" class="mono">THROUGHPUT</text>
+            <g transform="translate(44,288)">
+              <rect x="0" y="0" width="200" height="118" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <text x="100" y="40" text-anchor="middle" font-size="14.5" font-weight="900" fill="#115E59">Change Lead Time</text>
+              <text x="100" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">commit → running</text>
+              <text x="100" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">in production</text>
+              <rect x="214" y="0" width="200" height="118" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <text x="314" y="40" text-anchor="middle" font-size="14.5" font-weight="900" fill="#115E59">Deployment Frequency</text>
+              <text x="314" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">how often changes</text>
+              <text x="314" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">reach production</text>
+              <rect x="428" y="0" width="200" height="118" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <text x="528" y="34" text-anchor="middle" font-size="14.5" font-weight="900" fill="#115E59">Failed Deployment</text>
+              <text x="528" y="52" text-anchor="middle" font-size="14.5" font-weight="900" fill="#115E59">Recovery Time</text>
+              <text x="528" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">time to recover from</text>
+              <text x="528" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">a bad release</text>
+            </g>
+          </g>
+          <!-- STEP 7: Instability -->
+          <g class="build-step" data-step="7">
+            <text x="886" y="278" text-anchor="middle" font-size="11" font-weight="900" fill="#BE123C" class="mono">INSTABILITY</text>
+            <g transform="translate(686,288)">
+              <rect x="0" y="0" width="194" height="118" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="2" />
+              <text x="97" y="40" text-anchor="middle" font-size="14.5" font-weight="900" fill="#881337">Change Fail Rate</text>
+              <text x="97" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">% of deployments that</text>
+              <text x="97" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">need a fix or rollback</text>
+              <rect x="206" y="0" width="194" height="118" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="2" />
+              <text x="303" y="34" text-anchor="middle" font-size="14.5" font-weight="900" fill="#881337">Deployment</text>
+              <text x="303" y="52" text-anchor="middle" font-size="14.5" font-weight="900" fill="#881337">Rework Rate</text>
+              <text x="303" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">unplanned deploys made</text>
+              <text x="303" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">to fix incidents</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 7: VMs VS CONTAINERS                                          -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="6">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-3xl font-black text-slate-900">3. Containers vs. Virtual Machines</h2>
-        <span class="mono text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Malcolm McLean's Box • 100× Smaller • Native Speed</span>
+        <h2 class="text-3xl font-black text-slate-900">Packaging Software: Virtual Machines vs. Containers</h2>
+        <span class="mono text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Shipping-Container Idea • Shared Kernel • Fast Start</span>
       </div>
 
       <div class="visual-panel flex-1 p-6 flex items-center justify-center">
         <svg viewBox="0 0 1120 430" class="w-full h-full">
-          <!-- STEP 1: VM Outer Box -->
           <g class="build-step" data-step="1">
             <rect x="35" y="22" width="465" height="386" rx="20" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2.5" />
-            <text x="267" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">Virtual Machine (~1 GiB+)</text>
+            <text x="267" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">Virtual Machines (often GBs each)</text>
             <rect x="65" y="314" width="405" height="72" rx="12" fill="#0F172A" />
-            <text x="267" y="355" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Physical Hardware &amp; Host OS</text>
+            <text x="267" y="355" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Physical Server</text>
           </g>
-
-          <!-- STEP 2: Inner Box 1 — Hypervisor -->
           <g class="build-step" data-step="2">
             <rect x="65" y="236" width="405" height="64" rx="10" fill="#FDA4AF" stroke="#E11D48" stroke-width="2" />
-            <text x="267" y="264" text-anchor="middle" font-size="15" font-weight="900" fill="#881337">Hypervisor / Emulated CPU</text>
-            <text x="267" y="285" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">~30% Performance Penalty</text>
+            <text x="267" y="264" text-anchor="middle" font-size="15" font-weight="900" fill="#881337">Hypervisor</text>
+            <text x="267" y="285" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">Presents virtual hardware to each VM</text>
           </g>
-
-          <!-- STEP 3: Inner Box 2 — Guest OS 1 -->
           <g class="build-step" data-step="3">
             <rect x="65" y="76" width="194" height="146" rx="12" fill="#FECDD3" stroke="#E11D48" stroke-width="2" />
-            <text x="162" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Guest OS 1</text>
+            <text x="162" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Guest OS + Kernel</text>
             <rect x="82" y="122" width="160" height="84" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.5" />
             <text x="162" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#881337">App A</text>
-            <text x="162" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">+ Unused Libs</text>
+            <text x="162" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">boots a full OS</text>
           </g>
-
-          <!-- STEP 4: Inner Box 3 — Guest OS 2 -->
           <g class="build-step" data-step="4">
             <rect x="276" y="76" width="194" height="146" rx="12" fill="#FECDD3" stroke="#E11D48" stroke-width="2" />
-            <text x="373" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Guest OS 2</text>
+            <text x="373" y="106" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Guest OS + Kernel</text>
             <rect x="293" y="122" width="160" height="84" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.5" />
             <text x="373" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#881337">App B</text>
-            <text x="373" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">+ Unused Libs</text>
+            <text x="373" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#9F1239">another full OS</text>
           </g>
-
-          <!-- STEP 5: Container Outer Box + Shipping Analogy + Shared Kernel -->
           <g class="build-step" data-step="5">
             <circle cx="560" cy="215" r="30" fill="#0F172A" />
             <text x="560" y="220" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">VS</text>
-
             <rect x="620" y="22" width="465" height="386" rx="20" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
-            <text x="852" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">Containers (~10 MiB • Shipping Box)</text>
-
+            <text x="852" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">Containers (often MBs • start in seconds)</text>
             <rect x="650" y="314" width="405" height="72" rx="12" fill="#0F172A" />
-            <text x="852" y="346" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Shared Host Linux Kernel &amp; CPU</text>
-            <text x="852" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#5EEAD4">Native Binary Speed • Zero Emulation</text>
+            <text x="852" y="346" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Host OS • One Shared Linux Kernel</text>
+            <text x="852" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#5EEAD4">Isolation from namespaces + cgroups</text>
           </g>
-
-          <!-- STEP 6: Inner Box 1 — Shared Base Layer & Runtime -->
           <g class="build-step" data-step="6">
             <rect x="650" y="218" width="405" height="82" rx="11" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
-            <text x="852" y="250" text-anchor="middle" font-size="15" font-weight="900" fill="#92400E">Container Runtime + Shared Base Layer</text>
-            <text x="852" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Addressable Layers (e.g., Debian) • Cached Once</text>
+            <text x="852" y="250" text-anchor="middle" font-size="15" font-weight="900" fill="#92400E">Container Runtime + Shared Image Layers</text>
+            <text x="852" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">A common base layer is stored once and reused</text>
           </g>
-
-          <!-- STEP 7: Inner Box 2 — App Container 1 -->
           <g class="build-step" data-step="7">
             <rect x="650" y="76" width="126" height="126" rx="12" fill="#0D9488" stroke="#115E59" stroke-width="2" />
             <text x="713" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Container 1</text>
             <rect x="664" y="130" width="98" height="54" rx="7" fill="#CCFBF1" />
-            <text x="713" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#115E59">Code + Bins</text>
-            <text x="713" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Hermetic</text>
+            <text x="713" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#115E59">App + Libs</text>
+            <text x="713" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Self-contained</text>
           </g>
-
-          <!-- STEP 8: Inner Box 3 — App Container 2 -->
           <g class="build-step" data-step="8">
             <rect x="789" y="76" width="126" height="126" rx="12" fill="#2563EB" stroke="#1E3A8A" stroke-width="2" />
             <text x="852" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Container 2</text>
             <rect x="803" y="130" width="98" height="54" rx="7" fill="#DBEAFE" />
-            <text x="852" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">Code + Libs</text>
+            <text x="852" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">App + Libs</text>
             <text x="852" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">Portable</text>
           </g>
-
-          <!-- STEP 9: Inner Box 4 — App Container 3 -->
           <g class="build-step" data-step="9">
             <rect x="928" y="76" width="127" height="126" rx="12" fill="#D97706" stroke="#92400E" stroke-width="2" />
             <text x="991" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Container 3</text>
             <rect x="942" y="130" width="99" height="54" rx="7" fill="#FEF3C7" />
-            <text x="991" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">Code + Conf</text>
-            <text x="991" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Reusable</text>
+            <text x="991" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">App + Config</text>
+            <text x="991" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Scales alone</text>
           </g>
         </svg>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 5: KUBERNETES ORCHESTRATION (CLUSTER -> NODES -> PODS)        -->
+    <!-- SLIDE 8 (NEW): CONTAINER & ORCHESTRATION TIMELINE                   -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="4">
+    <section class="slide-layer" data-slide="7">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-3xl font-black text-slate-900">4. Kubernetes: The Cloud Helmsman</h2>
-        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Google Borg &amp; Omega → Open-Source Kubernetes (2014)</span>
+        <h2 class="text-3xl font-black text-slate-900">Milestones on the Road to Containers and Kubernetes</h2>
+        <span class="mono text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">1979 → 2022</span>
       </div>
 
       <div class="visual-panel flex-1 p-6 flex items-center justify-center">
         <svg viewBox="0 0 1120 430" class="w-full h-full">
-          <!-- STEP 1: Outer Kubernetes Cluster Frame -->
+          <!-- STEP 1: axis + earliest isolation -->
+          <g class="build-step" data-step="1">
+            <line x1="40" y1="215" x2="1085" y2="215" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" />
+            <line x1="40" y1="215" x2="1085" y2="215" stroke="#2563EB" stroke-width="2.5" class="anim-dash" />
+            <circle cx="95" cy="215" r="11" fill="#64748B" />
+            <line x1="95" y1="204" x2="95" y2="160" stroke="#64748B" stroke-width="2" />
+            <rect x="20" y="60" width="150" height="100" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" />
+            <text x="95" y="88" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">1979</text>
+            <text x="95" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">chroot</text>
+            <text x="95" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Unix: give a process</text>
+            <text x="95" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">its own root folder</text>
+            <circle cx="225" cy="215" r="11" fill="#64748B" />
+            <line x1="225" y1="226" x2="225" y2="270" stroke="#64748B" stroke-width="2" />
+            <rect x="150" y="270" width="150" height="100" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2" />
+            <text x="225" y="298" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">2000</text>
+            <text x="225" y="322" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">FreeBSD Jails</text>
+            <text x="225" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">isolated mini-systems</text>
+            <text x="225" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">on one host</text>
+          </g>
+          <!-- STEP 2: cgroups & LXC -->
+          <g class="build-step" data-step="2">
+            <circle cx="360" cy="215" r="11" fill="#0D9488" />
+            <line x1="360" y1="204" x2="360" y2="160" stroke="#0D9488" stroke-width="2" />
+            <rect x="285" y="60" width="150" height="100" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="360" y="88" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">2008</text>
+            <text x="360" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">cgroups + LXC</text>
+            <text x="360" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Linux kernel limits &amp;</text>
+            <text x="360" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">namespaces combined</text>
+          </g>
+          <!-- STEP 3: Docker -->
+          <g class="build-step" data-step="3">
+            <circle cx="495" cy="215" r="13" fill="#2563EB" />
+            <line x1="495" y1="228" x2="495" y2="270" stroke="#2563EB" stroke-width="2" />
+            <rect x="420" y="270" width="150" height="100" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+            <text x="495" y="298" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">2013</text>
+            <text x="495" y="322" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">Docker</text>
+            <text x="495" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">easy image format,</text>
+            <text x="495" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">build &amp; share tools</text>
+          </g>
+          <!-- STEP 4: Kubernetes open-sourced -->
+          <g class="build-step" data-step="4">
+            <circle cx="630" cy="215" r="13" fill="#4F46E5" />
+            <line x1="630" y1="202" x2="630" y2="160" stroke="#4F46E5" stroke-width="2" />
+            <rect x="555" y="60" width="150" height="100" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+            <text x="630" y="88" text-anchor="middle" font-size="18" font-weight="900" fill="#4338CA">2014</text>
+            <text x="630" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">Kubernetes</text>
+            <text x="630" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Google open-sources</text>
+            <text x="630" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">its orchestrator idea</text>
+          </g>
+          <!-- STEP 5: 2015 -->
+          <g class="build-step" data-step="5">
+            <circle cx="765" cy="215" r="13" fill="#0F172A" />
+            <line x1="765" y1="228" x2="765" y2="270" stroke="#0F172A" stroke-width="2" />
+            <rect x="690" y="270" width="150" height="100" rx="12" fill="#0F172A" />
+            <text x="765" y="298" text-anchor="middle" font-size="18" font-weight="900" fill="#38BDF8">2015</text>
+            <text x="765" y="322" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">K8s 1.0 • CNCF • OCI</text>
+            <text x="765" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#CBD5E1">neutral foundation &amp;</text>
+            <text x="765" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#CBD5E1">open image standards</text>
+          </g>
+          <!-- STEP 6: 2018 -->
+          <g class="build-step" data-step="6">
+            <circle cx="900" cy="215" r="11" fill="#0D9488" />
+            <line x1="900" y1="204" x2="900" y2="160" stroke="#0D9488" stroke-width="2" />
+            <rect x="825" y="60" width="150" height="100" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+            <text x="900" y="88" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">2018</text>
+            <text x="900" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">CNCF Graduation</text>
+            <text x="900" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Kubernetes becomes the</text>
+            <text x="900" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">first graduated project</text>
+          </g>
+          <!-- STEP 7: 2022 -->
+          <g class="build-step" data-step="7">
+            <circle cx="1030" cy="215" r="11" fill="#D97706" />
+            <line x1="1030" y1="226" x2="1030" y2="270" stroke="#D97706" stroke-width="2" />
+            <rect x="950" y="270" width="150" height="100" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+            <text x="1025" y="298" text-anchor="middle" font-size="18" font-weight="900" fill="#B45309">2022</text>
+            <text x="1025" y="322" text-anchor="middle" font-size="13" font-weight="900" fill="#0F172A">K8s 1.24</text>
+            <text x="1025" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">built-in Docker shim</text>
+            <text x="1025" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">removed; CRI runtimes</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 9: ORCHESTRATING CONTAINERS WITH KUBERNETES                   -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-3xl font-black text-slate-900">Orchestrating Containers at Scale with Kubernetes</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Greek for "Helmsman" • Open Source Since 2014</span>
+      </div>
+
+      <div class="visual-panel flex-1 p-6 flex items-center justify-center">
+        <svg viewBox="0 0 1120 430" class="w-full h-full">
           <g class="build-step" data-step="1">
             <rect x="25" y="16" width="1070" height="398" rx="22" fill="#F8FAFC" stroke="#2563EB" stroke-width="3" />
             <rect x="290" y="28" width="540" height="68" rx="14" fill="#0F172A" />
             <circle cx="338" cy="62" r="18" fill="none" stroke="#38BDF8" stroke-width="3" class="anim-spin" />
             <line x1="338" y1="40" x2="338" y2="84" stroke="#38BDF8" stroke-width="2.5" />
             <line x1="316" y1="62" x2="360" y2="62" stroke="#38BDF8" stroke-width="2.5" />
-            <text x="585" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">Kubernetes Cluster &amp; Control Plane</text>
-            <text x="585" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#7DD3FC" class="mono">
-              Unified Compute Substrate • Scheduling • Orchestration
-            </text>
+            <text x="585" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">Cluster Control Plane</text>
+            <text x="585" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#7DD3FC" class="mono">You declare the goal • Kubernetes keeps it true</text>
           </g>
-
-          <!-- STEP 2: Worker Node 1 Outer Box -->
           <g class="build-step" data-step="2">
             <path d="M 430 96 L 210 132" stroke="#2563EB" stroke-width="3" class="anim-dash" />
             <rect x="50" y="132" width="320" height="190" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
             <text x="210" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#1E3A8A">Worker Node 1</text>
           </g>
-
-          <!-- STEP 3: Worker Node 2 Outer Box -->
           <g class="build-step" data-step="3">
             <path d="M 560 96 L 560 132" stroke="#0D9488" stroke-width="3" class="anim-dash" />
             <rect x="400" y="132" width="320" height="190" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
             <text x="560" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#115E59">Worker Node 2</text>
           </g>
-
-          <!-- STEP 4: Worker Node 3 Outer Box -->
           <g class="build-step" data-step="4">
             <path d="M 690 96 L 910 132" stroke="#4F46E5" stroke-width="3" class="anim-dash" />
             <rect x="750" y="132" width="320" height="190" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
             <text x="910" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#312E81">Worker Node 3</text>
           </g>
-
-          <!-- STEP 5: Inner Pod / Container Boxes Inside All 3 Nodes -->
           <g class="build-step" data-step="5">
-            <!-- Node 1 Pods -->
             <rect x="72" y="176" width="130" height="126" rx="10" fill="#2563EB" />
-            <text x="137" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">App Pod v2</text>
-            <text x="137" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#BFDBFE">Rolling Update</text>
+            <text x="137" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">web v2</text>
+            <text x="137" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#BFDBFE">rolling update</text>
             <rect x="216" y="176" width="132" height="126" rx="10" fill="#3B82F6" />
-            <text x="282" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Canary Pod</text>
-            <text x="282" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#DBEAFE">Zero Downtime</text>
-
-            <!-- Node 2 Pods -->
+            <text x="282" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">web v2</text>
+            <text x="282" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#DBEAFE">no downtime</text>
             <rect x="422" y="176" width="130" height="126" rx="10" fill="#0D9488" />
-            <text x="487" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Replica #1</text>
-            <text x="487" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">CPU Spike</text>
+            <text x="487" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">api replica 1</text>
+            <text x="487" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">load rising</text>
             <rect x="566" y="176" width="132" height="126" rx="10" fill="#14B8A6" />
-            <text x="632" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Replica #2</text>
-            <text x="632" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">Autoscaled</text>
-
-            <!-- Node 3 Pods -->
+            <text x="632" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">api replica 2</text>
+            <text x="632" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#CCFBF1">added by autoscaler</text>
             <rect x="772" y="176" width="130" height="126" rx="10" fill="#4F46E5" />
-            <text x="837" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">API Pod</text>
-            <text x="837" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#E0E7FF">Auto Failover</text>
+            <text x="837" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">worker</text>
+            <text x="837" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#E0E7FF">restarted on crash</text>
             <rect x="916" y="176" width="132" height="126" rx="10" fill="#6366F1" />
-            <text x="982" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">Worker Pod</text>
-            <text x="982" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#E0E7FF">Self-Healing</text>
+            <text x="982" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">cache</text>
+            <text x="982" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#E0E7FF">rescheduled if node fails</text>
           </g>
-
-          <!-- STEP 6: Callout Box 1 — Zero-Downtime & Autoscaling -->
           <g class="build-step" data-step="6">
             <rect x="50" y="340" width="495" height="54" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
-            <text x="297" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">
-              Rolling Updates • Blue/Green • CPU Autoscaling
-            </text>
+            <text x="297" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">Scheduling • Self-Healing • Rollouts • Autoscaling</text>
           </g>
-
-          <!-- STEP 7: Callout Box 2 — Provider-Agnostic Portability -->
           <g class="build-step" data-step="7">
             <rect x="575" y="340" width="495" height="54" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
-            <text x="822" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#92400E">
-              Provider-Agnostic API (AWS • GCP • Azure • On-Prem)
-            </text>
+            <text x="822" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#92400E">Same API on AWS • GCP • Azure • On-Prem</text>
           </g>
         </svg>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 6: KUBERNETES LIMITS & SERVERLESS (FAAS)                      -->
+    <!-- SLIDE 10: WHERE KUBERNETES FITS                                     -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="5">
+    <section class="slide-layer" data-slide="9">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-3xl font-black text-slate-900">5. Kubernetes Limits &amp; Serverless FaaS</h2>
-        <span class="mono text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Not a Panacea • Event-Driven Compute</span>
+        <h2 class="text-3xl font-black text-slate-900">Where Kubernetes Fits — and Where Simpler Options Win</h2>
+        <span class="mono text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Right Tool per Workload</span>
       </div>
 
       <div class="visual-panel flex-1 p-6 flex items-center justify-center">
         <svg viewBox="0 0 1120 430" class="w-full h-full">
-          <!-- STEP 1: Stateful Database Coordination Box (Left) -->
           <g class="build-step" data-step="1">
             <rect x="35" y="35" width="420" height="360" rx="20" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2.5" />
-            <text x="245" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C" class="mono">KUBERNETES IS NOT A PANACEA</text>
+            <text x="245" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#BE123C" class="mono">NOT EVERYTHING BELONGS ON K8s</text>
             <text x="245" y="104" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">Stateful Databases</text>
-
-            <!-- Coordinated DB Replicas -->
             <rect x="65" y="132" width="110" height="86" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
-            <text x="120" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">DB Node 1</text>
-            <text x="120" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">Unique State</text>
-
+            <text x="120" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Primary</text>
+            <text x="120" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">accepts writes</text>
             <rect x="190" y="132" width="110" height="86" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
-            <text x="245" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">DB Node 2</text>
-            <text x="245" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">Schema Sync</text>
-
+            <text x="245" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Replica</text>
+            <text x="245" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">must stay in sync</text>
             <rect x="315" y="132" width="110" height="86" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
-            <text x="370" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">DB Node 3</text>
-            <text x="370" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">Consistency</text>
-
+            <text x="370" y="170" text-anchor="middle" font-size="14" font-weight="900" fill="#881337">Backups</text>
+            <text x="370" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">must be restorable</text>
             <line x1="175" y1="175" x2="190" y2="175" stroke="#E11D48" stroke-width="3" />
             <line x1="300" y1="175" x2="315" y2="175" stroke="#E11D48" stroke-width="3" />
-
             <rect x="65" y="242" width="360" height="60" rx="12" fill="#FFE4E6" />
-            <text x="245" y="277" text-anchor="middle" font-size="14" font-weight="800" fill="#9F1239">
-              Better Fit: Managed Database Services
-            </text>
-
+            <text x="245" y="277" text-anchor="middle" font-size="14" font-weight="800" fill="#9F1239">Often Better: a Managed Database Service</text>
             <rect x="65" y="316" width="360" height="54" rx="12" fill="#0F172A" />
-            <text x="245" y="348" text-anchor="middle" font-size="13" font-weight="800" fill="#38BDF8">
-              Also: GCP Autopilot Automates K8s Plumbing
-            </text>
+            <text x="245" y="348" text-anchor="middle" font-size="13" font-weight="800" fill="#38BDF8">Or Let a Provider Run K8s (e.g. GKE Autopilot)</text>
           </g>
-
-          <!-- STEP 2: FaaS / Serverless Outer Box (Right) -->
           <g class="build-step" data-step="2">
             <rect x="490" y="35" width="595" height="360" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" />
             <text x="787" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#4338CA" class="mono">SERVERLESS • FUNCTIONS AS A SERVICE (FaaS)</text>
-            <text x="787" y="104" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">AWS Lambda • Google Cloud Functions • Azure</text>
+            <text x="787" y="104" text-anchor="middle" font-size="16" font-weight="900" fill="#0F172A">AWS Lambda • Google Cloud Run functions • Azure Functions</text>
           </g>
-
-          <!-- STEP 3: Inner Box 1 — Event Function 1 -->
           <g class="build-step" data-step="3">
             <rect x="520" y="130" width="166" height="122" rx="14" fill="#2563EB" />
-            <text x="603" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Event Fn #1</text>
-            <text x="603" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#DBEAFE">HTTP Trigger</text>
-            <text x="603" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#93C5FD" class="mono">≤ 15 min max</text>
+            <text x="603" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">HTTP Request</text>
+            <text x="603" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#DBEAFE">runs per call</text>
+            <text x="603" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#93C5FD" class="mono">Lambda ≤ 15 min</text>
           </g>
-
-          <!-- STEP 4: Inner Box 2 — Event Function 2 -->
           <g class="build-step" data-step="4">
             <rect x="704" y="130" width="166" height="122" rx="14" fill="#0D9488" />
-            <text x="787" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Event Fn #2</text>
-            <text x="787" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Vision / AI API</text>
-            <text x="787" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#99F6E4" class="mono">ms Billing</text>
+            <text x="787" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">File Uploaded</text>
+            <text x="787" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">e.g. make thumbnail</text>
+            <text x="787" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#99F6E4" class="mono">billed per ms</text>
           </g>
-
-          <!-- STEP 5: Inner Box 3 — Event Function 3 -->
           <g class="build-step" data-step="5">
             <rect x="888" y="130" width="166" height="122" rx="14" fill="#D97706" />
-            <text x="971" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Event Fn #3</text>
-            <text x="971" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#FEF3C7">Queue Worker</text>
-            <text x="971" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#FDE68A" class="mono">Zero Idle Cost</text>
+            <text x="971" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Queue Message</text>
+            <text x="971" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#FEF3C7">background job</text>
+            <text x="971" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#FDE68A" class="mono">no idle servers</text>
           </g>
-
-          <!-- STEP 6: Knative / OpenFaaS Bridge Box -->
           <g class="build-step" data-step="6">
             <rect x="520" y="276" width="534" height="94" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
-            <text x="787" y="314" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">
-              Knative &amp; OpenFaaS Bridge
-            </text>
-            <text x="787" y="342" text-anchor="middle" font-size="13" font-weight="700" fill="#7DD3FC">
-              Run Short Event Functions + Long Containers Together on Kubernetes
-            </text>
+            <text x="787" y="314" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">Knative &amp; OpenFaaS</text>
+            <text x="787" y="342" text-anchor="middle" font-size="13" font-weight="700" fill="#7DD3FC">Serverless-style functions running on your own Kubernetes</text>
           </g>
         </svg>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 7: 6 CHARACTERISTICS OF CLOUD NATIVE (OUTER + 6 INNER BOXES)  -->
+    <!-- SLIDE 11: TRAITS OF A CLOUD NATIVE SYSTEM (CNCF)                    -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="6">
+    <section class="slide-layer" data-slide="10">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-3xl font-black text-slate-900">6. What Makes a System Cloud Native?</h2>
-        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">CNCF (2015) • Prometheus • Envoy • Helm • gRPC</span>
+        <h2 class="text-3xl font-black text-slate-900">Traits of a Cloud Native System</h2>
+        <span class="mono text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Per the CNCF Cloud Native Definition</span>
       </div>
 
       <div class="visual-panel flex-1 p-6 flex items-center justify-center">
         <svg viewBox="0 0 1120 430" class="w-full h-full">
-          <!-- STEP 1: Outer Cloud Native Architecture Frame -->
           <g class="build-step" data-step="1">
             <rect x="30" y="18" width="1060" height="394" rx="22" fill="#F8FAFC" stroke="#2563EB" stroke-width="3" />
-            <text x="560" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#1E3A8A" class="mono">
-              CLOUD NATIVE ARCHITECTURE (HOW YOUR APPLICATION WORKS, NOT WHERE IT RUNS)
-            </text>
+            <text x="560" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#1E3A8A" class="mono">CLOUD NATIVE IS ABOUT HOW SOFTWARE IS BUILT &amp; RUN — PUBLIC, PRIVATE OR HYBRID</text>
           </g>
-
-          <!-- STEP 2: Trait 1 — Automatable -->
           <g class="build-step" data-step="2">
             <rect x="60" y="76" width="315" height="145" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
-            <text x="217" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#1E3A8A">1. Automatable</text>
-            <text x="217" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">Standard APIs &amp; Formats</text>
-            <text x="217" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Managed by Machines, Not Humans</text>
+            <text x="217" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#1E3A8A">1. Loosely Coupled</text>
+            <text x="217" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">Small services, clear APIs</text>
+            <text x="217" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Change one part without redeploying all</text>
           </g>
-
-          <!-- STEP 3: Trait 2 — Ubiquitous & Flexible -->
           <g class="build-step" data-step="3">
-            <rect x="402" y="76" width="315" height="145" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
-            <text x="560" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#115E59">2. Ubiquitous &amp; Flexible</text>
-            <text x="560" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#0D9488">Decoupled from Hardware</text>
-            <text x="560" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Move Freely Across Nodes &amp; Clouds</text>
+            <rect x="402" y="76" width="315" height="145" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" />
+            <text x="560" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#312E81">2. Resilient</text>
+            <text x="560" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">Expects failure</text>
+            <text x="560" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Replicas, health checks, self-healing</text>
           </g>
-
-          <!-- STEP 4: Trait 3 — Resilient & Scalable -->
           <g class="build-step" data-step="4">
-            <rect x="745" y="76" width="315" height="145" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5" />
-            <text x="902" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#312E81">3. Resilient &amp; Scalable</text>
-            <text x="902" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">No Single Point of Failure</text>
-            <text x="902" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Redundancy &amp; Graceful Degradation</text>
+            <rect x="745" y="76" width="315" height="145" rx="16" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5" />
+            <text x="902" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#881337">3. Observable</text>
+            <text x="902" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#BE123C">See inside while running</text>
+            <text x="902" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Metrics • Logs • Traces</text>
           </g>
-
-          <!-- STEP 5: Trait 4 — Dynamic -->
           <g class="build-step" data-step="5">
             <rect x="60" y="242" width="315" height="145" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" />
-            <text x="217" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#92400E">4. Dynamic</text>
-            <text x="217" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Smart Resource Scheduling</text>
-            <text x="217" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Live Replicas &amp; Zero-Drop Upgrades</text>
+            <text x="217" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#92400E">4. Manageable</text>
+            <text x="217" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Declarative &amp; automated</text>
+            <text x="217" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Repeatable, programmatic changes</text>
           </g>
-
-          <!-- STEP 6: Trait 5 — Observable -->
           <g class="build-step" data-step="6">
-            <rect x="402" y="242" width="315" height="145" rx="16" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5" />
-            <text x="560" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#881337">5. Observable</text>
-            <text x="560" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#BE123C">Deep System Visibility</text>
-            <text x="560" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Monitoring • Logging • Tracing • Metrics</text>
+            <rect x="402" y="242" width="315" height="145" rx="16" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5" />
+            <text x="560" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#115E59">5. Secure</text>
+            <text x="560" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#0D9488">Built in, not bolted on</text>
+            <text x="560" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Least privilege • signed images</text>
           </g>
-
-          <!-- STEP 7: Trait 6 — Distributed Microservices -->
           <g class="build-step" data-step="7">
             <rect x="745" y="242" width="315" height="145" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" />
-            <text x="902" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#065F46">6. Distributed</text>
-            <text x="902" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Cooperating Microservices</text>
-            <text x="902" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Replacing Hard-to-Scale Monoliths</text>
+            <text x="902" y="288" text-anchor="middle" font-size="20" font-weight="900" fill="#065F46">6. Sustainable</text>
+            <text x="902" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Efficient at any scale</text>
+            <text x="902" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Scale with demand, waste less</text>
           </g>
         </svg>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SLIDE 8: THE FUTURE OF OPERATIONS & PLATFORM ENGINEERING            -->
+    <!-- SLIDE 12: HOW OPERATIONS ROLES ARE EVOLVING                         -->
     <!-- =================================================================== -->
-    <section class="slide-layer" data-slide="7">
+    <section class="slide-layer" data-slide="11">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-3xl font-black text-slate-900">7. The Future of Engineering</h2>
-        <span class="mono text-xs font-bold bg-slate-900 text-white px-3 py-1 rounded-full">“It’s All Just Software Now”</span>
+        <h2 class="text-3xl font-black text-slate-900">How Operations Roles Are Evolving</h2>
+        <span class="mono text-xs font-bold bg-slate-900 text-white px-3 py-1 rounded-full">Platform Teams • SRE • You Build It, You Run It</span>
       </div>
 
       <div class="visual-panel flex-1 p-6 flex items-center justify-center">
         <svg viewBox="0 0 1120 430" class="w-full h-full">
-          <!-- STEP 1: Dev + Ops Merged Top Banner -->
           <g class="build-step" data-step="1">
             <rect x="190" y="18" width="740" height="58" rx="14" fill="#2563EB" />
-            <text x="560" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">
-              Dev + Ops Merged: No Devs Who Can’t Ops • No Ops Who Don’t Dev
-            </text>
+            <text x="560" y="53" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">Shared Ownership: Teams Build AND Run Their Services</text>
           </g>
-
-          <!-- STEP 2: Central Platform / Developer Productivity Engineering Box -->
           <g class="build-step" data-step="2">
             <rect x="280" y="94" width="560" height="106" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
-            <text x="560" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#38BDF8" class="mono">
-              CENTRAL TEAM (~75+ ENGINEERS • MATT KLEIN)
-            </text>
-            <text x="560" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">
-              Developer Productivity Engineering
-            </text>
-            <text x="560" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#CBD5E1">
-              Shared Tooling • CI/CD Pipelines • Incident &amp; Core Infrastructure
-            </text>
+            <text x="560" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#38BDF8" class="mono">PLATFORM ENGINEERING TEAM</text>
+            <text x="560" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">Internal Developer Platform</text>
+            <text x="560" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#CBD5E1">Self-service pipelines • clusters • observability • "golden paths"</text>
           </g>
-
-          <!-- STEP 3: Product Squad A + Inner Embedded SRE Box -->
           <g class="build-step" data-step="3">
             <line x1="420" y1="200" x2="210" y2="246" stroke="#0D9488" stroke-width="3.5" class="anim-dash" />
             <rect x="55" y="246" width="310" height="162" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
-            <text x="210" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Squad A</text>
+            <text x="210" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Team A</text>
             <rect x="82" y="298" width="256" height="88" rx="12" fill="#0D9488" />
-            <text x="210" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Embedded SRE</text>
-            <text x="210" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Kubernetes &amp; Reliability</text>
+            <text x="210" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">SRE Practices</text>
+            <text x="210" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">SLOs &amp; error budgets</text>
           </g>
-
-          <!-- STEP 4: Product Squad B + Inner Embedded SRE Box -->
           <g class="build-step" data-step="4">
             <line x1="560" y1="200" x2="560" y2="246" stroke="#0D9488" stroke-width="3.5" class="anim-dash" />
             <rect x="405" y="246" width="310" height="162" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
-            <text x="560" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Squad B</text>
+            <text x="560" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Team B</text>
             <rect x="432" y="298" width="256" height="88" rx="12" fill="#0D9488" />
-            <text x="560" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Embedded SRE</text>
-            <text x="560" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Networking &amp; Performance</text>
+            <text x="560" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">SRE Practices</text>
+            <text x="560" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">On-call &amp; blameless postmortems</text>
           </g>
-
-          <!-- STEP 5: Product Squad C + Inner Embedded SRE Box -->
           <g class="build-step" data-step="5">
             <line x1="700" y1="200" x2="910" y2="246" stroke="#0D9488" stroke-width="3.5" class="anim-dash" />
             <rect x="755" y="246" width="310" height="162" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
-            <text x="910" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Squad C</text>
+            <text x="910" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">Product Team C</text>
             <rect x="782" y="298" width="256" height="88" rx="12" fill="#0D9488" />
-            <text x="910" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">Embedded SRE</text>
-            <text x="910" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">We Are All Engineers</text>
+            <text x="910" y="334" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">SRE Practices</text>
+            <text x="910" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#CCFBF1">Automate away toil</text>
           </g>
         </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 13: CLOSING                                                    -->
+    <!-- =================================================================== -->
+    <section class="slide-layer" data-slide="12">
+      <div class="outer-box navy-border reveal-box build-step"
+           data-step="1"
+           role="group"
+           style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px; background: rgba(255,255,255,0.96); border: 2px solid #0f2537; border-radius: 20px; box-shadow: 0 16px 40px rgba(15,37,55,0.12); display:flex; flex-direction:column;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+          <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
+            <circle cx="24" cy="24" r="23" fill="#00a896" />
+            <path d="M13 24.5 20.5 32 35 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
+        </div>
+        <p style="font-size: 16px; font-weight: 600; color: #475569;">DevOps, cloud, containers and Kubernetes — the foundations of cloud native delivery.</p>
+        <div class="inner-box highlight-blue reveal-box build-step" data-step="2"
+             style="width: 100%; display:flex; align-items:center; justify-content: center; gap: 12px; padding: 14px 18px; border: 1px solid #93c5fd; border-radius: 12px; background: #eff6ff;">
+          <span class="tag-pill blue" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8;">Q&amp;A</span>
+          <div>
+            <div class="item-title" style="font-size: 16px; font-weight: 800; color: #0f2537;">Questions &amp; Discussion</div>
+            <div class="item-sub" style="font-size: 12px; font-weight: 700; color: #64748b;">DevOps practices, cloud models, containers or Kubernetes.</div>
+          </div>
+        </div>
+        <div class="inner-box highlight-teal reveal-box build-step" data-step="3"
+             style="width: 100%; display:flex; align-items:center; justify-content: center; gap: 12px; padding: 14px 18px; border: 1px solid #5eead4; border-radius: 12px; background: #f0fdfa;">
+          <span class="tag-pill teal" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #ccfbf1; color: #0f766e;">UP NEXT</span>
+          <div>
+            <div class="item-title" style="font-size: 16px; font-weight: 800; color: #0f2537;">Hands-On: Containerising a Shopping App and Running It on Kubernetes</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1168,8 +1405,8 @@
   <aside id="script-drawer">
     <div class="p-4 border-b border-slate-700 flex items-center justify-between bg-slate-900">
       <div>
-        <div class="mono text-[11px] uppercase tracking-wider text-sky-400 font-bold">Narration Script (~8.5 Minutes)</div>
-        <div class="text-sm font-bold text-white">Chapter 1: Revolution in the Cloud</div>
+        <div class="mono text-[11px] uppercase tracking-wider text-sky-400 font-bold">Narration Script (~14 Minutes)</div>
+        <div class="text-sm font-bold text-white">Chapter 1: Introduction to DevOps &amp; Cloud Native</div>
       </div>
       <div class="flex items-center gap-2">
         <button id="btn-copy-script" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Copy All</button>
@@ -1179,63 +1416,84 @@
 
     <div id="script-content" class="p-5 overflow-y-auto space-y-5 text-sm leading-relaxed text-slate-200">
       <div class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
-        <strong>Workflow:</strong> Click <strong>BG Image [I]</strong> (or place <code>normalpage-bg.png</code> next to <code>index.html</code>), press <strong>F</strong> for fullscreen, press <strong>H</strong> to hide the bottom bar, and press <strong>Space</strong> at each <span class="cue-badge">STEP</span> cue. The animated guide figure automatically bobs in &amp; out on key beats (or press <strong>M</strong> anytime).
+        <strong>Workflow:</strong> Press <strong>F</strong> for fullscreen, <strong>H</strong> to hide the bar, and <strong>Space</strong> at each <span class="cue-badge">STEP</span> cue. Press <strong>M</strong> to toggle the guide figure.
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="0">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 1 — THE THREE REVOLUTIONS (~60 sec)</div>
-        <p>“Welcome to Chapter 1: <em>Revolution in the Cloud</em>. Philosopher Alan Watts once observed that the world goes round and round like a circle, with no place where it begins. The word <em>revolution</em> literally means circular movement—and modern computing has come full circle. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">Today, three interlinked waves are building a new Cloud Native foundation: first, the creation of the cloud <span class="cue-badge">NEXT STEP</span>; second, the dawn of DevOps <span class="cue-badge">NEXT STEP</span>; and third, the wide adoption of containers. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">Where these three waves converge, a new paradigm emerges: the Cloud Native world—managed dynamically by automation, with Kubernetes acting as its operating system.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 1 — INTRODUCTION TO DEVOPS</div>
+        <p>Welcome to Unit One of Development and Operations. Before we touch any tool, let us agree on what the word DevOps actually means.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> Put simply, DevOps is a way of working where the people who build software and the people who run it share one goal. They lean on automation and quick feedback so that changes can go out often, and go out safely. <span class="cue-badge">STEP 2</span> It rests on three ingredients. The first is people and culture: shared goals instead of finger-pointing, and learning from failures without blame. <span class="cue-badge">STEP 3</span> The second is a set of practices: continuous integration and delivery, describing infrastructure as code, and monitoring what runs in production. <span class="cue-badge">STEP 4</span> The third is tooling: version control, build pipelines, containers and orchestrators like Kubernetes. Tools matter, but on their own they are not DevOps. <span class="cue-badge">STEP 5</span> The usual picture is an infinity loop. There is no finish line — every release feeds information back into the next piece of work. <span class="cue-badge">STEP 6</span> On the development side of the loop we plan a change, write the code, build it, and test it automatically. <span class="cue-badge">STEP 7</span> On the operations side we release it, deploy it, operate it, and monitor it. What we learn from monitoring becomes the next plan. <span class="cue-badge">STEP 8</span> The term itself spread after the first DevOpsDays conference, organised by Patrick Debois in Ghent, Belgium, in 2009. Today it is mainstream practice in most software teams.</p>
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="1">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 2 — CREATION OF THE CLOUD (~65 sec)</div>
-        <p>“Let’s examine the first revolution: the creation of the cloud. <span class="cue-badge">NEXT STEP</span> Back in the 1960s—the bare-metal ‘Iron Age’—computers were gigantic mainframes like NASA’s IBM System/360 housed in remote datacenters. <span class="cue-badge">NEXT STEP</span> Hundreds of users shared those machines remotely and paid strictly for the processor time they used. Even though today’s Apple Watch packs roughly the power of three of those mainframes, that pay-per-use model has come full circle as utility computing. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">The core idea is simple: <strong>buy compute, not a computer</strong>—shifting CapEx into flexible OpEx. <span class="cue-badge">NEXT STEP</span> Through IaaS, we rent raw compute, storage, and networking. <span class="cue-badge">NEXT STEP</span> Through SaaS platforms like PagerDuty, we rent complete cloud applications. <span class="cue-badge">NEXT STEP</span> And through managed services, cloud providers handle databases, queues, and high availability for us.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 2 — THREE FORCES BEHIND CLOUD NATIVE</div>
+        <p>DevOps did not grow alone. Three forces arrived at roughly the same time and reinforced each other.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> Here is the roadmap for this chapter. <span class="cue-badge">STEP 2</span> First, the cloud: computing power you rent through an API instead of buying and racking yourself. <span class="cue-badge">STEP 3</span> Second, DevOps: the culture and automation we just introduced. <span class="cue-badge">STEP 4</span> Third, containers: a light, portable way to package an application with everything it needs. <span class="cue-badge">STEP 5</span> Where all three overlap we get cloud native computing — and Kubernetes is the platform that sits at its centre.</p>
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="2">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 3 — DAWN OF DEVOPS &amp; IaC (~70 sec)</div>
-        <p>“Cloud complexity sparked our second revolution: DevOps. <span class="cue-badge">NEXT STEP</span> Historically, developers and operations teams sat behind a brick wall of conflicting incentives—developers rushed out features while operations guarded stability. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">DevOps replaces that wall with a continuous feedback loop across building, testing, deploying, and telemetry. John Willis captures DevOps through four pillars called CAMS: first, Culture <span class="cue-badge">NEXT STEP</span>; second, Automation <span class="cue-badge">NEXT STEP</span>; third, Measurement <span class="cue-badge">NEXT STEP</span>; and fourth, Sharing. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">Meanwhile, Infrastructure as Code—or IaC—turns cloud provisioning into version-controlled software, automatically configuring networks, load balancers, and DNS. <span class="cue-badge">NEXT STEP</span> And contrary to the ‘NoOps’ fallacy, operations work doesn’t vanish—it shifts left into automated CI/CD tests and security checks before release.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 3 — FROM TIME-SHARING MAINFRAMES TO THE ON-DEMAND CLOUD</div>
+        <p>The idea of renting computing is older than most people think.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> In the 1960s and 70s, computers were huge and expensive, so organisations owned one big machine and shared it. <span class="cue-badge">STEP 2</span> Many users took turns on that one machine and were charged for the processor time they consumed. That is the seed of utility computing: pay for what you use, like electricity. <span class="cue-badge">STEP 3</span> Modern public clouds such as AWS, Google Cloud and Azure apply the same idea at internet scale. <span class="cue-badge">STEP 4</span> Financially, the big shift is from capital spending — buying servers up front — to operating spending, where you pay monthly for what you actually used. <span class="cue-badge">STEP 5</span> Operationally, a new server is a self-service API call that takes minutes, not a purchase order that takes months. <span class="cue-badge">STEP 6</span> And providers now run whole building blocks for you — databases, queues, monitoring — so your team can focus on its own product.</p>
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="3">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 4 — CONTAINERS VS. VIRTUAL MACHINES (~75 sec)</div>
-        <p>“Inspired by Malcolm McLean’s 1950s intermodal shipping containers, software containers solved the deployment problem—and overtook Virtual Machines. <span class="cue-badge">NEXT STEP</span> A typical Virtual Machine image is around 1 gibibyte or larger. <span class="cue-badge">NEXT STEP</span> It runs atop a hypervisor emulating physical hardware, imposing roughly a 30% CPU performance penalty. <span class="cue-badge">NEXT STEP</span> Inside, each VM bundles a full Guest OS alongside unused libraries <span class="cue-badge">NEXT STEP</span>—duplicating heavy operating systems for every app. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">By contrast, containers can be a hundred times smaller, sharing the host Linux kernel at native binary speed. <span class="cue-badge">NEXT STEP</span> A container runtime assembles addressable filesystem layers—like a shared Debian base layer cached once on disk. <span class="cue-badge">NEXT STEP</span> Inside, Container 1 hermetically packages its own code and binaries <span class="cue-badge">NEXT STEP</span>; Container 2 stays portable across laptops and clouds <span class="cue-badge">NEXT STEP</span>; and Container 3 acts as a reusable, scalable unit.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 4 — WHAT COUNTS AS "CLOUD"? CHARACTERISTICS &AMP; MODELS</div>
+        <p>The word cloud gets used loosely, so let us use a precise definition. The US National Institute of Standards and Technology, NIST, published one that is still the standard reference.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> NIST lists five essential characteristics: on-demand self-service, broad network access, resource pooling across many customers, rapid elasticity to grow and shrink, and measured service so usage is metered. If one is missing, it is not really cloud. <span class="cue-badge">STEP 2</span> Next, three service models. The question each one answers is: which layers do you manage, and which does the provider manage? <span class="cue-badge">STEP 3</span> With Infrastructure as a Service, the provider gives you virtual machines, storage and networks. You still manage the operating system, the runtime and your application. <span class="cue-badge">STEP 4</span> With Platform as a Service, the provider also runs the operating system and runtime. You bring only your application and its data. <span class="cue-badge">STEP 5</span> With Software as a Service, you simply use a finished application, such as web mail. The provider manages everything. <span class="cue-badge">STEP 6</span> Finally, four deployment models describe who the cloud is for: public, open to anyone; private, for one organisation; community, shared by groups with common needs; and hybrid, which joins two or more of these.</p>
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="4">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 5 — KUBERNETES ORCHESTRATION (~70 sec)</div>
-        <p>“Running thousands of containers requires an orchestrator. <span class="cue-badge">NEXT STEP</span> Drawing on Google’s internal Borg and Omega systems, Kubernetes—Greek for ‘helmsman’—unifies machines into one compute substrate. <span class="cue-badge">NEXT STEP</span> It joins Worker Node 1 <span class="cue-badge">NEXT STEP</span>, Worker Node 2 <span class="cue-badge">NEXT STEP</span>, and Worker Node 3 into a single fault-tolerant cluster. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">Inside those nodes, Kubernetes schedules and manages application pods automatically. <span class="cue-badge">NEXT STEP</span> Out of the box, you get zero-downtime rolling updates, canary and blue-green rollouts, and CPU-driven autoscaling. <span class="cue-badge">NEXT STEP</span> Best of all, Kubernetes is provider-agnostic—mapping your workloads cleanly across AWS, GCP, Azure, or on-prem clusters.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 5 — TEARING DOWN THE WALL BETWEEN DEV AND OPS</div>
+        <p>Now let us see why DevOps was needed in the first place.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> Traditionally, developers were rewarded for shipping change, while operations was rewarded for keeping things stable. Code was thrown over a wall, and each side blamed the other when it broke. <span class="cue-badge">STEP 2</span> DevOps replaces the wall with one loop: ship small changes, learn from how they behave in production, and repeat. <span class="cue-badge">STEP 3</span> A common way to summarise the movement is CAMS, an acronym popularised by Damon Edwards and John Willis around 2010. C is for culture — shared ownership. <span class="cue-badge">STEP 4</span> A is for automation — let machines do repeatable work such as builds, tests and deployments. <span class="cue-badge">STEP 5</span> M is for measurement — decide using data rather than opinion. <span class="cue-badge">STEP 6</span> And S is for sharing — knowledge, tools and lessons spread across teams. <span class="cue-badge">STEP 7</span> A key practice is infrastructure as code. Servers and networks are described in text files that are reviewed in Git, so the same code produces the same environment every time. <span class="cue-badge">STEP 8</span> One misunderstanding is that DevOps means no more operations. In reality, operations work moves earlier, into the pipeline, as automated tests, security scans and policy checks.</p>
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="5">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 6 — KUBERNETES LIMITS &amp; SERVERLESS FAAS (~65 sec)</div>
-        <p>“Still, Kubernetes is not a panacea. <span class="cue-badge">NEXT STEP</span> Stateful databases require strict node coordination for schema changes and data consistency, making managed database services more cost-effective—while tools like GCP Autopilot automate Kubernetes plumbing itself. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">For event-driven workloads, serverless Functions as a Service—like AWS Lambda and Google Cloud Functions—execute short jobs without server management: <span class="cue-badge">NEXT STEP</span> Function 1 handles HTTP triggers up to 15 minutes <span class="cue-badge">NEXT STEP</span>; Function 2 integrates cloud AI APIs with millisecond billing <span class="cue-badge">NEXT STEP</span>; and Function 3 processes queues with zero idle cost. <span class="cue-badge">NEXT STEP</span> Finally, Knative and OpenFaaS bridge serverless functions directly onto Kubernetes.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 6 — DELIVERY PIPELINES AND HOW TO MEASURE THEM</div>
+        <p>Automation in DevOps usually takes the shape of a delivery pipeline.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> A pipeline is a series of automated stages that every change passes through. <span class="cue-badge">STEP 2</span> Continuous integration covers the first part: developers merge small changes often, and each change is automatically built and tested, including security scans. <span class="cue-badge">STEP 3</span> Continuous delivery continues from there: the change is packaged — today usually as a container image — and kept in a state where it can be released at any time. With continuous deployment, it goes all the way to production automatically, and then we observe it. <span class="cue-badge">STEP 4</span> What we observe in production flows back and shapes the next commit. <span class="cue-badge">STEP 5</span> How do we know if a team is delivering well? Google's DORA research programme publishes a small set of software-delivery metrics that balance speed against stability. <span class="cue-badge">STEP 6</span> Three measure throughput: change lead time, from commit to running in production; deployment frequency; and failed deployment recovery time, which is how quickly you recover from a bad release. <span class="cue-badge">STEP 7</span> Two measure instability: change fail rate, the share of deployments that need a fix or rollback, and deployment rework rate, the share of deployments that were unplanned fixes for incidents. Strong teams do well on both sides at once.</p>
       </div>
 
       <div class="script-sec border-b border-slate-800 pb-4" data-sec="6">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 7 — 6 CHARACTERISTICS OF CLOUD NATIVE (~65 sec)</div>
-        <p>“Founded in 2015 alongside Prometheus, Envoy, Helm, and gRPC, the CNCF defines cloud native systems around how applications work, not just where they run. <span class="cue-badge">NEXT STEP</span> Six core traits define this architecture: <span class="cue-badge">NEXT STEP</span> first, Automatable via standard machine-readable APIs; <span class="cue-badge">NEXT STEP</span> second, Ubiquitous and flexible across nodes and clouds; <span class="cue-badge">NEXT STEP</span> third, Resilient and scalable with zero single points of failure; <span class="cue-badge">NEXT STEP</span> fourth, Dynamic resource scheduling with live updates; <span class="cue-badge">NEXT STEP</span> fifth, Observable through logging, metrics, and tracing; <span class="cue-badge">NEXT STEP</span> and sixth, Distributed into cooperating microservices rather than giant monoliths.”</p>
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 7 — PACKAGING SOFTWARE: VIRTUAL MACHINES VS. CONTAINERS</div>
+        <p>The third force is containers. To appreciate them, compare them with virtual machines.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> Virtual machines start from a physical server. <span class="cue-badge">STEP 2</span> A hypervisor sits on top and presents virtual hardware to each VM. <span class="cue-badge">STEP 3</span> Each VM boots a complete guest operating system with its own kernel before your application runs. <span class="cue-badge">STEP 4</span> A second application means a second full operating system, which is why VM images are often gigabytes in size and take time to start. <span class="cue-badge">STEP 5</span> Containers take a different approach. All containers on a host share the host's Linux kernel. Isolation comes from kernel features called namespaces, which limit what a process can see, and control groups, which limit what it can use. <span class="cue-badge">STEP 6</span> A container runtime starts and stops them. Images are built in layers, so a common base layer is stored once and reused by many images. <span class="cue-badge">STEP 7</span> Each container holds just the application and its libraries. <span class="cue-badge">STEP 8</span> That makes it portable: the same image runs on a laptop, a test server or the cloud. <span class="cue-badge">STEP 9</span> Images are often just megabytes, start in seconds, and each container can be scaled on its own.</p>
       </div>
 
-      <div class="script-sec pb-6" data-sec="7">
-        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 8 — THE FUTURE OF ENGINEERING (~55 sec)</div>
-        <p>“Finally, what does this mean for engineering teams? <span class="cue-badge">NEXT STEP</span> Dev and Ops are merging—there is no longer room for devs who can’t ops, or ops who don’t dev. <span class="cue-badge">NEXT STEP</span> As Lyft’s Matt Klein noted, past roughly 75 engineers, a central Developer Productivity Engineering—or Platform—team builds shared tooling and core infrastructure. <span class="cue-badge">NEXT STEP</span></p>
-        <p class="mt-2">To bridge that central platform to product teams, embedded Site Reliability Engineers join Product Squad A <span class="cue-badge">NEXT STEP</span>, Product Squad B <span class="cue-badge">NEXT STEP</span>, and Product Squad C—bringing Kubernetes, networking, and reliability expertise directly into every squad. It’s all just software now, and we are all engineers. Thanks for watching!”</p>
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="7">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 8 — MILESTONES ON THE ROAD TO CONTAINERS AND KUBERNETES</div>
+        <p>Containers feel new, but they are built on decades of operating-system work.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> In 1979, Unix gained chroot, which gives a process its own view of the root folder. In 2000, FreeBSD jails went further and created isolated mini-systems on a single host. <span class="cue-badge">STEP 2</span> Around 2008, the Linux kernel had control groups and namespaces, and the LXC project combined them into Linux containers. <span class="cue-badge">STEP 3</span> In 2013, Docker made containers easy for everyday developers, with a simple image format and tools to build and share images. <span class="cue-badge">STEP 4</span> In 2014, Google open-sourced Kubernetes, drawing on its experience running containers internally at very large scale. <span class="cue-badge">STEP 5</span> 2015 was a big year: Kubernetes reached version 1.0, the Cloud Native Computing Foundation, CNCF, was formed to look after it, and the Open Container Initiative began standardising image and runtime formats. <span class="cue-badge">STEP 6</span> In 2018, Kubernetes became the first project to graduate from the CNCF, a signal that it was mature and widely adopted. <span class="cue-badge">STEP 7</span> And in 2022, Kubernetes 1.24 removed its built-in Docker shim. Clusters now use runtimes that implement the Container Runtime Interface, such as containerd or CRI-O. Images built with Docker still run, because they follow the OCI standard.</p>
       </div>
 
-      <div class="script-block">
-        <h4>Slide 8 — Closing &amp; Q&amp;A</h4>
-        <p><span class="cue-badge">[STEP 10]</span> Thank you for exploring the cloud native foundations that bring cloud platforms, DevOps, containers, and Kubernetes together.</p>
-        <p class="mt-2"><span class="cue-badge">[STEP 11]</span> The floor is open for questions about architecture, workflow, or implementation.</p>
-        <p class="mt-2"><span class="cue-badge">[STEP 12]</span> Up next, we will build and run our first container on Kubernetes using Go and kubectl.</p>
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="8">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 9 — ORCHESTRATING CONTAINERS AT SCALE WITH KUBERNETES</div>
+        <p>Running one container is easy. Running hundreds across many machines needs an orchestrator. Kubernetes — Greek for helmsman — is the most widely used one.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> At the top is the control plane. You tell it the state you want — for example, three copies of this app — and it works continuously to keep reality matching that wish. <span class="cue-badge">STEP 2</span> The actual containers run on worker nodes. <span class="cue-badge">STEP 3</span> A cluster can have a handful of nodes or thousands. <span class="cue-badge">STEP 4</span> The control plane decides which node should run each workload. <span class="cue-badge">STEP 5</span> Look at what it handles for us: rolling out version two of the web app without downtime, adding an extra API replica when load rises, restarting a crashed worker, and moving the cache to another node if one fails. <span class="cue-badge">STEP 6</span> In short: scheduling, self-healing, rollouts and autoscaling, all automatic. <span class="cue-badge">STEP 7</span> And because the Kubernetes API is the same on AWS, Google Cloud, Azure or your own data centre, your deployment files are portable between them.</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="9">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 10 — WHERE KUBERNETES FITS — AND WHERE SIMPLER OPTIONS WIN</div>
+        <p>Kubernetes is powerful, but it is not always the right answer.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> Databases are a good example. A primary accepts writes, replicas must stay in sync, and backups must actually restore. You can run that on Kubernetes, but it takes real expertise. Many teams prefer a managed database service, or let a provider run Kubernetes itself, for instance with GKE Autopilot. <span class="cue-badge">STEP 2</span> At the other end of the scale is serverless, also called Functions as a Service, offered by AWS Lambda, Google Cloud Run functions and Azure Functions. <span class="cue-badge">STEP 3</span> A function runs only when something calls it, such as an HTTP request. AWS Lambda, for example, allows a single run of up to fifteen minutes. <span class="cue-badge">STEP 4</span> It can react to an event, like a file upload that needs a thumbnail, and you are billed only for the milliseconds it runs. <span class="cue-badge">STEP 5</span> Or it can process background messages from a queue, with no idle servers to pay for. <span class="cue-badge">STEP 6</span> And if you want that serverless style on your own cluster, projects like Knative and OpenFaaS provide it on top of Kubernetes.</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="10">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 11 — TRAITS OF A CLOUD NATIVE SYSTEM</div>
+        <p>So what exactly is cloud native? The CNCF publishes an official definition, and it describes a set of qualities rather than a list of products.</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> First, cloud native is about how software is built and run. It applies in public, private or hybrid clouds. <span class="cue-badge">STEP 2</span> Systems are loosely coupled: small services with clear APIs, so one part can change without redeploying everything. <span class="cue-badge">STEP 3</span> They are resilient: they expect failure and recover using replicas, health checks and self-healing. <span class="cue-badge">STEP 4</span> They are observable: metrics, logs and traces let us see what is happening inside while they run. <span class="cue-badge">STEP 5</span> They are manageable: changes are declarative and automated, so they are repeatable. <span class="cue-badge">STEP 6</span> They are secure: security is built in from the start — least privilege, signed images — not bolted on later. <span class="cue-badge">STEP 7</span> And they are sustainable: they scale with demand and avoid wasting resources. Containers, microservices, immutable infrastructure and declarative APIs are the techniques that help achieve these traits.</p>
+      </div>
+
+      <div class="script-sec border-b border-slate-800 pb-4" data-sec="11">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 12 — HOW OPERATIONS ROLES ARE EVOLVING</div>
+        <p>Finally, what does all this mean for people working in operations?</p>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> The big idea is shared ownership. As Amazon's CTO Werner Vogels put it: you build it, you run it. Teams that write a service also look after it in production. <span class="cue-badge">STEP 2</span> Operations specialists increasingly form platform engineering teams. They build an internal developer platform: self-service pipelines, clusters and monitoring, with recommended 'golden paths' that make the right way the easy way. <span class="cue-badge">STEP 3</span> Product teams use that platform and adopt site reliability engineering practices, which come from Google. One is setting service level objectives and an error budget — the amount of unreliability you can tolerate before you slow down new features. <span class="cue-badge">STEP 4</span> Another is sharing on-call duty and writing blameless postmortems after incidents, so the system improves instead of people being blamed. <span class="cue-badge">STEP 5</span> A third is automating away toil — repetitive manual work that does not add lasting value. Operations does not disappear; it becomes engineering.</p>
+      </div>
+
+      <div class="script-sec pb-6" data-sec="12">
+        <div class="mono text-xs font-bold text-amber-400 mb-1">SLIDE 13 — THANK YOU &AMP; CLOSING</div>
+        <p class="mt-2"><span class="cue-badge">STEP 1</span> Thank you. We covered what DevOps is, how the cloud and containers emerged, how Kubernetes orchestrates them, and what cloud native really means. <span class="cue-badge">STEP 2</span> The floor is open for questions on DevOps practices, cloud models, containers or Kubernetes. <span class="cue-badge">STEP 3</span> In the next chapter we move to hands-on work: we containerise a real shopping application and run it on Kubernetes.</p>
       </div>
     </div>
   </aside>
@@ -1261,54 +1519,72 @@
       let manualMascotOverride = null;
 
       const slideQuotes = {
-        8: "Thanks for watching! Up next: building and running our first container on Kubernetes."
+        12: "Thank you. Next up: hands-on containers and Kubernetes with a real shopping app."
       };
-      if (slides[8]) slides[8].setAttribute('aria-label', slideQuotes[8]);
+      if (slides[12]) slides[12].setAttribute('aria-label', slideQuotes[12]);
 
       // Choreographed appearances: [slideIndex]: { [stepIndex]: { show, side, pose, text } }
       const mascotChoreography = {
         0: {
-          0: { show: true, side: 'left', pose: 'wave', text: 'Welcome!' },
-          1: { show: true, side: 'left', pose: 'point', text: 'Cloud Native!' },
-          4: { show: true, side: 'left', pose: 'cheer', text: '3 Revolutions!' },
-          5: { show: false }
+          0: {"show": true, "side": "right", "pose": "wave", "text": "Welcome!"},
+          1: {"show": false},
+          5: {"show": true, "side": "left", "pose": "point", "text": "Never-ending loop!"},
+          6: {"show": false}
         },
         1: {
-          2: { show: true, side: 'right', pose: 'think', text: 'Full Circle!' },
-          6: { show: true, side: 'left', pose: 'point', text: 'CapEx → OpEx' }
+          1: {"show": true, "side": "left", "pose": "point", "text": "Our roadmap"},
+          2: {"show": false},
+          5: {"show": true, "side": "left", "pose": "cheer", "text": "Cloud Native!"}
         },
         2: {
-          2: { show: true, side: 'right', pose: 'point', text: 'C-A-M-S!' },
-          6: { show: false },
-          8: { show: true, side: 'left', pose: 'point', text: 'NoOps = Myth!' }
+          2: {"show": true, "side": "left", "pose": "think", "text": "Pay per use!"},
+          3: {"show": false},
+          4: {"show": true, "side": "left", "pose": "point", "text": "CapEx → OpEx"},
+          5: {"show": false}
         },
         3: {
-          4: { show: true, side: 'right', pose: 'think', text: 'Heavy VMs!' },
-          5: { show: false },
-          9: { show: true, side: 'left', pose: 'cheer', text: '100× Smaller!' }
+          1: {"show": false},
+          6: {"show": false}
         },
         4: {
-          1: { show: true, side: 'left', pose: 'point', text: 'The Helmsman!' },
-          2: { show: false },
-          7: { show: true, side: 'right', pose: 'cheer', text: 'Any Cloud!' }
+          3: {"show": true, "side": "right", "pose": "point", "text": "C-A-M-S!"},
+          7: {"show": false},
+          8: {"show": true, "side": "left", "pose": "think", "text": "Ops shifts left!"}
         },
         5: {
-          1: { show: true, side: 'right', pose: 'think', text: 'Stateful DBs!' },
-          2: { show: false },
-          6: { show: true, side: 'left', pose: 'point', text: 'Knative Bridge' }
+          4: {"show": true, "side": "right", "pose": "point", "text": "Feedback loop"},
+          5: {"show": false}
         },
         6: {
-          1: { show: true, side: 'left', pose: 'point', text: '6 Core Traits!' },
-          2: { show: false },
-          7: { show: true, side: 'left', pose: 'cheer', text: 'Microservices!' }
+          4: {"show": true, "side": "right", "pose": "think", "text": "Heavy VMs!"},
+          5: {"show": false},
+          9: {"show": true, "side": "left", "pose": "cheer", "text": "Light & fast!"}
         },
         7: {
-          2: { show: true, side: 'left', pose: 'point', text: 'Platform Team' },
-          3: { show: false },
-          5: { show: true, side: 'right', pose: 'cheer', text: 'All Engineers!' }
+          3: {"show": true, "side": "left", "pose": "cheer", "text": "Docker era!"},
+          4: {"show": false}
         },
         8: {
-          3: { show: true, side: 'right', pose: 'wave', text: 'Goodbye!' }
+          1: {"show": true, "side": "left", "pose": "point", "text": "The Helmsman!"},
+          2: {"show": false}
+        },
+        9: {
+          1: {"show": true, "side": "right", "pose": "think", "text": "Stateful DBs!"},
+          2: {"show": false},
+          6: {"show": true, "side": "left", "pose": "point", "text": "Knative bridge"}
+        },
+        10: {
+          1: {"show": true, "side": "left", "pose": "point", "text": "CNCF says…"},
+          2: {"show": false}
+        },
+        11: {
+          1: {"show": true, "side": "left", "pose": "point", "text": "Build it, run it!"},
+          2: {"show": false},
+          5: {"show": true, "side": "left", "pose": "cheer", "text": "Less toil!"}
+        },
+        12: {
+          0: {"show": true, "side": "left", "pose": "wave", "text": "Thanks!"},
+          3: {"show": true, "side": "left", "pose": "cheer", "text": "Ch 2 next!"}
         }
       };
 

@@ -583,87 +583,83 @@
   <div id="stage-wrapper">
 
     <!-- =========================================================
-         SLIDE 1: CHAPTER 2 TOOLCHAIN & WORKFLOW MAP
+         SLIDE 1: HANDS-ON ROADMAP (SHOPPING APP → PODS)
          ========================================================= -->
     <section class="slide active" data-slide="1">
       <div class="slide-header">
         <span class="chapter-badge">Chapter 2</span>
-        <h1 class="slide-title">First Steps with Kubernetes: End-to-End Workflow</h1>
+        <h1 class="slide-title">Hands-On Roadmap: Shopping App from Repo to Pods</h1>
       </div>
 
       <div class="grid-4" style="align-items: start; padding-top: 22px;">
-        <!-- Box 1: Source Code -->
         <div class="outer-box navy-border reveal-box" data-step="1" data-mascot="show-right">
-          <div class="box-label">1. Source Code <span class="tag-pill blue">Git + Go</span></div>
+          <div class="box-label">1. Get the Code <span class="tag-pill blue">Git</span></div>
           <div class="inner-box highlight-blue reveal-box" data-step="2">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
             <div>
-              <div class="item-title">Git Clone</div>
-              <div class="item-sub">demo/hello repo</div>
+              <div class="item-title">git clone</div>
+              <div class="item-sub">aditya-karumbaiah/shopping-app</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="3">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             <div>
-              <div class="item-title">main.go</div>
-              <div class="item-sub">HTTP server :8888</div>
+              <div class="item-title">Two Services</div>
+              <div class="item-sub">Flask API + nginx storefront</div>
             </div>
           </div>
         </div>
 
-        <!-- Box 2: Container Build -->
         <div class="outer-box blue-border reveal-box" data-step="4">
-          <div class="box-label">2. Containerize <span class="tag-pill blue">Docker</span></div>
+          <div class="box-label">2. Build Images <span class="tag-pill blue">Docker</span></div>
           <div class="inner-box highlight-blue reveal-box" data-step="5">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <div>
-              <div class="item-title">Dockerfile</div>
-              <div class="item-sub">Multistage recipe</div>
+              <div class="item-title">Two Dockerfiles</div>
+              <div class="item-sub">backend/ &amp; frontend/</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="6">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0077b6" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
             <div>
-              <div class="item-title">myhello Image</div>
-              <div class="item-sub">Self-contained binary</div>
+              <div class="item-title">Compose Test Run</div>
+              <div class="item-sub">localhost:8080 on your laptop</div>
             </div>
           </div>
         </div>
 
-        <!-- Box 3: Registry -->
         <div class="outer-box amber-border reveal-box" data-step="7">
-          <div class="box-label">3. Distribute <span class="tag-pill amber">Registry</span></div>
+          <div class="box-label">3. Share <span class="tag-pill amber">Registry</span></div>
           <div class="inner-box highlight-amber reveal-box" data-step="8">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
             <div>
-              <div class="item-title">Docker Hub</div>
-              <div class="item-sub">docker login &amp; push</div>
+              <div class="item-title">Tag with Your ID</div>
+              <div class="item-sub">ID/shop-backend:1.0</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="9">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             <div>
-              <div class="item-title">Unique Tag</div>
-              <div class="item-sub">ID/myhello:latest</div>
+              <div class="item-title">docker push</div>
+              <div class="item-sub">Any node can now pull it</div>
             </div>
           </div>
         </div>
 
-        <!-- Box 4: Kubernetes -->
         <div class="outer-box teal-border reveal-box" data-step="10">
-          <div class="box-label">4. Orchestrate <span class="tag-pill teal">K8s</span></div>
+          <div class="box-label">4. Run on K8s <span class="tag-pill teal">kubectl</span></div>
           <div class="inner-box highlight-teal reveal-box" data-step="11">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
             <div>
               <div class="item-title">Local Cluster</div>
-              <div class="item-sub">Docker Desktop / Minikube</div>
+              <div class="item-sub">Docker Desktop or minikube</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="12">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             <div>
-              <div class="item-title">kubectl CLI</div>
-              <div class="item-sub">Deploy &amp; inspect Pods</div>
+              <div class="item-title">Pods + Service</div>
+              <div class="item-sub">run · expose · port-forward</div>
             </div>
           </div>
         </div>
@@ -671,70 +667,71 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 2: DOCKER ARCHITECTURE & RUNNING FIRST CONTAINER
+         SLIDE 2: DOCKER BUILDING BLOCKS & FIRST CONTAINER
          ========================================================= -->
     <section class="slide" data-slide="2">
       <div class="slide-header">
-        <span class="chapter-badge">Docker Engine</span>
-        <h1 class="slide-title">What Is Docker &amp; Running Your First Image</h1>
+        <span class="chapter-badge">Docker Basics</span>
+        <h1 class="slide-title">Docker Building Blocks &amp; a First Container Run</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left Outer Box: 4 Pillars of Docker -->
         <div class="outer-box blue-border reveal-box" data-step="13" data-mascot="show-left">
-          <div class="box-label">Docker = 4 Core Components <span class="tag-pill blue">Platform</span></div>
+          <div class="box-label">The Pieces You Will Use <span class="tag-pill blue">Vocabulary</span></div>
           <div class="inner-box highlight-blue reveal-box" data-step="14">
-            <span class="tag-pill blue">01</span>
+            <span class="tag-pill blue">Image</span>
             <div>
-              <div class="item-title">Container Image Format</div>
-              <div class="item-sub">Single immutable binary ("ZIP-like") with unique ID</div>
+              <div class="item-title">Read-Only Template</div>
+              <div class="item-sub">Layered filesystem + start command, identified by a name:tag and a digest</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="15">
-            <span class="tag-pill blue">02</span>
+            <span class="tag-pill blue">Container</span>
             <div>
-              <div class="item-title">Container Runtime Library</div>
-              <div class="item-sub">Manages full container execution lifecycle</div>
+              <div class="item-title">A Running Instance of an Image</div>
+              <div class="item-sub">Isolated process with its own filesystem view, network &amp; resource limits</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="16">
-            <span class="tag-pill blue">03</span>
+            <span class="tag-pill blue">Engine</span>
             <div>
-              <div class="item-title">Command-Line Tool (CLI)</div>
-              <div class="item-sub">docker build, run, tag, push commands</div>
+              <div class="item-title">Daemon + CLI + REST API</div>
+              <div class="item-sub">The <code>docker</code> CLI sends requests to the engine, which builds and runs containers</div>
             </div>
           </div>
           <div class="inner-box reveal-box" data-step="17">
-            <span class="tag-pill blue">04</span>
+            <span class="tag-pill blue">Registry</span>
             <div>
-              <div class="item-title">Management API</div>
-              <div class="item-sub">Programmatic control over daemon &amp; containers</div>
+              <div class="item-title">Image Storage &amp; Distribution</div>
+              <div class="item-sub">Docker Hub is the default; images are pulled on demand</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Terminal Execution -->
         <div class="outer-box navy-border reveal-box" data-step="18">
-          <div class="box-label">Live Container Execution <span class="tag-pill teal">Demo App</span></div>
-
+          <div class="box-label">First Run: Check the Toolchain <span class="tag-pill teal">Terminal</span></div>
           <div class="code-window reveal-box" data-step="19">
             <div class="code-header">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
               <span class="code-filename">terminal — verify &amp; run</span>
             </div>
-            <div class="code-body"><span class="cmt"># 1. Verify Docker installation</span>
+            <div class="code-body"><span class="cmt"># 1. Is the client talking to the engine?</span>
 $ <span class="cmd">docker version</span>
-<span class="out">Version: 20.10.7</span>
 
-<span class="cmt"># 2. Pull &amp; run prebuilt demo container</span>
-$ <span class="cmd">docker container run</span> <span class="flag">-p 9999:8888 --name hello</span> <span class="str">cloudnatived/demo:hello</span></div>
+<span class="cmt"># 2. Pull &amp; run Docker's official test image</span>
+$ <span class="cmd">docker container run</span> <span class="flag">--rm</span> <span class="str">hello-world</span>
+<span class="out">Unable to find image 'hello-world:latest' locally</span>
+<span class="out">...</span>
+<span class="out">Hello from Docker!</span>
+
+<span class="cmt"># 3. List containers (including stopped ones)</span>
+$ <span class="cmd">docker container ls</span> <span class="flag">-a</span></div>
           </div>
-
           <div class="inner-box highlight-teal reveal-box" data-step="20">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
             <div>
-              <div class="item-title">http://localhost:9999/ → "Hello, 世界"</div>
-              <div class="item-sub">Auto-downloads image, unpacks, and serves HTTP traffic</div>
+              <div class="item-title">Pull → Create → Start → Exit</div>
+              <div class="item-sub">Missing images are fetched automatically; <code>--rm</code> deletes the container when it stops</div>
             </div>
           </div>
         </div>
@@ -742,76 +739,66 @@ $ <span class="cmd">docker container run</span> <span class="flag">-p 9999:8888 
     </section>
 
     <!-- =========================================================
-         SLIDE 3: INSIDE THE GO DEMO APPLICATION (main.go)
+         SLIDE 3: MEET THE DEMO APPLICATION
          ========================================================= -->
     <section class="slide" data-slide="3">
       <div class="slide-header">
-        <span class="chapter-badge">Application Code</span>
-        <h1 class="slide-title">Inside the Demo App: Git &amp; Go (main.go)</h1>
+        <span class="chapter-badge">Demo Application</span>
+        <h1 class="slide-title">Meet the Demo: A Two-Service Shopping Storefront</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left: Code Window -->
         <div class="outer-box navy-border reveal-box" data-step="21" data-mascot="show-right">
-          <div class="box-label">demo/hello/main.go <span class="tag-pill blue">Go 1.17+</span></div>
+          <div class="box-label">Repository Layout <span class="tag-pill blue">shopping-app</span></div>
           <div class="code-window reveal-box" data-step="22" style="flex:1;">
             <div class="code-header">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-              <span class="code-filename">main.go — HTTP Server</span>
+              <span class="code-filename">github.com/aditya-karumbaiah/shopping-app</span>
             </div>
-            <div class="code-body"><span class="kw">package</span> main
-
-<span class="kw">import</span> (
-    <span class="str">"fmt"</span>
-    <span class="str">"log"</span>
-    <span class="str">"net/http"</span>
-)
-
-<span class="kw">func</span> <span class="fn">handler</span>(w http.ResponseWriter, r *http.Request) {
-    fmt.<span class="fn">Fprintln</span>(w, <span class="str">"Hello, 世界"</span>)
-}
-
-<span class="kw">func</span> <span class="fn">main</span>() {
-    http.<span class="fn">HandleFunc</span>(<span class="str">"/"</span>, handler)
-    fmt.<span class="fn">Println</span>(<span class="str">"Running demo app. Press Ctrl+C to exit..."</span>)
-    log.<span class="fn">Fatal</span>(http.<span class="fn">ListenAndServe</span>(<span class="str">":8888"</span>, <span class="kw">nil</span>))
-}</div>
+            <div class="code-body">shopping-app/
+├── <span class="kw">backend/</span>            <span class="cmt"># Python API service</span>
+│   ├── app.py
+│   ├── products.json   <span class="cmt"># mock catalog (6 items)</span>
+│   ├── requirements.txt <span class="cmt"># Flask==3.1.1</span>
+│   ├── test_app.py     <span class="cmt"># unittest checks</span>
+│   └── <span class="fn">Dockerfile</span>
+├── <span class="kw">frontend/</span>           <span class="cmt"># static storefront</span>
+│   ├── index.html  app.js  styles.css
+│   ├── nginx.conf      <span class="cmt"># proxies /api/</span>
+│   └── <span class="fn">Dockerfile</span>
+├── <span class="str">compose.yaml</span>        <span class="cmt"># runs both together</span>
+└── README.md</div>
           </div>
         </div>
 
-        <!-- Right: Code Breakdown Boxes -->
         <div class="outer-box blue-border reveal-box" data-step="23">
-          <div class="box-label">How It Works <span class="tag-pill teal">Cloud Native Language</span></div>
-
+          <div class="box-label">How a Request Travels <span class="tag-pill teal">Architecture</span></div>
           <div class="inner-box highlight-blue reveal-box" data-step="24">
-            <span class="tag-pill blue">net/http</span>
+            <span class="tag-pill blue">Browser</span>
             <div>
-              <div class="item-title">Built-in Standard Library</div>
-              <div class="item-sub">Production-grade HTTP server with zero external frameworks</div>
+              <div class="item-title">Storefront UI</div>
+              <div class="item-sub">Search, filter, sort &amp; a bag saved in browser <code>localStorage</code></div>
             </div>
           </div>
-
           <div class="inner-box highlight-teal reveal-box" data-step="25">
-            <span class="tag-pill teal">handler()</span>
+            <span class="tag-pill teal">frontend :80</span>
             <div>
-              <div class="item-title">Unicode ResponseWriter</div>
-              <div class="item-sub">Native UTF-8 support outputs "Hello, 世界" to browser</div>
+              <div class="item-title">nginx Serves Files &amp; Proxies</div>
+              <div class="item-sub">Static HTML/CSS/JS; any <code>/api/</code> call is forwarded to <code>backend:5000</code></div>
             </div>
           </div>
-
           <div class="inner-box highlight-amber reveal-box" data-step="26">
-            <span class="tag-pill amber">:8888</span>
+            <span class="tag-pill amber">backend :5000</span>
             <div>
-              <div class="item-title">ListenAndServe(":8888")</div>
-              <div class="item-sub">Binds HTTP listener inside container on port 8888</div>
+              <div class="item-title">Flask Catalog API</div>
+              <div class="item-sub"><code>GET /api/products</code> returns the JSON catalog; <code>GET /health</code> returns status</div>
             </div>
           </div>
-
           <div class="inner-box reveal-box" data-step="27">
-            <span class="tag-pill">Ecosystem</span>
+            <span class="tag-pill">No DB</span>
             <div>
-              <div class="item-title">Why Go Powers Cloud Native</div>
-              <div class="item-sub">Kubernetes, Docker &amp; Terraform are all written in Go</div>
+              <div class="item-title">Deliberately Small</div>
+              <div class="item-sub">No accounts, checkout or database — ideal for learning containers</div>
             </div>
           </div>
         </div>
@@ -819,78 +806,79 @@ $ <span class="cmd">docker container run</span> <span class="flag">-p 9999:8888 
     </section>
 
     <!-- =========================================================
-         SLIDE 4: MULTISTAGE DOCKERFILE & MINIMAL IMAGES
+         SLIDE 4: INSIDE THE FLASK BACKEND (NEW)
          ========================================================= -->
     <section class="slide" data-slide="4">
       <div class="slide-header">
-        <span class="chapter-badge">Container Builds</span>
-        <h1 class="slide-title">Multistage Dockerfiles &amp; Minimal Scratch Images</h1>
+        <span class="chapter-badge">Application Code</span>
+        <h1 class="slide-title">Reading the Backend: Flask API in 26 Lines</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left: Dockerfile Code -->
-        <div class="outer-box navy-border reveal-box" data-step="28" data-mascot="show-left">
-          <div class="box-label">demo/hello/Dockerfile <span class="tag-pill amber">2-Stage Build</span></div>
-          <div class="code-window reveal-box" data-step="29">
+        <div class="outer-box navy-border reveal-box" data-step="28" data-mascot="show-right">
+          <div class="box-label">backend/app.py <span class="tag-pill blue">Python + Flask</span></div>
+          <div class="code-window reveal-box" data-step="29" style="flex:1;">
             <div class="code-header">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-              <span class="code-filename">Dockerfile</span>
+              <span class="code-filename">app.py</span>
             </div>
-            <div class="code-body"><span class="cmt"># Stage 1: Compile static binary</span>
-<span class="kw">FROM</span> <span class="str">golang:1.17-alpine</span> <span class="kw">AS</span> build
-<span class="kw">WORKDIR</span> /src/
-<span class="kw">COPY</span> main.go go.* /src/
-<span class="kw">RUN</span> CGO_ENABLED=0 go build -o /bin/demo
+            <div class="code-body"><span class="kw">import</span> json
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
 
-<span class="cmt"># Stage 2: Empty scratch runtime image</span>
-<span class="kw">FROM</span> <span class="str">scratch</span>
-<span class="kw">COPY</span> <span class="flag">--from=build</span> /bin/demo /bin/demo
-<span class="kw">ENTRYPOINT</span> [<span class="str">"/bin/demo"</span>]</div>
-          </div>
+<span class="kw">from</span> flask <span class="kw">import</span> Flask, jsonify
 
-          <div class="code-window reveal-box" data-step="30">
-            <div class="code-header">
-              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-              <span class="code-filename">terminal — build &amp; tag</span>
-            </div>
-            <div class="code-body">$ <span class="cmd">docker image build</span> <span class="flag">-t myhello</span> .
-<span class="out">Successfully tagged myhello:latest</span></div>
+app = Flask(__name__)
+PRODUCTS_PATH = Path(__file__).with_name(<span class="str">"products.json"</span>)
+
+
+<span class="kw">def</span> <span class="fn">load_products</span>():
+    <span class="kw">with</span> PRODUCTS_PATH.open(encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> products_file:
+        <span class="kw">return</span> json.load(products_file)
+
+
+<span class="fn">@app.get</span>(<span class="str">"/api/products"</span>)
+<span class="kw">def</span> <span class="fn">get_products</span>():
+    <span class="kw">return</span> jsonify(load_products())
+
+
+<span class="fn">@app.get</span>(<span class="str">"/health"</span>)
+<span class="kw">def</span> <span class="fn">health</span>():
+    <span class="kw">return</span> jsonify({<span class="str">"status"</span>: <span class="str">"ok"</span>})
+
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    app.run(host=<span class="str">"0.0.0.0"</span>, port=<span class="flag">5000</span>)</div>
           </div>
         </div>
 
-        <!-- Right: Visual Image Size Comparison -->
-        <div class="outer-box teal-border reveal-box" data-step="31">
-          <div class="box-label">Image Footprint Comparison <span class="tag-pill teal">98% Smaller</span></div>
-
-          <div class="inner-box highlight-red reveal-box" data-step="32" style="flex-direction:column; align-items:stretch; gap:6px;">
-            <div style="display:flex; justify-content:space-between;">
-              <span class="item-title">Official Ruby Base Image</span>
-              <span class="tag-pill red">850 MB (140x larger)</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:100%; background:#dc2626;">850 MB</div></div>
-          </div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="33" style="flex-direction:column; align-items:stretch; gap:6px;">
-            <div style="display:flex; justify-content:space-between;">
-              <span class="item-title">Single-Stage Go + Alpine</span>
-              <span class="tag-pill amber">~350 MiB (98% build bloat)</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:42%; background:#d97706;">350 MiB</div></div>
-          </div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="34" style="flex-direction:column; align-items:stretch; gap:6px;">
-            <div style="display:flex; justify-content:space-between;">
-              <span class="item-title">Multistage FROM scratch</span>
-              <span class="tag-pill teal">~6 MiB (Production Binary Only)</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:8%; background:#0d9488;">6 MiB</div></div>
-          </div>
-
-          <div class="inner-box reveal-box" data-step="35">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="outer-box blue-border reveal-box" data-step="30">
+          <div class="box-label">Why Each Line Matters <span class="tag-pill teal">Container-Ready</span></div>
+          <div class="inner-box highlight-blue reveal-box" data-step="31">
+            <span class="tag-pill blue">Data</span>
             <div>
-              <div class="item-title">Faster Startups + Smaller Attack Surface</div>
-              <div class="item-sub">No shell, package manager, or unused OS binaries</div>
+              <div class="item-title">Catalog Read from a File</div>
+              <div class="item-sub"><code>products.json</code> is copied into the image next to <code>app.py</code></div>
+            </div>
+          </div>
+          <div class="inner-box highlight-teal reveal-box" data-step="32">
+            <span class="tag-pill teal">/health</span>
+            <div>
+              <div class="item-title">A Cheap Liveness Signal</div>
+              <div class="item-sub">Lets Docker (and later Kubernetes) ask "are you alive?" without touching data</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="33">
+            <span class="tag-pill amber">0.0.0.0</span>
+            <div>
+              <div class="item-title">Listen on All Interfaces</div>
+              <div class="item-sub">Binding to 127.0.0.1 would hide the API from traffic arriving from outside the container</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="34">
+            <span class="tag-pill">Tests</span>
+            <div>
+              <div class="item-title">test_app.py Ships in the Image</div>
+              <div class="item-sub">Two checks: catalog has 6 items with id/name/price/image; health returns ok</div>
             </div>
           </div>
         </div>
@@ -898,65 +886,75 @@ $ <span class="cmd">docker container run</span> <span class="flag">-p 9999:8888 
     </section>
 
     <!-- =========================================================
-         SLIDE 5: PORT FORWARDING & CONTAINER REGISTRIES
+         SLIDE 5: BUILDING THE TWO IMAGES
          ========================================================= -->
     <section class="slide" data-slide="5">
       <div class="slide-header">
-        <span class="chapter-badge">Networking &amp; Sharing</span>
-        <h1 class="slide-title">Port Forwarding (-p) &amp; Container Registries</h1>
+        <span class="chapter-badge">Container Builds</span>
+        <h1 class="slide-title">Turning Each Service into an Image</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left: Port Forwarding Diagram -->
-        <div class="outer-box blue-border reveal-box" data-step="36" data-mascot="show-right">
-          <div class="box-label">Host-to-Container Port Mapping <span class="tag-pill blue">-p 9999:8888</span></div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="37">
-            <span class="tag-pill blue">HOST</span>
-            <div>
-              <div class="item-title">Local Machine Port 9999</div>
-              <div class="item-sub">Ports &lt; 1024 are privileged (require root); use &gt; 1024</div>
+        <div class="outer-box navy-border reveal-box" data-step="35" data-mascot="show-right">
+          <div class="box-label">The Two Recipes <span class="tag-pill amber">Dockerfiles</span></div>
+          <div class="code-window reveal-box" data-step="36">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">backend/Dockerfile</span>
             </div>
+            <div class="code-body"><span class="kw">FROM</span> <span class="str">python:3.12-slim</span>
+<span class="kw">WORKDIR</span> /app
+<span class="kw">COPY</span> requirements.txt .
+<span class="kw">RUN</span> pip install --no-cache-dir -r requirements.txt
+<span class="kw">COPY</span> app.py products.json test_app.py ./
+<span class="kw">EXPOSE</span> 5000
+<span class="kw">HEALTHCHECK</span> --interval=5s --timeout=3s --retries=5 CMD [...]
+<span class="kw">CMD</span> [<span class="str">"python"</span>, <span class="str">"app.py"</span>]</div>
           </div>
-
-          <div class="inner-box reveal-box" data-step="38" style="justify-content:center; background:#e0f2fe; border-color:#38bdf8;">
-            <span class="item-title" style="color:#0369a1;">⬇ Traffic Forwarded: localhost:9999 → Container:8888 ⬇</span>
-          </div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="39">
-            <span class="tag-pill teal">ISOLATED</span>
-            <div>
-              <div class="item-title">Private Container Port 8888</div>
-              <div class="item-sub">Isolated network namespace inside myhello container</div>
+          <div class="code-window reveal-box" data-step="37">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">frontend/Dockerfile</span>
             </div>
+            <div class="code-body"><span class="kw">FROM</span> <span class="str">nginx:alpine</span>
+<span class="kw">COPY</span> nginx.conf /etc/nginx/conf.d/default.conf
+<span class="kw">COPY</span> index.html styles.css app.js /usr/share/nginx/html/
+<span class="kw">EXPOSE</span> 80</div>
           </div>
         </div>
 
-        <!-- Right: Docker Hub Push Workflow -->
-        <div class="outer-box amber-border reveal-box" data-step="40">
-          <div class="box-label">Publishing to Docker Hub <span class="tag-pill amber">Registry</span></div>
-
-          <div class="code-window reveal-box" data-step="41" style="flex:1;">
+        <div class="outer-box teal-border reveal-box" data-step="38">
+          <div class="box-label">Build &amp; Inspect <span class="tag-pill teal">docker image build</span></div>
+          <div class="code-window reveal-box" data-step="39">
             <div class="code-header">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-              <span class="code-filename">terminal — authenticate, tag &amp; push</span>
+              <span class="code-filename">terminal — clone &amp; build</span>
             </div>
-            <div class="code-body"><span class="cmt"># 1. Authenticate with Docker ID</span>
-$ <span class="cmd">docker login</span>
-
-<span class="cmt"># 2. Namespace image with your Docker ID</span>
-$ <span class="cmd">docker image tag</span> myhello <span class="str">YOUR_DOCKER_ID/myhello</span>
-
-<span class="cmt"># 3. Push image layers to Docker Hub</span>
-$ <span class="cmd">docker image push</span> <span class="str">YOUR_DOCKER_ID/myhello</span>
-<span class="out">latest: digest: sha256:7ac57776e2df... size: 528</span></div>
+            <div class="code-body">$ <span class="cmd">git clone</span> <span class="str">https://github.com/aditya-karumbaiah/shopping-app.git</span>
+$ <span class="cmd">cd</span> shopping-app
+$ <span class="cmd">docker image build</span> <span class="flag">-t</span> shop-backend:1.0 ./backend
+$ <span class="cmd">docker image build</span> <span class="flag">-t</span> shop-frontend:1.0 ./frontend
+$ <span class="cmd">docker image ls</span> <span class="flag">--filter</span> <span class="str">reference='shop-*'</span></div>
           </div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="42">
-            <span class="tag-pill amber">GLOBAL</span>
+          <div class="inner-box highlight-blue reveal-box" data-step="40">
+            <span class="tag-pill blue">Cache</span>
             <div>
-              <div class="item-title">Run Anywhere on the Internet</div>
-              <div class="item-sub">Any Docker host or Kubernetes node can now pull your image</div>
+              <div class="item-title">Dependencies Before Code</div>
+              <div class="item-sub">Copying requirements.txt first means editing app.py does not re-run <code>pip install</code></div>
+            </div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="41">
+            <span class="tag-pill amber">Base</span>
+            <div>
+              <div class="item-title">Small Official Base Images</div>
+              <div class="item-sub"><code>-slim</code> and <code>alpine</code> variants carry fewer packages to download and patch</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="42">
+            <span class="tag-pill">Docs</span>
+            <div>
+              <div class="item-title">EXPOSE Documents, It Doesn't Publish</div>
+              <div class="item-sub">Host access still needs <code>-p</code> (Docker) or port-forward / Service (Kubernetes)</div>
             </div>
           </div>
         </div>
@@ -964,78 +962,351 @@ $ <span class="cmd">docker image push</span> <span class="str">YOUR_DOCKER_ID/my
     </section>
 
     <!-- =========================================================
-         SLIDE 6: HELLO KUBERNETES — DEPLOYING & TROUBLESHOOTING
+         SLIDE 6: DOCKER COMPOSE (NEW)
          ========================================================= -->
     <section class="slide" data-slide="6">
       <div class="slide-header">
-        <span class="chapter-badge">Hello, Kubernetes</span>
-        <h1 class="slide-title">Running &amp; Debugging Pods with kubectl</h1>
+        <span class="chapter-badge">Multi-Container</span>
+        <h1 class="slide-title">Running Both Services Together with Compose</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left: kubectl Commands -->
-        <div class="outer-box teal-border reveal-box" data-step="43" data-mascot="show-left">
-          <div class="box-label">Deploying to Local Cluster <span class="tag-pill teal">kubectl CLI</span></div>
+        <div class="outer-box navy-border reveal-box" data-step="43" data-mascot="show-left">
+          <div class="box-label">compose.yaml <span class="tag-pill blue">From the Repo</span></div>
           <div class="code-window reveal-box" data-step="44" style="flex:1;">
             <div class="code-header">
               <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-              <span class="code-filename">terminal — kubectl workflow</span>
+              <span class="code-filename">compose.yaml</span>
             </div>
-            <div class="code-body"><span class="cmt"># 1. Create a Pod running our image</span>
-$ <span class="cmd">kubectl run</span> demo <span class="flag">--image=</span><span class="str">YOUR_DOCKER_ID/myhello</span> \
-  <span class="flag">--port=</span>9999 <span class="flag">--labels</span> app=demo
-<span class="out">pod/demo created</span>
+            <div class="code-body"><span class="kw">services:</span>
+  <span class="fn">backend:</span>
+    build: ./backend
+    expose:
+      - <span class="str">"5000"</span>          <span class="cmt"># private to the network</span>
+    healthcheck:
+      test: [<span class="str">"CMD"</span>, <span class="str">"python"</span>, <span class="str">"-c"</span>, <span class="str">"...urlopen('/health')"</span>]
+      interval: 5s
+      timeout: 3s
+      retries: 5
 
-<span class="cmt"># 2. Forward local port 9999 to Pod port 8888</span>
-$ <span class="cmd">kubectl port-forward</span> pod/demo <span class="flag">9999:8888</span>
-
-<span class="cmt"># 3. Check Pod health &amp; clean up</span>
-$ <span class="cmd">kubectl get pods</span> <span class="flag">--selector</span> app=demo
-$ <span class="cmd">kubectl delete pod</span> demo</div>
+  <span class="fn">frontend:</span>
+    build: ./frontend
+    ports:
+      - <span class="str">"8080:80"</span>        <span class="cmt"># published to host</span>
+    depends_on:
+      backend:
+        condition: <span class="flag">service_healthy</span></div>
           </div>
         </div>
 
-        <!-- Right: Pod States & Local Cluster Options -->
-        <div class="outer-box navy-border reveal-box" data-step="45">
-          <div class="box-label">Pod Lifecycle &amp; Local Clusters <span class="tag-pill blue">Diagnostics</span></div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="46">
-            <span class="tag-pill teal">Running (1/1)</span>
+        <div class="outer-box teal-border reveal-box" data-step="45">
+          <div class="box-label">One Command, Whole App <span class="tag-pill teal">docker compose</span></div>
+          <div class="code-window reveal-box" data-step="46">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — inside shopping-app/</span>
+            </div>
+            <div class="code-body">$ <span class="cmd">docker compose up</span> <span class="flag">--build -d</span>   <span class="cmt"># open http://localhost:8080</span>
+$ <span class="cmd">docker compose logs</span> <span class="flag">-f</span>
+$ <span class="cmd">docker compose run</span> <span class="flag">--build --rm</span> backend python -m unittest -v
+$ <span class="cmd">docker compose down</span></div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="47">
+            <span class="tag-pill blue">DNS</span>
             <div>
-              <div class="item-title">Healthy Active Pod</div>
-              <div class="item-sub">Container started and serving localhost:9999</div>
+              <div class="item-title">Services Find Each Other by Name</div>
+              <div class="item-sub">nginx reaches the API as <code>backend:5000</code> on the project network</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="47">
-            <span class="tag-pill amber">ContainerCreating</span>
+          <div class="inner-box highlight-teal reveal-box" data-step="48">
+            <span class="tag-pill teal">Order</span>
             <div>
-              <div class="item-title">Pulling Image Layers</div>
-              <div class="item-sub">Normal startup state — wait a few seconds</div>
+              <div class="item-title">Health-Gated Startup</div>
+              <div class="item-sub">frontend waits until the backend health check passes</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-red reveal-box" data-step="48">
-            <span class="tag-pill red">ErrImagePull / BackOff</span>
+          <div class="inner-box highlight-amber reveal-box" data-step="49">
+            <span class="tag-pill amber">Limit</span>
             <div>
-              <div class="item-title">Image Pull Failed</div>
-              <div class="item-sub">Check image name typo or registry permissions</div>
-            </div>
-          </div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="49">
-            <span class="tag-pill blue">Cluster</span>
-            <div>
-              <div class="item-title">Docker Desktop (Mac/Win) vs. Minikube (Linux)</div>
-              <div class="item-sub">Single-node local clusters for fast experimentation</div>
+              <div class="item-title">Great on One Machine</div>
+              <div class="item-sub">Compose does not spread containers across servers — that is Kubernetes' job</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- =========================================================
+         SLIDE 7: PORTS & REGISTRIES
+         ========================================================= -->
     <section class="slide" data-slide="7">
-      <div class="outer-box navy-border reveal-box" data-step="50" data-mascot="show-right"
+      <div class="slide-header">
+        <span class="chapter-badge">Networking &amp; Sharing</span>
+        <h1 class="slide-title">Publishing Ports and Pushing Images to a Registry</h1>
+      </div>
+
+      <div class="grid-2">
+        <div class="outer-box blue-border reveal-box" data-step="50" data-mascot="show-right">
+          <div class="box-label">Port Publishing <span class="tag-pill blue">-p HOST:CONTAINER</span></div>
+          <div class="code-window reveal-box" data-step="51">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — try the API alone</span>
+            </div>
+            <div class="code-body">$ <span class="cmd">docker container run</span> <span class="flag">-d --rm --name</span> shop-api \
+    <span class="flag">-p 5000:5000</span> shop-backend:1.0
+<span class="cmt"># browse http://localhost:5000/api/products</span>
+$ <span class="cmd">docker container stop</span> shop-api</div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="52">
+            <span class="tag-pill blue">HOST</span>
+            <div>
+              <div class="item-title">Left Number = Port on Your Laptop</div>
+              <div class="item-sub">Compose maps host 8080 → nginx 80 for the storefront</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-teal reveal-box" data-step="53">
+            <span class="tag-pill teal">CONTAINER</span>
+            <div>
+              <div class="item-title">Right Number = Port Inside</div>
+              <div class="item-sub">Without a mapping, the port stays reachable only on the container network</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box amber-border reveal-box" data-step="54">
+          <div class="box-label">Publishing to a Registry <span class="tag-pill amber">Docker Hub</span></div>
+          <div class="code-window reveal-box" data-step="55">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — login, tag &amp; push</span>
+            </div>
+            <div class="code-body">$ <span class="cmd">docker login</span>
+$ <span class="cmd">docker image tag</span> shop-backend:1.0  <span class="str">YOUR_DOCKER_ID/shop-backend:1.0</span>
+$ <span class="cmd">docker image tag</span> shop-frontend:1.0 <span class="str">YOUR_DOCKER_ID/shop-frontend:1.0</span>
+$ <span class="cmd">docker image push</span> <span class="str">YOUR_DOCKER_ID/shop-backend:1.0</span>
+$ <span class="cmd">docker image push</span> <span class="str">YOUR_DOCKER_ID/shop-frontend:1.0</span></div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="56">
+            <span class="tag-pill amber">Name</span>
+            <div>
+              <div class="item-title">registry/namespace/repo:tag</div>
+              <div class="item-sub">No registry host in the name means Docker Hub; tagging adds a name, it does not rebuild</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="57">
+            <span class="tag-pill">Options</span>
+            <div>
+              <div class="item-title">Other Registries Work the Same Way</div>
+              <div class="item-sub">GitHub (ghcr.io), Amazon ECR, Google Artifact Registry, Azure ACR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 8: HELLO KUBERNETES WITH THE SHOPPING APP
+         ========================================================= -->
+    <section class="slide" data-slide="8">
+      <div class="slide-header">
+        <span class="chapter-badge">Hello, Kubernetes</span>
+        <h1 class="slide-title">First Pods on a Local Cluster with kubectl</h1>
+      </div>
+
+      <div class="grid-2">
+        <div class="outer-box teal-border reveal-box" data-step="58" data-mascot="show-left">
+          <div class="box-label">Classroom Recipe <span class="tag-pill teal">kubectl</span></div>
+          <div class="code-window reveal-box" data-step="59" style="flex:1;">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — shopping app on Kubernetes</span>
+            </div>
+            <div class="code-body"><span class="cmt"># 0. Which cluster am I talking to?</span>
+$ <span class="cmd">kubectl config current-context</span>
+<span class="cmt"># 1. Backend Pod + a Service named "backend"</span>
+$ <span class="cmd">kubectl run</span> backend <span class="flag">--image=</span><span class="str">YOUR_DOCKER_ID/shop-backend:1.0</span> \
+    <span class="flag">--port=</span>5000 <span class="flag">--labels=</span>app=backend
+$ <span class="cmd">kubectl expose pod</span> backend <span class="flag">--port=</span>5000
+<span class="cmt"># 2. Frontend Pod (nginx proxies /api/ to backend:5000)</span>
+$ <span class="cmd">kubectl run</span> frontend <span class="flag">--image=</span><span class="str">YOUR_DOCKER_ID/shop-frontend:1.0</span> \
+    <span class="flag">--port=</span>80 <span class="flag">--labels=</span>app=frontend
+<span class="cmt"># 3. Tunnel laptop:8080 → Pod:80, then browse localhost:8080</span>
+$ <span class="cmd">kubectl port-forward</span> pod/frontend <span class="flag">8080:80</span>
+<span class="cmt"># 4. Inspect, then clean up</span>
+$ <span class="cmd">kubectl get</span> pods,services
+$ <span class="cmd">kubectl delete</span> pod frontend backend
+$ <span class="cmd">kubectl delete</span> service backend</div>
+          </div>
+        </div>
+
+        <div class="outer-box navy-border reveal-box" data-step="60">
+          <div class="box-label">What Each Object Does <span class="tag-pill blue">Concepts</span></div>
+          <div class="inner-box highlight-teal reveal-box" data-step="61">
+            <span class="tag-pill teal">Pod</span>
+            <div>
+              <div class="item-title">Smallest Unit Kubernetes Schedules</div>
+              <div class="item-sub">Wraps one (or more) containers that share a network identity</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="62">
+            <span class="tag-pill blue">Service</span>
+            <div>
+              <div class="item-title">Stable Name for the API</div>
+              <div class="item-sub">Creates DNS name <code>backend</code> — exactly what <code>nginx.conf</code> expects</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="63">
+            <span class="tag-pill amber">Tunnel</span>
+            <div>
+              <div class="item-title">port-forward Is for Testing</div>
+              <div class="item-sub">A temporary local tunnel; real exposure uses Services &amp; Ingress (later units)</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="64">
+            <span class="tag-pill">Note</span>
+            <div>
+              <div class="item-title">The Repo Has No K8s Manifests</div>
+              <div class="item-sub">These imperative commands are our lab recipe; YAML Deployments come later</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 9: LOCAL CLUSTERS — DOCKER DESKTOP & MINIKUBE (NEW)
+         ========================================================= -->
+    <section class="slide" data-slide="9">
+      <div class="slide-header">
+        <span class="chapter-badge">Local Clusters</span>
+        <h1 class="slide-title">Local Kubernetes Labs: Docker Desktop and Minikube</h1>
+      </div>
+
+      <div class="grid-2">
+        <div class="outer-box blue-border reveal-box" data-step="65" data-mascot="show-right">
+          <div class="box-label">Docker Desktop <span class="tag-pill blue">Windows / macOS</span></div>
+          <div class="inner-box highlight-blue reveal-box" data-step="66">
+            <span class="tag-pill blue">Enable</span>
+            <div>
+              <div class="item-title">Settings → Kubernetes → Enable</div>
+              <div class="item-sub">Installs a small cluster and points <code>kubectl</code> at it</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="67">
+            <span class="tag-pill blue">Context</span>
+            <div>
+              <div class="item-title"><code>docker-desktop</code></div>
+              <div class="item-sub">Check with <code>kubectl config current-context</code> before running anything</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="68">
+            <span class="tag-pill amber">Images</span>
+            <div>
+              <div class="item-title">Use Pinned Tags (1.0, not latest)</div>
+              <div class="item-sub">With <code>:latest</code> Kubernetes defaults to always pulling from the registry</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box teal-border reveal-box" data-step="69">
+          <div class="box-label">minikube <span class="tag-pill teal">Any OS</span></div>
+          <div class="code-window reveal-box" data-step="70">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — minikube lab</span>
+            </div>
+            <div class="code-body">$ <span class="cmd">minikube start</span>                 <span class="cmt"># create the cluster</span>
+$ <span class="cmd">minikube status</span>
+$ <span class="cmd">kubectl get nodes</span>              <span class="cmt"># one node: minikube</span>
+<span class="cmt"># skip the registry: copy local images in</span>
+$ <span class="cmd">minikube image load</span> shop-backend:1.0
+$ <span class="cmd">minikube image load</span> shop-frontend:1.0
+$ <span class="cmd">minikube dashboard</span>             <span class="cmt"># web UI</span>
+$ <span class="cmd">minikube stop</span>   <span class="cmt"># or: minikube delete</span></div>
+          </div>
+          <div class="inner-box highlight-teal reveal-box" data-step="71">
+            <span class="tag-pill teal">Tip</span>
+            <div>
+              <div class="item-title">Loaded Images Use Local Names</div>
+              <div class="item-sub">Then run <code>--image=shop-backend:1.0</code> instead of the Docker Hub name</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 10: POD STATUS & TROUBLESHOOTING (NEW)
+         ========================================================= -->
+    <section class="slide" data-slide="10">
+      <div class="slide-header">
+        <span class="chapter-badge">Troubleshooting</span>
+        <h1 class="slide-title">Reading Pod Status and Fixing Common Failures</h1>
+      </div>
+
+      <div class="grid-2">
+        <div class="outer-box navy-border reveal-box" data-step="72" data-mascot="show-left">
+          <div class="box-label">What the STATUS Column Tells You <span class="tag-pill blue">kubectl get pods</span></div>
+          <div class="inner-box highlight-teal reveal-box" data-step="73">
+            <span class="tag-pill teal">Running 1/1</span>
+            <div>
+              <div class="item-title">Healthy</div>
+              <div class="item-sub">Container started and is ready</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="74">
+            <span class="tag-pill amber">ContainerCreating</span>
+            <div>
+              <div class="item-title">Still Starting</div>
+              <div class="item-sub">Usually pulling image layers — wait a few seconds</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-red reveal-box" data-step="75">
+            <span class="tag-pill red">ImagePullBackOff</span>
+            <div>
+              <div class="item-title">Image Cannot Be Fetched</div>
+              <div class="item-sub">Typo in name/tag, private repo, or image not pushed / loaded</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-red reveal-box" data-step="76">
+            <span class="tag-pill red">CrashLoopBackOff</span>
+            <div>
+              <div class="item-title">Starts, Then Keeps Dying</div>
+              <div class="item-sub">e.g. frontend before the <code>backend</code> Service exists — nginx can't resolve its upstream</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box teal-border reveal-box" data-step="77">
+          <div class="box-label">Debugging Toolkit <span class="tag-pill teal">Evidence First</span></div>
+          <div class="code-window reveal-box" data-step="78">
+            <div class="code-header">
+              <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+              <span class="code-filename">terminal — investigate</span>
+            </div>
+            <div class="code-body">$ <span class="cmd">kubectl get pods</span> <span class="flag">-o wide</span>      <span class="cmt"># status, node, IP</span>
+$ <span class="cmd">kubectl describe pod</span> frontend  <span class="cmt"># read Events</span>
+$ <span class="cmd">kubectl logs</span> frontend          <span class="cmt"># nginx errors</span>
+$ <span class="cmd">kubectl logs</span> backend           <span class="cmt"># Flask output</span>
+$ <span class="cmd">kubectl describe service</span> backend <span class="cmt"># Endpoints = Pod IP?</span></div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="79">
+            <span class="tag-pill blue">Habit</span>
+            <div>
+              <div class="item-title">describe → Events → logs</div>
+              <div class="item-sub">Events explain scheduling &amp; pull problems; logs explain app crashes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 11: CLOSING
+         ========================================================= -->
+    <section class="slide" data-slide="11">
+      <div class="outer-box navy-border reveal-box" data-step="80" data-mascot="show-right"
            style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px;">
         <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
           <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
@@ -1044,18 +1315,18 @@ $ <span class="cmd">kubectl delete pod</span> demo</div>
           </svg>
           <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
         </div>
-        <p style="font-size: 16px; font-weight: 600; color: #475569;">Build a Go app, package it in a container, and run it on Kubernetes.</p>
-        <div class="inner-box highlight-blue reveal-box" data-step="51" style="width: 100%; justify-content: center;">
+        <p style="font-size: 16px; font-weight: 600; color: #475569;">From a cloned repository to two images, a registry, and running Pods.</p>
+        <div class="inner-box highlight-blue reveal-box" data-step="81" style="width: 100%; justify-content: center;">
           <span class="tag-pill blue">Q&amp;A</span>
           <div>
             <div class="item-title">Questions &amp; Discussion</div>
-            <div class="item-sub">Open floor for architecture, workflow, or implementation questions.</div>
+            <div class="item-sub">Images, Compose, registries, kubectl or local clusters.</div>
           </div>
         </div>
-        <div class="inner-box highlight-teal reveal-box" data-step="52" style="width: 100%; justify-content: center;">
+        <div class="inner-box highlight-teal reveal-box" data-step="82" style="width: 100%; justify-content: center;">
           <span class="tag-pill teal">UP NEXT</span>
           <div>
-            <div class="item-title">Getting Kubernetes: Cluster Architecture &amp; Managed vs. Self-Hosted</div>
+            <div class="item-title">How Clusters Work &amp; Choosing Where to Run Kubernetes</div>
           </div>
         </div>
       </div>
@@ -1162,8 +1433,8 @@ $ <span class="cmd">kubectl delete pod</span> demo</div>
   <aside id="script-drawer">
     <div class="drawer-head">
       <div>
-        <strong style="font-size:14px; color:#fff;">Chapter 2 Voiceover Script (~8.5 Mins)</strong>
-        <div style="font-size:11px; color:#94a3b8;">Strictly grounded in Chapter 2 PDF • Press [S] to close</div>
+        <strong style="font-size:14px; color:#fff;">Chapter 2 Voiceover Script (~13 Minutes)</strong>
+        <div style="font-size:11px; color:#94a3b8;">Original narration • sources in scripts/md • Press [S] to close</div>
       </div>
       <div style="display:flex; gap:6px;">
         <button class="ctrl-btn primary" id="btn-copy-script">Copy All</button>
@@ -1173,49 +1444,59 @@ $ <span class="cmd">kubectl delete pod</span> demo</div>
 
     <div class="drawer-body" id="script-content">
       <div class="script-block">
-        <h4>Slide 1 — End-to-End Workflow (0:00 – 1:30)</h4>
-        <p>Welcome back. In Chapter 1, we explored the three revolutions driving cloud native computing. Now in Chapter 2, we move from theory to hands-on practice by building a real containerized application and deploying it onto a local Kubernetes cluster.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 1]</span> Our journey follows a four-stage cloud native workflow. First, we start with source code. <span class="cue">[STEP 2]</span> We use Git to clone the official demo repository and inspect the <code>demo/hello</code> subdirectory. <span class="cue">[STEP 3]</span> Inside, we find <code>main.go</code>, a lightweight HTTP web server written in Go that listens on port 8888.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 4]</span> Second, we containerize that application using Docker. <span class="cue">[STEP 5]</span> Using a text recipe called a <code>Dockerfile</code>, <span class="cue">[STEP 6]</span> we compile our code into a single, self-contained binary container image named <code>myhello</code>.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 7]</span> Third, we distribute that image using a container registry. <span class="cue">[STEP 8]</span> By logging into Docker Hub, <span class="cue">[STEP 9]</span> we tag the image with our unique Docker ID and push it to the cloud so any machine can download it.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 10]</span> Finally, we orchestrate the application on Kubernetes. <span class="cue">[STEP 11]</span> Using a local single-node cluster via Docker Desktop or Minikube, <span class="cue">[STEP 12]</span> we use the <code>kubectl</code> command-line tool to launch, inspect, and manage our container as a Kubernetes Pod.</p>
+        <h4>Slide 1 — Hands-On Roadmap: Shopping App from Repo to Pods</h4>
+        <p>Welcome back. Chapter 1 explained why cloud, DevOps and containers matter. In this chapter we get our hands dirty: we will take a small, real shopping application, package it into containers, share it, and run it on a Kubernetes cluster on our own laptop.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 1]</span> The journey has four stages. Stage one is getting the source code. <span class="cue">[STEP 2]</span> We clone the shopping-app repository from GitHub. <span class="cue">[STEP 3]</span> Inside we find two separate services: a Python Flask API for the product catalog, and an nginx web server for the storefront. <span class="cue">[STEP 4]</span> Stage two is building container images. <span class="cue">[STEP 5]</span> Each service has its own Dockerfile, so each one becomes its own image. <span class="cue">[STEP 6]</span> Before touching Kubernetes, we prove the two images work together with Docker Compose on localhost port 8080. <span class="cue">[STEP 7]</span> Stage three is sharing the images. <span class="cue">[STEP 8]</span> We give each image a name that includes our registry account and a version tag, such as shop-backend colon one point zero. <span class="cue">[STEP 9]</span> Then we push them, so any machine — including a cluster node — can pull them. <span class="cue">[STEP 10]</span> Stage four is running the application on Kubernetes. <span class="cue">[STEP 11]</span> We use a single-node practice cluster from Docker Desktop or minikube, <span class="cue">[STEP 12]</span> and three kubectl verbs — run, expose and port-forward — to bring the storefront up as Pods behind a Service.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 2 — What Is Docker &amp; First Container (1:30 – 3:00)</h4>
-        <p><span class="cue">[STEP 13]</span> Before running Kubernetes, let's clarify what Docker actually is. Rather than a single program, Docker comprises four related components. <span class="cue">[STEP 14]</span> First is the container image format—think of an image like a single binary ZIP file with a unique ID that bundles everything your app needs to run. <span class="cue">[STEP 15]</span> Second is the container runtime library that manages the execution lifecycle. <span class="cue">[STEP 16]</span> Third is the Docker CLI for packaging and running containers, <span class="cue">[STEP 17]</span> and fourth is the underlying management API.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 18]</span> Let's see Docker in action. <span class="cue">[STEP 19]</span> After installing Docker Desktop on Mac or Windows—or Docker Engine on Linux—we verify our setup with <code>docker version</code>. Then we run <code>docker container run -p 9999:8888 --name hello cloudnatived/demo:hello</code>. Even though we don't have this image locally, Docker automatically locates, downloads, unpacks, and starts it. <span class="cue">[STEP 20]</span> Opening <code>http://localhost:9999/</code> in our browser greets us with "Hello, 世界".</p>
+        <h4>Slide 2 — Docker Building Blocks &amp; a First Container Run</h4>
+        <p><span class="cue">[STEP 13]</span> First, some vocabulary we will use all chapter. <span class="cue">[STEP 14]</span> An image is a read-only template: a stack of filesystem layers plus the command to start. We refer to it by a name and tag, and Docker also tracks a content digest. <span class="cue">[STEP 15]</span> A container is a running instance of an image — an isolated process with its own view of the filesystem, its own network settings and its own resource limits. <span class="cue">[STEP 16]</span> The Docker Engine is a background daemon with a REST API; the docker command-line tool simply sends requests to it. <span class="cue">[STEP 17]</span> And a registry stores and distributes images. Docker Hub is the default, and images are downloaded only when they are needed. <span class="cue">[STEP 18]</span> Let's check that our toolchain works. <span class="cue">[STEP 19]</span> docker version prints both the client and the engine versions — if the engine section is missing, Docker Desktop or the daemon is not running. Next, docker container run with the rm flag and the hello-world image. We don't have that image yet, so Docker pulls it from Docker Hub and runs it, and it prints a short 'Hello from Docker!' message. docker container ls with dash a lists containers, including stopped ones. <span class="cue">[STEP 20]</span> That one command performed four actions: pull, create, start and — because the program finished — exit. The rm flag tidied up afterwards.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 3 — Inside the Go Demo App (3:00 – 4:25)</h4>
-        <p><span class="cue">[STEP 21]</span> How does that container work under the hood? After cloning the Git repository and opening <code>demo/hello/main.go</code>, <span class="cue">[STEP 22]</span> we see just seventeen lines of Go code.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 23]</span> Go—created at Google in 2009—is designed for simplicity, safety, and large-scale concurrent network services. <span class="cue">[STEP 24]</span> Using Go's built-in <code>net/http</code> standard library, we don't need any external web frameworks. <span class="cue">[STEP 25]</span> The <code>handler</code> function takes an <code>http.ResponseWriter</code> and writes back "Hello, 世界"—taking advantage of Go's native Unicode support. <span class="cue">[STEP 26]</span> Inside <code>main()</code>, <code>http.HandleFunc</code> routes root requests to our handler, and <code>ListenAndServe(":8888", nil)</code> starts the HTTP server on port 8888. <span class="cue">[STEP 27]</span> Because Kubernetes, Docker, and Terraform are all written in Go, it is an ideal language for cloud native systems.</p>
+        <h4>Slide 3 — Meet the Demo: A Two-Service Shopping Storefront</h4>
+        <p><span class="cue">[STEP 21]</span> Here is the demo application we will use for the rest of the chapter. <span class="cue">[STEP 22]</span> The repository has a backend folder with app.py, a products.json file holding six sample products, requirements.txt pinning Flask 3.1.1, a unit-test file and a Dockerfile. The frontend folder has the HTML, JavaScript and CSS for the store, an nginx configuration file and its own Dockerfile. At the top level, compose.yaml describes how to run both services together. <span class="cue">[STEP 23]</span> Let's follow a request through the system. <span class="cue">[STEP 24]</span> The browser shows the storefront. You can search, filter by category, sort, and add items to a bag that is saved in the browser's localStorage. <span class="cue">[STEP 25]</span> The frontend container runs nginx on port 80. It serves the static files, and any URL starting with slash api is forwarded to a host called backend on port 5000. <span class="cue">[STEP 26]</span> The backend is the Flask API: GET slash api slash products returns the catalog as JSON, and GET slash health returns a simple status. <span class="cue">[STEP 27]</span> There is no database, login or checkout. That's intentional — it keeps our attention on containers and orchestration rather than application logic.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 4 — Multistage Dockerfiles &amp; Minimal Images (4:25 – 5:55)</h4>
-        <p><span class="cue">[STEP 28]</span> Next, how do we package <code>main.go</code> into our own image? <span class="cue">[STEP 29]</span> We examine the <code>Dockerfile</code>, which uses a powerful pattern called a multistage build. In stage one, we start from <code>golang:1.17-alpine</code> and run <code>go build</code> with <code>CGO_ENABLED=0</code> to compile a standalone executable binary named <code>/bin/demo</code>. In stage two, we start <code>FROM scratch</code>—a completely empty container image—and copy only the compiled <code>/bin/demo</code> binary into it. <span class="cue">[STEP 30]</span> Running <code>docker image build -t myhello .</code> executes each instruction sequentially and tags our image.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 31]</span> Why use two build stages? Look at the footprint comparison. <span class="cue">[STEP 32]</span> An official Ruby base image starts at 850 megabytes before adding a single line of application code. <span class="cue">[STEP 33]</span> A single-stage Go image with Alpine Linux weighs around 350 mebibytes—meaning 98 percent of it is build tooling never used at runtime. <span class="cue">[STEP 34]</span> Our multistage <code>scratch</code> image is just 6 mebibytes. <span class="cue">[STEP 35]</span> Smaller images download and boot dramatically faster, and because they contain no shell or extra utilities, they dramatically reduce your security attack surface.</p>
+        <h4>Slide 4 — Reading the Backend: Flask API in 26 Lines</h4>
+        <p><span class="cue">[STEP 28]</span> Let's open the backend source file. <span class="cue">[STEP 29]</span> The whole API is 26 lines of Python. load_products opens products.json and parses it. Two routes are registered with Flask: slash api slash products returns that list as JSON, and slash health returns status ok. At the bottom, app.run starts the server on port 5000. <span class="cue">[STEP 30]</span> A few details make this code container-friendly. <span class="cue">[STEP 31]</span> The catalog is a file that sits beside app.py, so the Dockerfile only has to copy it into the image. <span class="cue">[STEP 32]</span> The health route does no real work. That makes it a cheap way for Docker — and later Kubernetes — to ask whether the process is alive. <span class="cue">[STEP 33]</span> The host is 0.0.0.0, meaning all network interfaces. If the server listened only on 127.0.0.1, traffic forwarded into the container from outside would never reach it — a very common beginner mistake. <span class="cue">[STEP 34]</span> Finally, test_app.py contains two unit tests: the catalog must hold six products, each with an id, name, price and image, and the health route must answer ok. Because the test file is copied into the image, we can run the tests inside the container.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 5 — Port Forwarding &amp; Registries (5:55 – 7:10)</h4>
-        <p><span class="cue">[STEP 36]</span> When we run <code>myhello</code>, why do we pass the <code>-p 9999:8888</code> flag? <span class="cue">[STEP 37]</span> Containers are isolated from the host machine's network. Any port below 1024 is a privileged port requiring root permissions, so we pick host port 9999. <span class="cue">[STEP 38]</span> Docker forwards incoming browser traffic from <code>HOST_PORT</code> 9999 <span class="cue">[STEP 39]</span> directly into the container's private <code>CONTAINER_PORT</code> 8888.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 40]</span> To run this image on Kubernetes or share it with teammates, we push it to a container registry—by default, Docker Hub. <span class="cue">[STEP 41]</span> First we authenticate via <code>docker login</code>. Next, without rebuilding, we run <code>docker image tag myhello YOUR_DOCKER_ID/myhello</code> so Docker knows which account owns the repository, and then run <code>docker image push</code>. <span class="cue">[STEP 42]</span> Your container image is now globally accessible from any internet-connected machine.</p>
+        <h4>Slide 5 — Turning Each Service into an Image</h4>
+        <p><span class="cue">[STEP 35]</span> Now let's turn each service into an image. <span class="cue">[STEP 36]</span> The backend Dockerfile starts from the official python 3.12 slim image and sets the working directory to slash app. It copies requirements.txt and installs Flask first, then copies the application files. EXPOSE notes port 5000, HEALTHCHECK calls the health route every five seconds, and CMD starts the app. <span class="cue">[STEP 37]</span> The frontend Dockerfile is even shorter: start from nginx alpine, replace the default site configuration with ours, copy the three web files into nginx's web root, and note port 80. <span class="cue">[STEP 38]</span> Time to build. <span class="cue">[STEP 39]</span> We clone the repository and change into it. docker image build with dash t names the result — shop-backend version 1.0 from the backend folder, and shop-frontend version 1.0 from the frontend folder. Finally, docker image ls with a reference filter shows just our two new images. <span class="cue">[STEP 40]</span> Notice the order in the backend recipe. Each instruction becomes a cached layer. Because requirements are installed before the code is copied, changing app.py reuses the cached pip layer, so rebuilds take seconds. <span class="cue">[STEP 41]</span> Both recipes use small official base images — slim and alpine variants — so there is less to download, less to store and less to patch. <span class="cue">[STEP 42]</span> And remember: EXPOSE is documentation. It does not open the port to your laptop. For that you need a port mapping in Docker, or a port-forward or Service in Kubernetes.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 6 — Hello, Kubernetes &amp; kubectl (7:10 – 8:30)</h4>
-        <p><span class="cue">[STEP 43]</span> Now for the main event: running our container in Kubernetes. After enabling Kubernetes in Docker Desktop—or starting Minikube on Linux—we use <code>kubectl</code>, the primary CLI for interacting with Kubernetes clusters. <span class="cue">[STEP 44]</span> We execute <code>kubectl run demo --image=YOUR_DOCKER_ID/myhello --port=9999 --labels app=demo</code>. In Kubernetes, containers run inside Pods, which are the smallest deployable units. Just like with Docker, we forward local port 9999 to the Pod's port 8888 using <code>kubectl port-forward pod/demo 9999:8888</code>, and verify health with <code>kubectl get pods</code>.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 45]</span> When inspecting Pods, three status values tell you what's happening. <span class="cue">[STEP 46]</span> <code>Running</code> with <code>1/1</code> ready means your container is live and serving traffic. <span class="cue">[STEP 47]</span> <code>ContainerCreating</code> means Kubernetes is still downloading layers and starting up—just wait a few seconds. <span class="cue">[STEP 48]</span> However, <code>ErrImagePull</code> or <code>ImagePullBackOff</code> indicates a typo in your image name or a private repository issue. Finally, we clean up with <code>kubectl delete pod demo</code>. <span class="cue">[STEP 49]</span> Whether you use Docker Desktop or Minikube, you now have a working local Kubernetes lab ready for the rest of the book!</p>
+        <h4>Slide 6 — Running Both Services Together with Compose</h4>
+        <p><span class="cue">[STEP 43]</span> Running two containers by hand gets tedious, so the repository includes a Compose file. <span class="cue">[STEP 44]</span> compose.yaml defines two services. The backend is built from the backend folder, exposes port 5000 only on the internal network, and has a health check. The frontend is built from the frontend folder, publishes host port 8080 to container port 80, and depends on the backend with the condition service_healthy. <span class="cue">[STEP 45]</span> Here is the workflow from the README. <span class="cue">[STEP 46]</span> docker compose up with build and detach builds both images and starts both containers; browse to localhost 8080 to shop. docker compose logs dash f follows the output. docker compose run with build and rm starts a one-off backend container that runs the unit tests. And docker compose down stops and removes everything. <span class="cue">[STEP 47]</span> Compose puts both containers on one project network with built-in DNS, which is why nginx can reach the API simply as backend port 5000. <span class="cue">[STEP 48]</span> The depends_on condition makes the frontend wait until the backend's health check reports healthy. <span class="cue">[STEP 49]</span> Compose is excellent for development on one machine, but it does not spread containers across many servers or replace failed ones on other hosts. That gap is what Kubernetes fills.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 7 — Closing &amp; Q&amp;A</h4>
-        <p><span class="cue">[STEP 50]</span> Thank you for following the workflow from Go source code through a container image to a running Kubernetes Pod.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 51]</span> The floor is open for questions about architecture, workflow, or implementation.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 52]</span> Up next, we will explore Kubernetes architecture and compare managed with self-hosted clusters.</p>
+        <h4>Slide 7 — Publishing Ports and Pushing Images to a Registry</h4>
+        <p><span class="cue">[STEP 50]</span> Let's look more closely at ports. <span class="cue">[STEP 51]</span> We can run just the API: docker container run, detached, removed on exit, named shop-api, with dash p 5000 colon 5000. Browsing to localhost port 5000 slash api slash products now shows the raw JSON catalog. Stop it with docker container stop. <span class="cue">[STEP 52]</span> In a port mapping, the left number is the port on your laptop. Compose uses 8080 on the host for the storefront. <span class="cue">[STEP 53]</span> The right number is the port inside the container. If you don't map it, the port is reachable only on the container network — exactly how the backend stays private in Compose. <span class="cue">[STEP 54]</span> A cluster node can't see images that exist only on your laptop, so we publish them to a registry. <span class="cue">[STEP 55]</span> docker login authenticates. docker image tag adds a second name to each image that includes your Docker ID. docker image push uploads both images layer by layer. <span class="cue">[STEP 56]</span> Image names follow the pattern registry, namespace, repository, tag. When no registry host is given, Docker assumes Docker Hub. Tagging only adds a label — nothing is rebuilt. <span class="cue">[STEP 57]</span> The same commands work with other registries, such as GitHub Container Registry, Amazon ECR, Google Artifact Registry or Azure Container Registry — you just include that registry's hostname in the image name.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 8 — First Pods on a Local Cluster with kubectl</h4>
+        <p><span class="cue">[STEP 58]</span> Now the main event: running the shopping app on Kubernetes with kubectl, the Kubernetes command-line client. <span class="cue">[STEP 59]</span> First, kubectl config current-context confirms which cluster we're talking to. Next, kubectl run backend creates a Pod from our backend image on port 5000 with the label app equals backend. kubectl expose pod backend creates a Service in front of that Pod. Then kubectl run frontend creates the nginx Pod on port 80. kubectl port-forward opens a tunnel from port 8080 on our laptop to port 80 in the frontend Pod, so browsing to localhost 8080 shows the store. kubectl get pods comma services lists what we created, and the two delete commands clean up. <span class="cue">[STEP 60]</span> Let's unpack the objects we just made. <span class="cue">[STEP 61]</span> A Pod is the smallest unit Kubernetes schedules. It wraps one or more containers that share a network identity. <span class="cue">[STEP 62]</span> The Service gives the API a stable name. Because we exposed a Pod called backend, the Service is also called backend — exactly the hostname nginx.conf forwards to. Without it, the frontend could not find the API. <span class="cue">[STEP 63]</span> port-forward is a temporary tunnel for testing from your own machine. Real traffic reaches applications through Services and Ingress, which we cover in later units. <span class="cue">[STEP 64]</span> One honest note: the shopping-app repository contains Dockerfiles and a Compose file, but no Kubernetes manifests. These imperative commands are our classroom recipe. Declarative YAML Deployments come in the next unit.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 9 — Local Kubernetes Labs: Docker Desktop and Minikube</h4>
+        <p><span class="cue">[STEP 65]</span> Where does that practice cluster come from? Two popular options. <span class="cue">[STEP 66]</span> In Docker Desktop on Windows or macOS, open Settings, choose Kubernetes and enable it. Docker Desktop installs a small cluster and configures kubectl to use it. <span class="cue">[STEP 67]</span> Its kubectl context is called docker-desktop. Make it a habit to check the current context before you create or delete anything. <span class="cue">[STEP 68]</span> Use explicit version tags such as 1.0. If the tag is latest, or missing, Kubernetes defaults to pulling the image from the registry every time a container starts. <span class="cue">[STEP 69]</span> minikube is the Kubernetes project's own local cluster tool and runs on Linux, macOS and Windows. <span class="cue">[STEP 70]</span> minikube start creates the cluster, minikube status reports on it, and kubectl get nodes shows a single node named minikube. Instead of pushing to Docker Hub, minikube image load copies our locally built images straight into the cluster. minikube dashboard opens a web UI, and minikube stop — or delete — shuts everything down. <span class="cue">[STEP 71]</span> If you load images this way, use the local names in kubectl run — for example, image equals shop-backend colon 1.0 — rather than the Docker Hub name.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 10 — Reading Pod Status and Fixing Common Failures</h4>
+        <p><span class="cue">[STEP 72]</span> Things will go wrong in the lab, so let's learn to read the signs. kubectl get pods shows a STATUS column. <span class="cue">[STEP 73]</span> Running with one of one ready means the container started and is ready. <span class="cue">[STEP 74]</span> ContainerCreating usually means image layers are still downloading. Give it a few seconds. <span class="cue">[STEP 75]</span> ImagePullBackOff, or ErrImagePull, means the node cannot fetch the image: a typo in the name or tag, a private repository, or an image you forgot to push or load. <span class="cue">[STEP 76]</span> CrashLoopBackOff means the container starts and then keeps exiting. With our app, a classic cause is creating the frontend before the backend Service exists: nginx can't resolve the hostname backend at startup, so it stops, and Kubernetes keeps restarting it. <span class="cue">[STEP 77]</span> Here is a small toolkit for investigating. <span class="cue">[STEP 78]</span> get pods with dash o wide adds the node and Pod IP. describe pod shows the Events section, where pull and scheduling errors appear. kubectl logs shows a container's output — nginx errors for the frontend, Flask messages for the backend. And describe service backend shows an Endpoints line, confirming the Service has actually found the backend Pod's IP. <span class="cue">[STEP 79]</span> Build the habit: describe, read the Events, then check the logs. Events explain platform problems; logs explain application problems.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 11 — Thank You &amp; Closing</h4>
+        <p><span class="cue">[STEP 80]</span> Thank you. In this chapter we went from a cloned repository to two container images, a registry, and running Pods on a local cluster. <span class="cue">[STEP 81]</span> The floor is open for questions on images, Compose, registries, kubectl or local clusters. <span class="cue">[STEP 82]</span> Next, we look inside a Kubernetes cluster and compare the different ways to run one in production.</p>
       </div>
     </div>
   </aside>
@@ -1239,13 +1520,17 @@ $ <span class="cmd">kubectl delete pod</span> demo</div>
       const fileInput = document.getElementById('bg-file-input');
 
       const slideQuotes = {
-        1: 'Code in Go, package with Docker, push to Hub, run on Kubernetes!',
-        2: 'A container image is a single immutable ZIP-like binary with everything inside.',
-        3: 'Go\'s built-in net/http serves "Hello, 世界" on port 8888 in 17 lines!',
-        4: 'Multistage FROM scratch shrinks our image from 350 MiB down to ~6 MiB!',
-        5: 'Map -p 9999:8888 for host traffic, then tag & push to Docker Hub.',
-        6: 'kubectl run launches a Pod—check Running (1/1) or spot ErrImagePull!',
-        7: 'Thanks for watching! Up next: exploring Kubernetes architecture and managed clusters.'
+        1: "Clone it, build it, push it, run it — four stages from repo to Pods!",
+        2: "An image is the template; a container is a running copy of it.",
+        3: "nginx serves the store and forwards /api/ calls to the Flask backend.",
+        4: "Listen on 0.0.0.0 inside containers, or outside traffic can't reach you!",
+        5: "Install dependencies before copying code so rebuilds hit the cache.",
+        6: "Compose wires services by name: nginx finds the API at backend:5000.",
+        7: "-p HOST:CONTAINER — and tag with your ID before you push.",
+        8: "The Service named 'backend' is what lets nginx find the API Pod.",
+        9: "Check your kubectl context first — then pick Docker Desktop or minikube.",
+        10: "describe → Events → logs: the three-step debugging habit.",
+        11: "Thanks for building along! Next: inside the cluster and where to run it."
       };
 
       function getSlideForStep(step) {

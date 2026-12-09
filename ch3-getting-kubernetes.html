@@ -636,48 +636,46 @@
   <div id="stage-wrapper">
 
     <!-- =========================================================
-         SLIDE 1: KUBERNETES CLUSTER ARCHITECTURE
+         SLIDE 1: INSIDE A KUBERNETES CLUSTER
          ========================================================= -->
     <section class="slide active" data-slide="1">
       <div class="slide-header">
         <span class="chapter-badge">Chapter 3</span>
-        <h1 class="slide-title">Kubernetes Cluster Architecture: Control Plane vs. Worker Nodes</h1>
+        <h1 class="slide-title">Inside a Kubernetes Cluster: Control Plane and Nodes</h1>
       </div>
 
-      <!-- Compact Figure 3-1 Flow Diagram -->
       <div class="arch-flow-strip reveal-box" data-step="1" data-mascot="show-right">
         <span class="flow-node" style="background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Users (API • CLI • UI)
+          You (kubectl • CI/CD • Dashboard)
         </span>
         <span class="flow-arrow">➔</span>
         <span class="flow-node" style="background:#fef2f2; color:#b91c1c; border:1px solid #fca5a5;">
-          Control Plane (Cluster Brain)
+          Control Plane (Decides)
         </span>
         <span class="flow-arrow">➔</span>
         <span class="flow-node" style="background:#f0fdfa; color:#0f766e; border:1px solid #5eead4;">
-          Worker Nodes (Run Workloads)
+          Worker Nodes (Run Pods)
         </span>
       </div>
 
       <div class="grid-2">
-        <!-- Left Outer Box: Control Plane -->
         <div class="outer-box compact cp-box navy-border reveal-box" data-step="2">
-          <div class="box-label">Control Plane <span class="tag-pill red">Cluster Brain</span></div>
+          <div class="box-label">Control Plane <span class="tag-pill red">Decision Makers</span></div>
 
           <div class="inner-box highlight-red reveal-box" data-step="3">
             <span class="tag-pill red">API</span>
             <div>
               <div class="item-title"><code class="inline-code">kube-apiserver</code></div>
-              <div class="item-sub">Frontend server handling all cluster API requests</div>
+              <div class="item-sub">Single front door: validates every request and is the only component that talks to etcd</div>
             </div>
           </div>
 
           <div class="inner-box highlight-amber reveal-box" data-step="4">
-            <span class="tag-pill amber">DB</span>
+            <span class="tag-pill amber">Store</span>
             <div>
               <div class="item-title"><code class="inline-code">etcd</code></div>
-              <div class="item-sub">Key-value store holding all nodes &amp; cluster resources</div>
+              <div class="item-sub">Consistent key-value store holding the cluster's desired and current state</div>
             </div>
           </div>
 
@@ -685,15 +683,15 @@
             <span class="tag-pill blue">Place</span>
             <div>
               <div class="item-title"><code class="inline-code">kube-scheduler</code></div>
-              <div class="item-sub">Decides which node runs each newly created Pod</div>
+              <div class="item-sub">Picks a suitable node for each Pod that has none yet</div>
             </div>
           </div>
 
           <div class="inner-box reveal-box" data-step="6">
-            <span class="tag-pill blue">Sync</span>
+            <span class="tag-pill blue">Reconcile</span>
             <div>
               <div class="item-title"><code class="inline-code">kube-controller-manager</code></div>
-              <div class="item-sub">Runs resource controllers such as Deployments</div>
+              <div class="item-sub">Control loops that nudge actual state toward desired state</div>
             </div>
           </div>
 
@@ -701,36 +699,35 @@
             <span class="tag-pill">Cloud</span>
             <div>
               <div class="item-title"><code class="inline-code">cloud-controller-manager</code></div>
-              <div class="item-sub">Manages cloud load balancers &amp; disk volumes</div>
+              <div class="item-sub">Optional bridge to a cloud API: load balancers, routes, node lifecycle</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Worker Nodes -->
         <div class="outer-box compact worker-box teal-border reveal-box" data-step="8">
-          <div class="box-label">Worker Nodes <span class="tag-pill teal">Run Workloads</span></div>
+          <div class="box-label">Worker Nodes <span class="tag-pill teal">Do the Work</span></div>
 
           <div class="inner-box highlight-teal reveal-box" data-step="9">
             <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             <div>
               <div class="item-title"><code class="inline-code">kubelet</code> <span class="tag-pill teal" style="margin-left:6px;">Node Agent</span></div>
-              <div class="item-sub">Drives the container runtime to start scheduled Pods and continuously monitors their status</div>
+              <div class="item-sub">Watches for Pods assigned to its node, starts their containers and reports health back</div>
             </div>
           </div>
 
           <div class="inner-box highlight-blue reveal-box" data-step="10">
             <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <div>
-              <div class="item-title"><code class="inline-code">kube-proxy</code> <span class="tag-pill blue" style="margin-left:6px;">Networking</span></div>
-              <div class="item-sub">Handles networking magic routing traffic between Pods across nodes and out to the internet</div>
+              <div class="item-title"><code class="inline-code">kube-proxy</code> <span class="tag-pill blue" style="margin-left:6px;">Service Routing</span></div>
+              <div class="item-sub">Programs node networking rules so traffic sent to a Service reaches a matching Pod</div>
             </div>
           </div>
 
           <div class="inner-box highlight-purple reveal-box" data-step="11">
             <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
             <div>
-              <div class="item-title">Container Runtime <span class="tag-pill purple" style="margin-left:6px;">Execution</span></div>
-              <div class="item-sub">Starts, stops, and connects containers via <code class="inline-code">containerd</code>, <code class="inline-code">CRI-O</code>, or Docker</div>
+              <div class="item-title">Container Runtime <span class="tag-pill purple" style="margin-left:6px;">CRI</span></div>
+              <div class="item-sub"><code class="inline-code">containerd</code> or <code class="inline-code">CRI-O</code>; Docker Engine only via the <code class="inline-code">cri-dockerd</code> adapter since v1.24</div>
             </div>
           </div>
         </div>
@@ -738,69 +735,65 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 2: HIGH AVAILABILITY & FAILURE RESILIENCE
+         SLIDE 2: FOLLOWING A POD FROM KUBECTL TO RUNNING (NEW)
          ========================================================= -->
     <section class="slide" data-slide="2">
       <div class="slide-header">
-        <span class="chapter-badge">Resilience</span>
-        <h1 class="slide-title">High Availability &amp; Failure Resilience</h1>
+        <span class="chapter-badge">Request Flow</span>
+        <h1 class="slide-title">Following a Pod from kubectl to a Running Container</h1>
       </div>
 
-      <div class="grid-2">
-        <!-- Left Outer Box: Control Plane HA & Quorum -->
-        <div class="outer-box navy-border reveal-box" data-step="12" data-mascot="show-left">
-          <div class="box-label">Control Plane HA &amp; Quorum <span class="tag-pill blue">Min 3 Nodes</span></div>
-
+      <div class="grid-3" style="align-items: start; padding-top: 8px;">
+        <div class="outer-box compact blue-border reveal-box" data-step="12" data-mascot="show-left">
+          <div class="box-label">1 · Record the Wish <span class="tag-pill blue">API + etcd</span></div>
           <div class="inner-box highlight-blue reveal-box" data-step="13">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <span class="tag-pill blue">①</span>
             <div>
-              <div class="item-title">Multiple Control Plane Nodes</div>
-              <div class="item-sub">Cluster keeps operating cleanly through individual node reboots, crashes, and network partitions</div>
+              <div class="item-title">kubectl Sends a Request</div>
+              <div class="item-sub">e.g. <code class="inline-code">kubectl run backend …</code> from Chapter 2 becomes an HTTPS call to the API server</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="14">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <div class="inner-box reveal-box" data-step="14">
+            <span class="tag-pill blue">②</span>
             <div>
-              <div class="item-title"><code class="inline-code">etcd</code> Replication &amp; Quorum (&gt;50%)</div>
-              <div class="item-sub">Survives node loss while &gt;50% of replicas remain; workable production minimum is 3 control plane nodes</div>
-            </div>
-          </div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="15">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div>
-              <div class="item-title">If the Control Plane Goes Down</div>
-              <div class="item-sub">Existing Pods keep running for a while, but no new deployments or resource controllers can execute</div>
+              <div class="item-title">Checked &amp; Stored</div>
+              <div class="item-sub">Authentication, authorization and admission checks run; the Pod object is saved in etcd with no node assigned</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Worker Node Failure & Multi-Zone Spread -->
-        <div class="outer-box teal-border reveal-box" data-step="16">
-          <div class="box-label">Worker Failure &amp; Multi-Zone <span class="tag-pill teal">Self-Healing</span></div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="17">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <div class="outer-box compact amber-border reveal-box" data-step="15">
+          <div class="box-label">2 · Decide Where <span class="tag-pill amber">Scheduler</span></div>
+          <div class="inner-box highlight-amber reveal-box" data-step="16">
+            <span class="tag-pill amber">③</span>
             <div>
-              <div class="item-title">Automatic Pod Rescheduling</div>
-              <div class="item-sub">When apps run &gt;1 replica, Kubernetes detects failed worker nodes and reschedules Pods onto healthy ones</div>
+              <div class="item-title">Scheduler Notices an Unplaced Pod</div>
+              <div class="item-sub">Filters out nodes lacking CPU, memory or matching rules, then scores the rest</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="18">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <div class="inner-box reveal-box" data-step="17">
+            <span class="tag-pill amber">④</span>
             <div>
-              <div class="item-title">Multi-Zone Node Distribution (2–3 AZs)</div>
-              <div class="item-sub">Distribute worker nodes across 2–3 cloud Availability Zones so losing an entire datacenter stays non-fatal</div>
+              <div class="item-title">Binding Written Back</div>
+              <div class="item-sub">The chosen node name is recorded on the Pod through the API server</div>
             </div>
           </div>
+        </div>
 
-          <div class="inner-box highlight-red reveal-box" data-step="19">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <div class="outer-box compact teal-border reveal-box" data-step="18">
+          <div class="box-label">3 · Make It Real <span class="tag-pill teal">Node</span></div>
+          <div class="inner-box highlight-teal reveal-box" data-step="19">
+            <span class="tag-pill teal">⑤</span>
             <div>
-              <div class="item-title">"Trust, But Verify" Resilience Testing</div>
-              <div class="item-sub">Verify HA during maintenance windows by rebooting worker/control nodes or using Netflix Chaos Monkey</div>
+              <div class="item-title">kubelet Starts Containers</div>
+              <div class="item-sub">Asks the runtime (via CRI) to pull the image and start the container; reports status</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="20">
+            <span class="tag-pill teal">⑥</span>
+            <div>
+              <div class="item-title">Controllers Keep Watching</div>
+              <div class="item-sub">If reality drifts from the stored spec, control loops act to bring it back</div>
             </div>
           </div>
         </div>
@@ -808,69 +801,67 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 3: BUY VS. BUILD — HIDDEN COSTS OF SELF-HOSTING
+         SLIDE 3: DESIGNING FOR FAILURE
          ========================================================= -->
     <section class="slide" data-slide="3">
       <div class="slide-header">
-        <span class="chapter-badge">Buy vs. Build</span>
-        <h1 class="slide-title">The Hidden Costs of Self-Hosting Kubernetes</h1>
+        <span class="chapter-badge">Resilience</span>
+        <h1 class="slide-title">Designing for Failure: Highly Available Clusters</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left Outer Box: Production Readiness Checklist -->
-        <div class="outer-box amber-border reveal-box" data-step="20" data-mascot="show-right">
-          <div class="box-label">Production Readiness Checklist <span class="tag-pill red">Day-2 Ops</span></div>
+        <div class="outer-box navy-border reveal-box" data-step="21" data-mascot="show-right">
+          <div class="box-label">Protecting the Control Plane <span class="tag-pill blue">Odd Numbers</span></div>
 
-          <div class="inner-box highlight-red reveal-box" data-step="21">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div class="inner-box highlight-blue reveal-box" data-step="22">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
             <div>
-              <div class="item-title">HA Setup, TLS Encryption &amp; RBAC</div>
-              <div class="item-sub">Trusted cert rotation, least-privilege RBAC, container security defaults &amp; authenticated <code class="inline-code">etcd</code> / API</div>
+              <div class="item-title">Replicate the Control Plane</div>
+              <div class="item-sub">Several API servers behind a load balancer, so one machine's reboot or crash is survivable</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-amber reveal-box" data-step="22">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <div class="inner-box highlight-teal reveal-box" data-step="23">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             <div>
-              <div class="item-title">CNCF Conformance &amp; OS Patching</div>
-              <div class="item-sub">Verify CNCF conformance standards and keep nodes config-managed with regular OS &amp; kernel security patches</div>
+              <div class="item-title"><code class="inline-code">etcd</code> Needs a Majority</div>
+              <div class="item-sub">3 members tolerate 1 failure, 5 tolerate 2 — so production clusters run 3 or 5, never 2 or 4</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-blue reveal-box" data-step="23">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <div class="inner-box highlight-amber reveal-box" data-step="24">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>
-              <div class="item-title">Backups, 24/7 Alerting &amp; Upgrades</div>
-              <div class="item-sub"><code class="inline-code">etcd</code> &amp; persistent volume restore drills, paging alerts, policy enforcement &amp; continuous K8s upgrades</div>
+              <div class="item-title">If the Control Plane Is Lost</div>
+              <div class="item-sub">Running containers keep going, but nothing new is scheduled and nothing self-heals</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Engineering & Operations Overhead -->
-        <div class="outer-box navy-border reveal-box" data-step="24">
-          <div class="box-label">Engineering &amp; Operations Overhead <span class="tag-pill amber">Reality Check</span></div>
+        <div class="outer-box teal-border reveal-box" data-step="25">
+          <div class="box-label">Protecting Workloads <span class="tag-pill teal">Spread Out</span></div>
 
-          <div class="inner-box highlight-amber reveal-box" data-step="25">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div class="inner-box highlight-teal reveal-box" data-step="26">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             <div>
-              <div class="item-title">Point-and-Click Installers Fall Short</div>
-              <div class="item-sub">"Zero-effort" installers only solve easy Day-1 setup problems while ignoring hard Day-2 operations</div>
+              <div class="item-title">Run More Than One Replica</div>
+              <div class="item-sub">When a node dies, controllers recreate its Pods on healthy nodes — a single Pod has no backup</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-blue reveal-box" data-step="26">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <div class="inner-box highlight-blue reveal-box" data-step="27">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
             <div>
-              <div class="item-title"><em>Kubernetes the Hard Way</em></div>
-              <div class="item-sub">Kelsey Hightower's tutorial illustrates how many complex moving parts run under the hood</div>
+              <div class="item-title">Use Multiple Availability Zones</div>
+              <div class="item-sub">Nodes in 2–3 zones keep the app alive when a whole data center has an outage</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-red reveal-box" data-step="27">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="inner-box highlight-red reveal-box" data-step="28">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
             <div>
-              <div class="item-title">Startups vs. Large Enterprises</div>
-              <div class="item-sub">Large orgs can fund dedicated cluster ops teams; for startups and SMBs, self-hosting overhead is prohibitive</div>
+              <div class="item-title">Prove It with Failure Drills</div>
+              <div class="item-sub">Drain or reboot nodes on purpose (chaos engineering) instead of trusting the diagram</div>
             </div>
           </div>
         </div>
@@ -878,69 +869,67 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 4: RUN LESS SOFTWARE & VENDOR LOCK-IN REALITY
+         SLIDE 4: WHAT SELF-MANAGING REALLY COSTS
          ========================================================= -->
     <section class="slide" data-slide="4">
       <div class="slide-header">
-        <span class="chapter-badge">Strategy</span>
-        <h1 class="slide-title">"Run Less Software" &amp; Vendor Lock-In Reality</h1>
+        <span class="chapter-badge">Buy vs. Build</span>
+        <h1 class="slide-title">What Self-Managing a Cluster Really Costs</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left Outer Box: Run Less Software -->
-        <div class="outer-box teal-border reveal-box" data-step="28" data-mascot="show-left">
-          <div class="box-label">Run Less Software (Rich Archbold) <span class="tag-pill teal">3 Pillars</span></div>
+        <div class="outer-box amber-border reveal-box" data-step="29" data-mascot="show-left">
+          <div class="box-label">Day-2 Work That Never Ends <span class="tag-pill red">Operations</span></div>
 
-          <div class="inner-box highlight-blue reveal-box" data-step="29">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+          <div class="inner-box highlight-red reveal-box" data-step="30">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <div>
-              <div class="item-title">1. Choose Standard ("Boring") Technology</div>
-              <div class="item-sub">Pick mature, widely supported Kubernetes stacks instead of taking on bleeding-edge operational risk</div>
+              <div class="item-title">Security Hardening</div>
+              <div class="item-sub">TLS certificates and rotation, least-privilege RBAC, locked-down etcd and API access</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-amber reveal-box" data-step="30">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <div class="inner-box highlight-amber reveal-box" data-step="31">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
             <div>
-              <div class="item-title">2. Outsource Undifferentiated Heavy Lifting</div>
-              <div class="item-sub">Cluster setup, patching, securing, and upgrades cost money instead of making your business money</div>
+              <div class="item-title">Upgrades &amp; Patching</div>
+              <div class="item-sub">Kubernetes ships about three minor releases a year; nodes also need OS and kernel fixes</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-teal reveal-box" data-step="31">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <div class="inner-box highlight-blue reveal-box" data-step="32">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             <div>
-              <div class="item-title">3. Create Enduring Competitive Advantage</div>
-              <div class="item-sub">Focus engineering talent and budget directly on core business workloads, not cluster plumbing</div>
+              <div class="item-title">Backups, Monitoring &amp; On-Call</div>
+              <div class="item-sub">Tested etcd restores, alerting, and someone available to respond at 3 a.m.</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Vendor Lock-In Reality -->
-        <div class="outer-box blue-border reveal-box" data-step="32">
-          <div class="box-label">The Truth About Vendor Lock-In <span class="tag-pill blue">Portability</span></div>
+        <div class="outer-box navy-border reveal-box" data-step="33">
+          <div class="box-label">The Hidden Price Tag <span class="tag-pill amber">Reality Check</span></div>
 
-          <div class="inner-box highlight-teal reveal-box" data-step="33">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <div class="inner-box highlight-amber reveal-box" data-step="34">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <div>
-              <div class="item-title">Standard K8s APIs Stay Portable</div>
-              <div class="item-sub">Apps built for a managed provider like GKE run on any certified Kubernetes cluster with minor tweaks</div>
-            </div>
-          </div>
-
-          <div class="inner-box highlight-red reveal-box" data-step="34">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-            <div>
-              <div class="item-title">Self-Hosting Creates <em>More</em> Lock-In</div>
-              <div class="item-sub">Custom VM, VPC, and cloud provisioning scripts tie your setup tightly to one cloud vendor's API</div>
+              <div class="item-title">Day 1 Is the Easy Part</div>
+              <div class="item-sub">Installers get a cluster running; keeping it secure and current is the long-term cost</div>
             </div>
           </div>
 
           <div class="inner-box highlight-blue reveal-box" data-step="35">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <div>
-              <div class="item-title">Target Kubernetes, Not Raw Infrastructure</div>
-              <div class="item-sub">Design automation around standard Kubernetes manifests so deployments stay portable across clouds or bare metal</div>
+              <div class="item-title">Learn by Building — Once</div>
+              <div class="item-sub">Manual tutorials such as <em>Kubernetes the Hard Way</em> show every moving part; great for study, not for production</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="36">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div>
+              <div class="item-title">People Cost More Than Servers</div>
+              <div class="item-sub">A managed control plane costs ~$73/month; one engineer's time costs far more</div>
             </div>
           </div>
         </div>
@@ -948,79 +937,67 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 5: MANAGED KUBERNETES SERVICES
+         SLIDE 5: FOCUS ON YOUR PRODUCT
          ========================================================= -->
     <section class="slide" data-slide="5">
       <div class="slide-header">
-        <span class="chapter-badge">Managed Cloud</span>
-        <h1 class="slide-title">Managed Kubernetes Services: GKE, EKS, AKS &amp; More</h1>
+        <span class="chapter-badge">Strategy</span>
+        <h1 class="slide-title">Spend Effort on Your Product, Not on Cluster Plumbing</h1>
       </div>
 
-      <div class="grid-4" style="align-items: start; padding-top: 12px;">
-        <!-- Card 1: GKE -->
-        <div class="outer-box compact teal-border reveal-box" data-step="36" data-mascot="show-right">
-          <div class="box-label">Google GKE <span class="tag-pill teal">GCP</span></div>
-          <div class="inner-box highlight-teal">
+      <div class="grid-2">
+        <div class="outer-box teal-border reveal-box" data-step="37" data-mascot="show-right">
+          <div class="box-label">Operate Less Yourself <span class="tag-pill teal">Principles</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="38">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
             <div>
-              <div class="item-title">Originators of K8s</div>
-              <div class="item-sub">Multizone HA, auto-patching, Cluster Autoscaling &amp; <code class="inline-code">gcloud</code>/Terraform</div>
+              <div class="item-title">Prefer Proven, Widely Used Tools</div>
+              <div class="item-sub">Mature tech has known failure modes, documentation and people who can run it</div>
             </div>
           </div>
-          <div class="inner-box highlight-blue reveal-box" data-step="37">
+
+          <div class="inner-box highlight-amber reveal-box" data-step="39">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             <div>
-              <div class="item-title">GKE Autopilot</div>
-              <div class="item-sub">Abstracts worker VMs completely; pay per Pod CPU &amp; memory</div>
+              <div class="item-title">Hand Off Undifferentiated Work</div>
+              <div class="item-sub">Customers never see who patched etcd — let a provider do it</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="40">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div>
+              <div class="item-title">Invest Where You Differ</div>
+              <div class="item-sub">Free engineers to build features that win users (the "run less software" idea, R. Archbold)</div>
             </div>
           </div>
         </div>
 
-        <!-- Card 2: Amazon EKS -->
-        <div class="outer-box compact amber-border reveal-box" data-step="38">
-          <div class="box-label">Amazon EKS <span class="tag-pill amber">AWS</span></div>
-          <div class="inner-box highlight-amber">
-            <div>
-              <div class="item-title">Deep AWS Integration</div>
-              <div class="item-sub">Managed control plane with EC2 workers, IAM, VPC &amp; <code class="inline-code">eksctl</code> / Terraform</div>
-            </div>
-          </div>
-          <div class="inner-box reveal-box" data-step="39">
-            <div>
-              <div class="item-title">Configurable Add-Ons</div>
-              <div class="item-sub">CloudWatch logging &amp; cluster autoscaling configured separately</div>
-            </div>
-          </div>
-        </div>
+        <div class="outer-box blue-border reveal-box" data-step="41">
+          <div class="box-label">Does Managed Mean Locked In? <span class="tag-pill blue">Portability</span></div>
 
-        <!-- Card 3: Azure AKS -->
-        <div class="outer-box compact blue-border reveal-box" data-step="40">
-          <div class="box-label">Azure AKS <span class="tag-pill blue">Microsoft</span></div>
-          <div class="inner-box highlight-blue">
+          <div class="inner-box highlight-teal reveal-box" data-step="42">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
             <div>
-              <div class="item-title">Latest K8s Versions First</div>
-              <div class="item-sub">Early version rollouts via Portal, <code class="inline-code">az</code> CLI, or Terraform</div>
+              <div class="item-title">Certified Kubernetes Is Portable</div>
+              <div class="item-sub">The CNCF conformance program checks that providers expose the same core APIs</div>
             </div>
           </div>
-          <div class="inner-box highlight-teal reveal-box" data-step="41">
-            <div>
-              <div class="item-title">Free Control Plane</div>
-              <div class="item-sub">Billed only for worker nodes; supports cluster autoscaling</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Card 4: IBM & DigitalOcean -->
-        <div class="outer-box compact navy-border reveal-box" data-step="42">
-          <div class="box-label">IBM &amp; DO <span class="tag-pill">Dev Cloud</span></div>
-          <div class="inner-box">
+          <div class="inner-box highlight-red reveal-box" data-step="43">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
             <div>
-              <div class="item-title">IBM Cloud K8s Service</div>
-              <div class="item-sub">Straightforward vanilla Kubernetes clusters for IBM Cloud</div>
+              <div class="item-title">Lock-In Hides in the Extras</div>
+              <div class="item-sub">Provider-specific load balancers, IAM and storage classes are what make moving hard</div>
             </div>
           </div>
-          <div class="inner-box highlight-blue reveal-box" data-step="43">
+
+          <div class="inner-box highlight-blue reveal-box" data-step="44">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <div>
-              <div class="item-title">DigitalOcean K8s</div>
-              <div class="item-sub">Developer-friendly docs &amp; free managed control plane nodes</div>
+              <div class="item-title">Automate Against Kubernetes APIs</div>
+              <div class="item-sub">Keep manifests standard; isolate cloud-specific bits so they are easy to swap</div>
             </div>
           </div>
         </div>
@@ -1028,61 +1005,75 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 6: SELF-HOSTING KUBERNETES INSTALLER TOOLS
+         SLIDE 6: HOSTED KUBERNETES OFFERINGS
          ========================================================= -->
     <section class="slide" data-slide="6">
       <div class="slide-header">
-        <span class="chapter-badge">Self-Hosted Tools</span>
-        <h1 class="slide-title">Self-Hosting Kubernetes Installer Tools</h1>
+        <span class="chapter-badge">Managed Cloud</span>
+        <h1 class="slide-title">Comparing Hosted Kubernetes Offerings</h1>
       </div>
 
-      <div class="grid-2">
-        <!-- Left Outer Box: kubeadm & kops -->
-        <div class="outer-box navy-border reveal-box" data-step="44" data-mascot="show-left">
-          <div class="box-label">Core &amp; Cloud Installers <span class="tag-pill blue">CLI Tools</span></div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="45">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <div class="grid-4" style="align-items: start; padding-top: 12px;">
+        <div class="outer-box compact teal-border reveal-box" data-step="45" data-mascot="show-left">
+          <div class="box-label">Google GKE <span class="tag-pill teal">GCP</span></div>
+          <div class="inner-box highlight-teal">
             <div>
-              <div class="item-title"><code class="inline-code">kubeadm</code> <span class="tag-pill blue" style="margin-left:6px;">Official Bootstrapper</span></div>
-              <div class="item-sub">Part of the official Kubernetes distribution for installing and maintaining clusters by best practices on existing bare-metal or cloud VMs—used internally by many other tools</div>
+              <div class="item-title">Standard Mode</div>
+              <div class="item-sub">$0.10 per cluster-hour management fee; free-tier credit covers one zonal or Autopilot cluster</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="46">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <div class="inner-box highlight-blue reveal-box" data-step="46">
             <div>
-              <div class="item-title"><code class="inline-code">kops</code> <span class="tag-pill teal" style="margin-left:6px;">Declarative HA CLI</span></div>
-              <div class="item-sub">Mature CLI under the Kubernetes project that provisions cloud resources, scales clusters, resizes nodes, and performs upgrades for HA deployments (strongest on AWS; expanding to GCP, Azure &amp; DO)</div>
+              <div class="item-title">Autopilot Mode</div>
+              <div class="item-sub">Google runs the nodes too; you pay for the CPU &amp; memory your Pods request</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Kubespray, RKE, Puppet -->
-        <div class="outer-box amber-border reveal-box" data-step="47">
-          <div class="box-label">Automation &amp; Config-Managed <span class="tag-pill amber">Playbooks</span></div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="48">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <div class="outer-box compact amber-border reveal-box" data-step="47">
+          <div class="box-label">Amazon EKS <span class="tag-pill amber">AWS</span></div>
+          <div class="inner-box highlight-amber">
             <div>
-              <div class="item-title"><code class="inline-code">Kubespray</code> (formerly Kargo)</div>
-              <div class="item-sub">Uses Ansible Playbooks to deploy production-ready HA clusters on existing bare-metal, on-prem &amp; private clouds</div>
+              <div class="item-title">Managed Control Plane</div>
+              <div class="item-sub">$0.10 per cluster-hour on standard support; created with console, <code class="inline-code">eksctl</code> or Terraform</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="49">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <div class="inner-box reveal-box" data-step="48">
             <div>
-              <div class="item-title"><code class="inline-code">RKE</code> (Rancher Kubernetes Engine)</div>
-              <div class="item-sub">Simple, fast installer supporting HA control planes on existing nodes (requires Docker pre-installed)</div>
+              <div class="item-title">Extended Support Costs More</div>
+              <div class="item-sub">Staying on an old version raises the fee to $0.60/hr — an incentive to upgrade</div>
             </div>
           </div>
+        </div>
 
-          <div class="inner-box highlight-purple reveal-box" data-step="50">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <div class="outer-box compact blue-border reveal-box" data-step="49">
+          <div class="box-label">Azure AKS <span class="tag-pill blue">Microsoft</span></div>
+          <div class="inner-box highlight-blue">
             <div>
-              <div class="item-title">Puppet Kubernetes Module</div>
-              <div class="item-sub">Officially supported configuration management module for HA control planes and <code class="inline-code">etcd</code> clusters</div>
+              <div class="item-title">Free Tier</div>
+              <div class="item-sub">No control-plane fee and no financial SLA — good for dev/test</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-teal reveal-box" data-step="50">
+            <div>
+              <div class="item-title">Standard / Premium Tiers</div>
+              <div class="item-sub">Paid uptime SLA for production; Premium adds long-term version support</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box compact navy-border reveal-box" data-step="51">
+          <div class="box-label">Others <span class="tag-pill">Simpler Clouds</span></div>
+          <div class="inner-box">
+            <div>
+              <div class="item-title">DigitalOcean DOKS</div>
+              <div class="item-sub">Control plane included free; HA control plane is a paid add-on</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="52">
+            <div>
+              <div class="item-title">IBM, Oracle, Linode…</div>
+              <div class="item-sub">Same certified APIs — compare price, regions &amp; support</div>
             </div>
           </div>
         </div>
@@ -1090,61 +1081,68 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 7: BARE-METAL & MULTICLOUD CONTROL PLANES
+         SLIDE 7: DECISION GUIDE (NEW)
          ========================================================= -->
     <section class="slide" data-slide="7">
       <div class="slide-header">
-        <span class="chapter-badge">Hybrid &amp; On-Prem</span>
-        <h1 class="slide-title">On-Prem Bare-Metal &amp; Multicloud Control Planes</h1>
+        <span class="chapter-badge">Decision Guide</span>
+        <h1 class="slide-title">Choosing How to Run Kubernetes: Match Option to Need</h1>
       </div>
 
       <div class="grid-2">
-        <!-- Left Outer Box: Bare-Metal & On-Prem -->
-        <div class="outer-box navy-border reveal-box" data-step="51" data-mascot="show-right">
-          <div class="box-label">Bare-Metal &amp; On-Premise K8s <span class="tag-pill blue">In-House</span></div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="52">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        <div class="outer-box navy-border reveal-box" data-step="53" data-mascot="show-right">
+          <div class="box-label">Ask These Questions <span class="tag-pill blue">In Order</span></div>
+          <div class="inner-box highlight-blue reveal-box" data-step="54">
+            <span class="tag-pill blue">Q1</span>
             <div>
-              <div class="item-title">Cloud Native ≠ Public Cloud <span class="tag-pill blue" style="margin-left:6px;">Anywhere</span></div>
-              <div class="item-sub">Same container &amp; Kubernetes workflows apply cleanly to colocated servers and on-premise datacenters without outsourcing to AWS or Azure</div>
+              <div class="item-title">Do I Need a Cluster at All?</div>
+              <div class="item-sub">One stateless container → a clusterless service may be enough</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-teal reveal-box" data-step="53">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          <div class="inner-box highlight-teal reveal-box" data-step="55">
+            <span class="tag-pill teal">Q2</span>
             <div>
-              <div class="item-title">Private VM Clouds &amp; Raspberry Pi Clusters <span class="tag-pill teal" style="margin-left:6px;">Hardware</span></div>
-              <div class="item-sub">Run private clouds of VMs on local hardware—or build an inexpensive learning cluster on a stack of Raspberry Pis</div>
+              <div class="item-title">Can It Run in a Public Cloud?</div>
+              <div class="item-sub">If yes, start with that cloud's managed Kubernetes</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-amber reveal-box" data-step="56">
+            <span class="tag-pill amber">Q3</span>
+            <div>
+              <div class="item-title">Must It Stay On-Premises?</div>
+              <div class="item-sub">Regulation, data residency, air-gapped sites → self-managed or an enterprise platform</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Outer Box: Multicloud Platforms -->
-        <div class="outer-box purple-border reveal-box" data-step="54">
-          <div class="box-label">Multicloud &amp; Hybrid Platforms <span class="tag-pill purple">Unified</span></div>
-
-          <div class="inner-box highlight-purple reveal-box" data-step="55">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+        <div class="outer-box teal-border reveal-box" data-step="57">
+          <div class="box-label">Typical Fit <span class="tag-pill teal">Trade-offs</span></div>
+          <div class="inner-box reveal-box" data-step="58">
+            <span class="tag-pill">Learn</span>
             <div>
-              <div class="item-title">VMware Tanzu Mission Control</div>
-              <div class="item-sub">Centrally manage, build, deploy, and monitor multiple Kubernetes clusters across public clouds and on-prem</div>
+              <div class="item-title">Laptop Clusters</div>
+              <div class="item-sub">minikube, kind, Docker Desktop — free, disposable, single machine</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-red reveal-box" data-step="56">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <div class="inner-box highlight-teal reveal-box" data-step="59">
+            <span class="tag-pill teal">Most Teams</span>
             <div>
-              <div class="item-title">Red Hat OpenShift (Full PaaS)</div>
-              <div class="item-sub">Full SDLC platform (CI/CD, builds, test runner, monitoring) spanning bare-metal, VMs, private &amp; public clouds</div>
+              <div class="item-title">Managed Kubernetes</div>
+              <div class="item-sub">Low ops effort, full Kubernetes API; you still own workloads &amp; nodes (unless Autopilot)</div>
             </div>
           </div>
-
-          <div class="inner-box highlight-blue reveal-box" data-step="57">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <div class="inner-box highlight-amber reveal-box" data-step="60">
+            <span class="tag-pill amber">Full Control</span>
             <div>
-              <div class="item-title">Google Anthos</div>
-              <div class="item-sub">Unified workload management across GKE, AWS &amp; on-prem, hooked into Google Cloud registry &amp; networking</div>
+              <div class="item-title">Self-Managed</div>
+              <div class="item-sub">Maximum control and responsibility; needs a dedicated platform team</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="61">
+            <span class="tag-pill blue">Least Ops</span>
+            <div>
+              <div class="item-title">Clusterless Containers</div>
+              <div class="item-sub">Lowest effort, least flexibility — fewer knobs than Kubernetes</div>
             </div>
           </div>
         </div>
@@ -1152,106 +1150,310 @@
     </section>
 
     <!-- =========================================================
-         SLIDE 8: CLUSTERLESS CONTAINER SERVICES
+         SLIDE 8: TOOLS FOR BUILDING YOUR OWN CLUSTER
          ========================================================= -->
     <section class="slide" data-slide="8">
       <div class="slide-header">
-        <span class="chapter-badge">Clusterless</span>
-        <h1 class="slide-title">Clusterless Container Services (Serverless Containers)</h1>
+        <span class="chapter-badge">Self-Hosted Tools</span>
+        <h1 class="slide-title">Tools for Building and Upgrading Your Own Cluster</h1>
       </div>
 
-      <div class="grid-3">
-        <!-- Card 1: AWS Fargate -->
-        <div class="outer-box amber-border reveal-box" data-step="58" data-mascot="show-left">
-          <div class="box-label">AWS Fargate <span class="tag-pill amber">AWS</span></div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="59">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-            <div>
-              <div class="item-title">How It Works</div>
-              <div class="item-sub">Define a task (container image, CPU, memory) and launch—no EC2 nodes or control plane to provision</div>
-            </div>
-          </div>
-
-          <div class="inner-box reveal-box" data-step="60">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <div>
-              <div class="item-title">Billing &amp; Scaling Model</div>
-              <div class="item-sub">Per-second billing based strictly on the CPU and memory resources each running task consumes</div>
-            </div>
-          </div>
-
-          <div class="inner-box highlight-amber reveal-box" data-step="61">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <div>
-              <div class="item-title">Best Use Cases &amp; Fit</div>
-              <div class="item-sub">Self-contained compute tasks, batch data crunching &amp; short-lived build containers without node overhead</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Azure Container Instances (ACI) -->
-        <div class="outer-box blue-border reveal-box" data-step="62">
-          <div class="box-label">Azure Container Instances <span class="tag-pill blue">ACI</span></div>
+      <div class="grid-2">
+        <div class="outer-box navy-border reveal-box" data-step="62" data-mascot="show-left">
+          <div class="box-label">Kubernetes Project Tools <span class="tag-pill blue">Upstream</span></div>
 
           <div class="inner-box highlight-blue reveal-box" data-step="63">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             <div>
-              <div class="item-title">How It Works</div>
-              <div class="item-sub">Server-free container execution on demand without maintaining idle nodes or <code class="inline-code">kubectl</code> access</div>
+              <div class="item-title"><code class="inline-code">kubeadm</code> <span class="tag-pill blue" style="margin-left:6px;">Bootstrapper</span></div>
+              <div class="item-sub"><code class="inline-code">kubeadm init</code> / <code class="inline-code">join</code> turn existing machines into a conformant cluster; many other installers build on it</div>
             </div>
           </div>
 
-          <div class="inner-box reveal-box" data-step="64">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <div class="inner-box highlight-teal reveal-box" data-step="64">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             <div>
-              <div class="item-title">Billing &amp; Scaling Model</div>
-              <div class="item-sub">Instant elastic burst capacity—AKS clusters can spin up temporary extra Pods inside ACI during traffic spikes</div>
+              <div class="item-title"><code class="inline-code">kOps</code> <span class="tag-pill teal" style="margin-left:6px;">Cloud Provisioner</span></div>
+              <div class="item-sub">Creates the cloud machines <em>and</em> the cluster, then handles upgrades; production-grade on AWS &amp; GCP</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-blue reveal-box" data-step="65">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+          <div class="inner-box highlight-purple reveal-box" data-step="65">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>
             <div>
-              <div class="item-title">Best Use Cases &amp; Integrations</div>
-              <div class="item-sub">Ad-hoc batch jobs plus Azure Event Grid, Azure Functions &amp; Power Automate event-driven workflows</div>
+              <div class="item-title">Cluster API <span class="tag-pill purple" style="margin-left:6px;">Declarative</span></div>
+              <div class="item-sub">Describes whole clusters as Kubernetes objects, managed by a "management" cluster</div>
             </div>
           </div>
         </div>
 
-        <!-- Card 3: Google Cloud Run -->
-        <div class="outer-box teal-border reveal-box" data-step="66">
-          <div class="box-label">Google Cloud Run <span class="tag-pill teal">GCP</span></div>
+        <div class="outer-box amber-border reveal-box" data-step="66">
+          <div class="box-label">Automation &amp; Distributions <span class="tag-pill amber">Community</span></div>
 
-          <div class="inner-box highlight-teal reveal-box" data-step="67">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <div class="inner-box highlight-amber reveal-box" data-step="67">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             <div>
-              <div class="item-title">How It Works</div>
-              <div class="item-sub">Container-as-a-Service hiding all servers—publish an image and Cloud Run runs it on demand</div>
+              <div class="item-title"><code class="inline-code">Kubespray</code> <span class="tag-pill amber" style="margin-left:6px;">Ansible</span></div>
+              <div class="item-sub">Ansible playbooks for HA clusters on bare metal, VMs or clouds</div>
             </div>
           </div>
 
-          <div class="inner-box reveal-box" data-step="68">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div class="inner-box highlight-blue reveal-box" data-step="68">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <div>
-              <div class="item-title">Billing &amp; Scaling Model</div>
-              <div class="item-sub">Scales automatically per request/event with a 5-minute default timeout (extendable up to 60 minutes)</div>
+              <div class="item-title"><code class="inline-code">RKE2</code> <span class="tag-pill blue" style="margin-left:6px;">SUSE Rancher</span></div>
+              <div class="item-sub">Security-focused distribution; replaced RKE1, which reached end of life on 31 July 2025</div>
             </div>
           </div>
 
-          <div class="inner-box highlight-teal reveal-box" data-step="69">
-            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <div class="inner-box highlight-red reveal-box" data-step="69">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <div>
-              <div class="item-title">Best Use Cases &amp; Integrations</div>
-              <div class="item-sub">Stateless web APIs and event handlers triggered by incoming HTTP requests or Google Cloud Pub/Sub messages</div>
+              <div class="item-title">Installers Don't Remove Day-2 Work</div>
+              <div class="item-sub">They automate setup &amp; upgrades; you still own security, backups and on-call</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- =========================================================
+         SLIDE 9: LIGHTWEIGHT DISTRIBUTIONS (NEW)
+         ========================================================= -->
     <section class="slide" data-slide="9">
-      <div class="outer-box navy-border reveal-box" data-step="70" data-mascot="show-right"
+      <div class="slide-header">
+        <span class="chapter-badge">Lightweight &amp; Local</span>
+        <h1 class="slide-title">Small Clusters for Laptops, Labs and the Edge</h1>
+      </div>
+
+      <div class="grid-4" style="align-items: start; padding-top: 12px;">
+        <div class="outer-box compact teal-border reveal-box" data-step="70" data-mascot="show-right">
+          <div class="box-label">minikube <span class="tag-pill teal">Learn</span></div>
+          <div class="inner-box highlight-teal">
+            <div>
+              <div class="item-title">Local Cluster in One Command</div>
+              <div class="item-sub"><code class="inline-code">minikube start</code> on Linux, macOS or Windows; add-ons like dashboard &amp; ingress</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="71">
+            <div>
+              <div class="item-title">Used in Chapter 2</div>
+              <div class="item-sub">Our shopping-app lab runs here</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box compact blue-border reveal-box" data-step="72">
+          <div class="box-label">kind <span class="tag-pill blue">Test</span></div>
+          <div class="inner-box highlight-blue">
+            <div>
+              <div class="item-title">Kubernetes IN Docker</div>
+              <div class="item-sub">Each "node" is a Docker container — fast to create &amp; destroy</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="73">
+            <div>
+              <div class="item-title">Popular in CI Pipelines</div>
+              <div class="item-sub">Spin up a throwaway cluster per test run</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box compact amber-border reveal-box" data-step="74">
+          <div class="box-label">k3s <span class="tag-pill amber">Edge</span></div>
+          <div class="inner-box highlight-amber">
+            <div>
+              <div class="item-title">Single Small Binary</div>
+              <div class="item-sub">Certified distribution trimmed for low-memory devices &amp; ARM</div>
+            </div>
+          </div>
+          <div class="inner-box reveal-box" data-step="75">
+            <div>
+              <div class="item-title">Raspberry Pi Friendly</div>
+              <div class="item-sub">Common choice for home labs, IoT &amp; retail edge sites</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box compact navy-border reveal-box" data-step="76">
+          <div class="box-label">MicroK8s <span class="tag-pill">Ubuntu</span></div>
+          <div class="inner-box">
+            <div>
+              <div class="item-title">Canonical's Snap Package</div>
+              <div class="item-sub">Single-node to small HA clusters with one-line add-ons</div>
+            </div>
+          </div>
+          <div class="inner-box highlight-blue reveal-box" data-step="77">
+            <div>
+              <div class="item-title">Same kubectl Everywhere</div>
+              <div class="item-sub">Skills from a laptop transfer to production clusters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 10: KUBERNETES BEYOND THE PUBLIC CLOUD
+         ========================================================= -->
+    <section class="slide" data-slide="10">
+      <div class="slide-header">
+        <span class="chapter-badge">Hybrid &amp; On-Prem</span>
+        <h1 class="slide-title">Kubernetes Beyond the Public Cloud</h1>
+      </div>
+
+      <div class="grid-2">
+        <div class="outer-box navy-border reveal-box" data-step="78" data-mascot="show-left">
+          <div class="box-label">Your Own Hardware <span class="tag-pill blue">On-Prem</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="79">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <div>
+              <div class="item-title">Cloud Native ≠ Public Cloud</div>
+              <div class="item-sub">Containers, declarative APIs and automation work the same in a company data center</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="80">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+            <div>
+              <div class="item-title">Bare Metal, VMs or a Pi Rack</div>
+              <div class="item-sub">From private VM farms to a few Raspberry Pis running k3s for a classroom lab</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box purple-border reveal-box" data-step="81">
+          <div class="box-label">One Console, Many Clusters <span class="tag-pill purple">Hybrid Platforms</span></div>
+
+          <div class="inner-box highlight-red reveal-box" data-step="82">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <div>
+              <div class="item-title">Red Hat OpenShift</div>
+              <div class="item-sub">Kubernetes plus built-in developer tooling, CI/CD and security policy; runs on-prem or in clouds</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-purple reveal-box" data-step="83">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            <div>
+              <div class="item-title">VMware Tanzu &amp; SUSE Rancher</div>
+              <div class="item-sub">Central management of many clusters across data centers and clouds</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="84">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title">Google GKE Enterprise (formerly Anthos)</div>
+              <div class="item-sub">Fleet management for GKE, other clouds and on-prem — worth it only at real scale</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 11: CONTAINERS WITHOUT A CLUSTER
+         ========================================================= -->
+    <section class="slide" data-slide="11">
+      <div class="slide-header">
+        <span class="chapter-badge">Clusterless</span>
+        <h1 class="slide-title">Running Containers Without Managing a Cluster</h1>
+      </div>
+
+      <div class="grid-3">
+        <div class="outer-box amber-border reveal-box" data-step="85" data-mascot="show-right">
+          <div class="box-label">AWS Fargate <span class="tag-pill amber">AWS</span></div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="86">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <div>
+              <div class="item-title">How It Works</div>
+              <div class="item-sub">Declare image, vCPU &amp; memory; AWS supplies the compute for ECS tasks or EKS Pods</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="87">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <div class="item-title">Billing</div>
+              <div class="item-sub">Per second for requested vCPU and memory while the task runs</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-amber reveal-box" data-step="88">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <div>
+              <div class="item-title">Good For</div>
+              <div class="item-sub">Batch jobs, APIs and teams that never want to patch a node</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box blue-border reveal-box" data-step="89">
+          <div class="box-label">Azure Container Instances <span class="tag-pill blue">ACI</span></div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="90">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div>
+              <div class="item-title">How It Works</div>
+              <div class="item-sub">Start a container (or small group) on demand with one CLI command — no VMs to manage</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="91">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <div>
+              <div class="item-title">Burst from AKS</div>
+              <div class="item-sub">AKS "virtual nodes" can place extra Pods onto ACI during spikes</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-blue reveal-box" data-step="92">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+            <div>
+              <div class="item-title">Good For</div>
+              <div class="item-sub">Short tasks, build agents and simple event-driven jobs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outer-box teal-border reveal-box" data-step="93">
+          <div class="box-label">Google Cloud Run <span class="tag-pill teal">GCP</span></div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="94">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div>
+              <div class="item-title">How It Works</div>
+              <div class="item-sub">Deploy an image and get an HTTPS URL; instances scale with traffic, even to zero</div>
+            </div>
+          </div>
+
+          <div class="inner-box reveal-box" data-step="95">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f2537" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <div class="item-title">Limits to Know</div>
+              <div class="item-sub">Request timeout defaults to 5 min, configurable up to 60 min</div>
+            </div>
+          </div>
+
+          <div class="inner-box highlight-teal reveal-box" data-step="96">
+            <svg class="box-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <div>
+              <div class="item-title">Good For</div>
+              <div class="item-sub">Stateless web APIs, webhooks and Pub/Sub-triggered handlers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 12: CLOSING
+         ========================================================= -->
+    <section class="slide" data-slide="12">
+      <div class="outer-box navy-border reveal-box" data-step="97" data-mascot="show-right"
            style="max-width: 720px; width: 100%; margin: auto; text-align: center; align-items: center; justify-content: center; gap: 18px; padding: 32px 36px;">
         <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
           <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Cloud native checkmark">
@@ -1260,18 +1462,18 @@
           </svg>
           <h1 style="font-size: 44px; font-weight: 800; color: #0f2537; line-height: 1.1;">Thank You!</h1>
         </div>
-        <p style="font-size: 16px; font-weight: 600; color: #475569;">Understand cluster operations and choose the right way to run Kubernetes.</p>
-        <div class="inner-box highlight-blue reveal-box" data-step="71" style="width: 100%; justify-content: center;">
+        <p style="font-size: 16px; font-weight: 600; color: #475569;">Know the parts of a cluster — and pick the least effort that meets your needs.</p>
+        <div class="inner-box highlight-blue reveal-box" data-step="98" style="width: 100%; justify-content: center;">
           <span class="tag-pill blue">Q&amp;A</span>
           <div>
             <div class="item-title">Questions &amp; Discussion</div>
-            <div class="item-sub">Open floor for architecture, workflow, or implementation questions.</div>
+            <div class="item-sub">Architecture, HA, managed vs. self-hosted, or clusterless options.</div>
           </div>
         </div>
-        <div class="inner-box highlight-teal reveal-box" data-step="72" style="width: 100%; justify-content: center;">
+        <div class="inner-box highlight-teal reveal-box" data-step="99" style="width: 100%; justify-content: center;">
           <span class="tag-pill teal">UP NEXT</span>
           <div>
-            <div class="item-title">Working with Kubernetes Objects: Pods, Deployments &amp; Services</div>
+            <div class="item-title">Unit II: Working with Kubernetes Objects — Deployments, Pods &amp; Services</div>
           </div>
         </div>
       </div>
@@ -1378,8 +1580,8 @@
   <aside id="script-drawer">
     <div class="drawer-head">
       <div>
-        <strong style="font-size:14px; color:#fff;">Chapter 3 Voiceover Script (~9 Mins)</strong>
-        <div style="font-size:11px; color:#94a3b8;">Strictly grounded in Chapter 3 PDF • Press [S] to close</div>
+        <strong style="font-size:14px; color:#fff;">Chapter 3 Voiceover Script (~14 Minutes)</strong>
+        <div style="font-size:11px; color:#94a3b8;">Original narration • sources in scripts/md • Press [S] to close</div>
       </div>
       <div style="display:flex; gap:6px;">
         <button class="ctrl-btn primary" id="btn-copy-script">Copy All</button>
@@ -1389,61 +1591,66 @@
 
     <div class="drawer-body" id="script-content">
       <div class="script-block">
-        <h4>Slide 1 — Cluster Architecture (0:00 – 1:15)</h4>
-        <p>Welcome to Chapter 3: Getting Kubernetes. In Chapter 2, we ran a single Pod locally. Now let's ask the big production question: how should you actually get and run Kubernetes? Before deciding between buying a managed service or building it yourself, let's look at how a cluster works.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 1]</span> Users interact via the API, CLI, or UI with the cluster's brain—the Control Plane—which coordinates Worker Nodes that run your workloads. <span class="cue">[STEP 2]</span> Inside the Control Plane, <span class="cue">[STEP 3]</span> <code>kube-apiserver</code> serves as the frontend handling every API request. <span class="cue">[STEP 4]</span> <code>etcd</code> is the database storing all nodes and cluster resources. <span class="cue">[STEP 5]</span> <code>kube-scheduler</code> decides which node runs newly created Pods. <span class="cue">[STEP 6]</span> <code>kube-controller-manager</code> runs resource controllers like Deployments, and <span class="cue">[STEP 7]</span> <code>cloud-controller-manager</code> manages cloud resources such as load balancers and disk volumes.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 8]</span> On each Worker Node, <span class="cue">[STEP 9]</span> <code>kubelet</code> drives the container runtime to start scheduled workloads and monitor their status. <span class="cue">[STEP 10]</span> <code>kube-proxy</code> handles the networking magic routing traffic between Pods and the internet, and <span class="cue">[STEP 11]</span> the Container Runtime—such as <code>containerd</code>, <code>CRI-O</code>, or Docker—actually starts and stops containers.</p>
+        <h4>Slide 1 — Inside a Kubernetes Cluster: Control Plane and Nodes</h4>
+        <p>Welcome to Chapter 3. In the last chapter we ran the shopping app on a one-node practice cluster. Before we decide how to run Kubernetes for real, we need to understand what a cluster is made of.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 1]</span> Every interaction follows the same path. You — through kubectl, a CI/CD pipeline or a dashboard — talk to the control plane. The control plane decides what should happen, and the worker nodes actually run your Pods. <span class="cue">[STEP 2]</span> The control plane has five main parts. <span class="cue">[STEP 3]</span> kube-apiserver is the single front door. It validates every request, and it is the only component that reads and writes the cluster database directly. <span class="cue">[STEP 4]</span> etcd is that database: a consistent key-value store that holds both what we asked for and what currently exists. <span class="cue">[STEP 5]</span> kube-scheduler looks for Pods that have no node yet and chooses a suitable one. <span class="cue">[STEP 6]</span> kube-controller-manager runs many small control loops. Each loop compares the desired state with the actual state and makes changes to close the gap. <span class="cue">[STEP 7]</span> cloud-controller-manager is optional. When a cluster runs in a cloud, it talks to that cloud's API to create load balancers, set up routes and notice when virtual machines disappear. <span class="cue">[STEP 8]</span> Every worker node runs three pieces. <span class="cue">[STEP 9]</span> kubelet is the node agent. It watches for Pods assigned to its node, starts their containers and reports their health back to the API server. <span class="cue">[STEP 10]</span> kube-proxy programs the node's networking rules, so traffic sent to a Service — like the backend Service from Chapter 2 — reaches one of the matching Pods. <span class="cue">[STEP 11]</span> And the container runtime actually runs the containers, through the Container Runtime Interface. Today that is usually containerd or CRI-O. Since Kubernetes 1.24, Docker Engine can only be used through an extra adapter called cri-dockerd.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 2 — High Availability &amp; Resilience (1:15 – 2:25)</h4>
-        <p><span class="cue">[STEP 12]</span> A production cluster must be highly available so a single node failure never breaks your operations. <span class="cue">[STEP 13]</span> Running multiple control plane nodes protects against node crashes and network partitions. <span class="cue">[STEP 14]</span> Because <code>etcd</code> replicates across nodes and requires a quorum of over half its replicas, the workable production minimum is three control plane nodes. <span class="cue">[STEP 15]</span> Remember: if all control plane nodes go down, existing Pods keep running for a while, but you cannot deploy containers or run Deployment controllers.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 16]</span> On the worker side, <span class="cue">[STEP 17]</span> losing a single worker node shouldn't hurt apps with multiple replicas—Kubernetes automatically reschedules those Pods onto healthy nodes. <span class="cue">[STEP 18]</span> To survive an entire datacenter outage, distribute worker nodes across two or three cloud Availability Zones. <span class="cue">[STEP 19]</span> Finally, follow "trust, but verify": test resilience during maintenance windows by rebooting nodes or using automated tools like Netflix's Chaos Monkey.</p>
+        <h4>Slide 2 — Following a Pod from kubectl to a Running Container</h4>
+        <p><span class="cue">[STEP 12]</span> Let's watch those components cooperate. Phase one: recording what we want. <span class="cue">[STEP 13]</span> When we typed kubectl run backend in Chapter 2, kubectl turned it into an HTTPS request to the API server. <span class="cue">[STEP 14]</span> The API server checks who we are, whether we are allowed to do this, and whether any admission policies object. Then it stores the new Pod in etcd. At this moment the Pod exists only as a record, with no node assigned. <span class="cue">[STEP 15]</span> Phase two: deciding where it should run. <span class="cue">[STEP 16]</span> The scheduler is watching for unplaced Pods. It filters out nodes that lack enough CPU or memory or don't match the Pod's rules, then scores the remaining nodes. <span class="cue">[STEP 17]</span> It records its choice — the node name — on the Pod, again through the API server. <span class="cue">[STEP 18]</span> Phase three: making it real. <span class="cue">[STEP 19]</span> The kubelet on the chosen node sees a Pod assigned to it. It asks the container runtime to pull the image and start the container, then reports the status — that's how kubectl get pods learns the Pod is Running. <span class="cue">[STEP 20]</span> And the work never really ends. Controllers keep comparing reality with the stored specification and act whenever they drift apart. This 'desired state' loop is the heart of how Kubernetes heals itself.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 3 — Hidden Costs of Self-Hosting (2:25 – 3:35)</h4>
-        <p><span class="cue">[STEP 20]</span> Setting up a basic Kubernetes cluster is easy—making it production-ready is a huge leap. <span class="cue">[STEP 21]</span> You must engineer HA for both control plane and workers, enforce TLS encryption and trusted certificates, lock down RBAC permissions, and authenticate access to <code>etcd</code> and the API. <span class="cue">[STEP 22]</span> You need CNCF conformance checks, config-managed nodes, and regular OS and kernel security patches. <span class="cue">[STEP 23]</span> Plus, you need tested backups and restores for <code>etcd</code> and persistent storage, 24/7 monitoring and paging alerts, and continuous Kubernetes upgrades.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 24]</span> What about tooling? <span class="cue">[STEP 25]</span> Most "zero-effort" point-and-click installers only solve the easy initial setup problems and ignore hard Day-2 operations. <span class="cue">[STEP 26]</span> Kelsey Hightower's <em>Kubernetes the Hard Way</em> is a great learning exercise precisely because it reveals how many moving parts exist under the hood. <span class="cue">[STEP 27]</span> While a large enterprise can fund a dedicated cluster ops team, for startups and mid-sized teams that administration overhead is prohibitive.</p>
+        <h4>Slide 3 — Designing for Failure: Highly Available Clusters</h4>
+        <p><span class="cue">[STEP 21]</span> Production clusters must assume that machines fail. Let's start with the control plane. <span class="cue">[STEP 22]</span> We run several control plane machines, with the API servers behind a load balancer, so that a reboot or crash of one machine doesn't take the cluster down. <span class="cue">[STEP 23]</span> etcd needs a majority of its members — a quorum — to accept writes. Three members can lose one and keep working; five can lose two. An even number adds cost without adding tolerance, which is why we use three or five. <span class="cue">[STEP 24]</span> What if the whole control plane goes down? Containers that are already running keep running. But nothing new gets scheduled, and nothing is repaired automatically, until the control plane comes back. <span class="cue">[STEP 25]</span> Now the workloads. <span class="cue">[STEP 26]</span> Run more than one copy of each important service. When a node dies, controllers recreate its Pods on healthy nodes — but a single, standalone Pod like the ones we made in Chapter 2 has no backup. <span class="cue">[STEP 27]</span> Spread nodes across two or three availability zones, so the application survives the loss of an entire data center. <span class="cue">[STEP 28]</span> Finally, test it. Deliberately drain or reboot nodes — the practice known as chaos engineering — rather than trusting that the architecture diagram is correct.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 4 — Run Less Software &amp; Vendor Lock-In (3:35 – 4:45)</h4>
-        <p><span class="cue">[STEP 28]</span> That brings us to Rich Archbold's "Run Less Software" philosophy. <span class="cue">[STEP 29]</span> First, choose standard, "boring," proven technology—Kubernetes itself is the safe, well-supported bet. <span class="cue">[STEP 30]</span> Second, outsource undifferentiated heavy lifting: installing, patching, securing, and upgrading clusters costs money instead of making money. <span class="cue">[STEP 31]</span> Third, use those freed-up engineers to create enduring competitive advantage for your business.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 32]</span> Wait—doesn't a managed service cause vendor lock-in? <span class="cue">[STEP 33]</span> Actually, it's the opposite. Because Kubernetes is a standard certified platform, apps built for GKE run on any other certified provider with only minor tweaks. <span class="cue">[STEP 34]</span> Self-hosting creates <em>more</em> lock-in because provisioning cloud VMs, VPCs, and storage ties your automation directly to one cloud's API. <span class="cue">[STEP 35]</span> As long as you target Kubernetes manifests rather than raw infrastructure APIs, you remain portable across clouds and bare metal.</p>
+        <h4>Slide 4 — What Self-Managing a Cluster Really Costs</h4>
+        <p><span class="cue">[STEP 29]</span> Creating a cluster is a one-time event. Running it is a permanent job. Here is what that job includes. <span class="cue">[STEP 30]</span> Security: issuing and rotating TLS certificates, giving every user and tool the least privilege it needs with RBAC, and locking down access to etcd and the API. <span class="cue">[STEP 31]</span> Upgrades: Kubernetes publishes about three minor releases a year, and each receives patches for only about fourteen months, so upgrades are routine work. The nodes' operating systems need security patches too. <span class="cue">[STEP 32]</span> And operations: backing up etcd and actually testing the restore, monitoring and alerting, and having someone on call when things break at three in the morning. <span class="cue">[STEP 33]</span> This is where the real cost hides. <span class="cue">[STEP 34]</span> Installers make the first day easy. The expensive part is every day after that. <span class="cue">[STEP 35]</span> Building a cluster by hand — for example with the public tutorial Kubernetes the Hard Way — is a great way to learn every moving part. It is a study exercise, not a production plan. <span class="cue">[STEP 36]</span> And do the arithmetic. A managed control plane costs around seventy-three dollars a month on the big clouds. A single engineer's time costs far more than that, so for most teams, buying beats building.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 5 — Managed Kubernetes Services (4:45 – 6:00)</h4>
-        <p><span class="cue">[STEP 36]</span> Let's compare the major managed services. First, Google Kubernetes Engine (GKE), built by the originators of Kubernetes, integrates tightly with GCP via the console, <code>gcloud</code>, or Terraform, offering multizone HA, auto-patching, and Cluster Autoscaling. <span class="cue">[STEP 37]</span> Its Autopilot tier goes even further—abstracting away worker node VMs so you only pay for the CPU and memory your Pods request.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 38]</span> Amazon EKS is the most popular public cloud option for teams already on AWS, connecting managed control planes to EC2 workers via <code>eksctl</code> or Terraform, <span class="cue">[STEP 39]</span> though CloudWatch logging and autoscaling require extra setup. <span class="cue">[STEP 40]</span> Microsoft's Azure AKS often rolls out newer Kubernetes versions before competitors, <span class="cue">[STEP 41]</span> charges nothing for the control plane, and supports cluster autoscaling. <span class="cue">[STEP 42]</span> Finally, IBM Cloud Kubernetes Service offers straightforward vanilla clusters, and <span class="cue">[STEP 43]</span> DigitalOcean Kubernetes pairs great developer docs with a free managed control plane.</p>
+        <h4>Slide 5 — Spend Effort on Your Product, Not on Cluster Plumbing</h4>
+        <p><span class="cue">[STEP 37]</span> That leads to a simple strategy: operate as little as you can yourself. <span class="cue">[STEP 38]</span> Prefer proven, widely used technology. Its failure modes are known, it is well documented, and it's easier to hire people who can run it. <span class="cue">[STEP 39]</span> Hand off work that doesn't set you apart. No customer chooses your product because your team patched etcd personally. <span class="cue">[STEP 40]</span> Use the freed-up engineering time on features users actually value. Engineering leader Rich Archbold summarised this idea as 'run less software'. <span class="cue">[STEP 41]</span> A common worry is that a managed service locks you in. <span class="cue">[STEP 42]</span> The CNCF's Certified Kubernetes conformance program tests that each provider exposes the same core APIs, so standard manifests move between providers with little change. <span class="cue">[STEP 43]</span> Real lock-in usually hides in the extras: a provider's own load balancers, identity system or storage classes. <span class="cue">[STEP 44]</span> So write automation against standard Kubernetes APIs and keep the cloud-specific parts small and isolated, so they are easy to swap.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 6 — Self-Hosting Installer Tools (6:00 – 7:05)</h4>
-        <p><span class="cue">[STEP 44]</span> If you truly have special requirements that prevent using a managed service, don't build from scratch—use mature open-source installers. <span class="cue">[STEP 45]</span> <code>kubeadm</code> is the official Kubernetes tool for bootstrapping best-practice clusters on existing bare-metal or cloud VMs, and many other tools rely on it internally. <span class="cue">[STEP 46]</span> <code>kops</code> is a mature declarative CLI for provisioning, scaling, resizing, and upgrading HA clusters—widely used on AWS and expanding to GCP, Azure, and DigitalOcean.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 47]</span> On the automation side, <span class="cue">[STEP 48]</span> <code>Kubespray</code> (formerly Kargo) uses Ansible Playbooks to deploy production HA clusters, especially on-premise and on bare metal. <span class="cue">[STEP 49]</span> Rancher Kubernetes Engine (<code>RKE</code>) offers a fast HA control plane installer if Docker is already installed on your nodes, and <span class="cue">[STEP 50]</span> the official Puppet Kubernetes Module configures HA control planes and <code>etcd</code> via configuration management.</p>
+        <h4>Slide 6 — Comparing Hosted Kubernetes Offerings</h4>
+        <p>Let's compare the main managed services. Prices are list prices at the time of writing — always check the provider's pricing page.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 45]</span> Google Kubernetes Engine charges a management fee of ten cents per cluster per hour. A monthly free-tier credit covers one zonal or Autopilot cluster. <span class="cue">[STEP 46]</span> In Autopilot mode Google also manages the nodes, and you pay for the CPU and memory your Pods request rather than for whole machines. <span class="cue">[STEP 47]</span> Amazon EKS also charges ten cents per cluster per hour while your Kubernetes version is in standard support. Clusters are created from the console, with the eksctl tool, or with Terraform. <span class="cue">[STEP 48]</span> If you stay on an old version that has moved into extended support, the fee rises to sixty cents an hour — a strong nudge to keep upgrading. <span class="cue">[STEP 49]</span> Azure Kubernetes Service has a Free tier with no control-plane charge but no financially backed SLA, which suits development and testing. <span class="cue">[STEP 50]</span> Production clusters use the Standard tier, which adds an uptime SLA, or Premium, which adds long-term support for older versions. <span class="cue">[STEP 51]</span> Smaller clouds compete on simplicity. DigitalOcean includes the control plane at no cost and charges extra for a highly available control plane. <span class="cue">[STEP 52]</span> IBM, Oracle, Linode and others offer the same certified APIs, so compare price, regions and support quality.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 7 — Bare-Metal &amp; Multicloud Platforms (7:05 – 8:00)</h4>
-        <p><span class="cue">[STEP 51]</span> Remember that being cloud native doesn't require public cloud. <span class="cue">[STEP 52]</span> Everything we've discussed applies equally to colocated servers and on-premise datacenters. <span class="cue">[STEP 53]</span> You can run private VM clouds on-prem—or even learn on a budget Raspberry Pi stack, as shown in Figure 3-2.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 54]</span> For large organizations spanning public clouds and on-prem infrastructure, multicloud platforms unify operations. <span class="cue">[STEP 55]</span> VMware Tanzu Mission Control centrally manages clusters wherever they run. <span class="cue">[STEP 56]</span> Red Hat OpenShift provides a full Platform-as-a-Service with CI/CD, builds, testing, and orchestration across bare-metal, VMs, and clouds. <span class="cue">[STEP 57]</span> Google Anthos similarly manages workloads across GKE, AWS, and on-prem while connecting to Google Cloud's registry and networking. Still, small and mid-sized teams shouldn't take on multicloud complexity prematurely.</p>
+        <h4>Slide 7 — Choosing How to Run Kubernetes: Match Option to Need</h4>
+        <p><span class="cue">[STEP 53]</span> With so many options, a few questions in order make the decision easier. <span class="cue">[STEP 54]</span> First: do you need a cluster at all? If you are running one stateless container, a clusterless service may be enough. <span class="cue">[STEP 55]</span> Second: can the workload run in a public cloud? If yes, start with that cloud's managed Kubernetes. <span class="cue">[STEP 56]</span> Third: must it stay on your own premises — because of regulation, data residency or an air-gapped site? Then you need a self-managed cluster or an enterprise platform. <span class="cue">[STEP 57]</span> Here is how the options line up. <span class="cue">[STEP 58]</span> For learning: laptop clusters such as minikube, kind or Docker Desktop. They're free and disposable, but they live on one machine. <span class="cue">[STEP 59]</span> For most teams: managed Kubernetes. Low operational effort and the full Kubernetes API — though you still own your workloads, and the worker nodes unless you choose a mode like Autopilot. <span class="cue">[STEP 60]</span> For full control: self-managed clusters. You get every knob and every responsibility, which really requires a dedicated platform team. <span class="cue">[STEP 61]</span> And for the least operations: clusterless container services. Very little to manage, but also fewer features and settings than Kubernetes offers.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 8 — Clusterless Container Services (8:00 – 9:00)</h4>
-        <p>Want even less overhead than managed Kubernetes? Look at clusterless container services—there is still a cluster under the hood, but you never manage nodes or run <code>kubectl</code>.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 58]</span> First, AWS Fargate is like EC2 for containers. <span class="cue">[STEP 59]</span> You define a task with your container image, CPU, and memory and launch it—without provisioning EC2 nodes. <span class="cue">[STEP 60]</span> Pricing is per second based on consumed CPU and memory, making it ideal <span class="cue">[STEP 61]</span> for self-contained compute, batch data crunching, and short-lived build containers.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 62]</span> Second, Azure Container Instances (ACI) offers <span class="cue">[STEP 63]</span> server-free container execution on demand. <span class="cue">[STEP 64]</span> Better yet, AKS clusters can burst temporary extra Pods into ACI to handle traffic spikes, <span class="cue">[STEP 65]</span> and ACI integrates with Azure Event Grid, Azure Functions, and Power Automate for ad-hoc batch and event workflows.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 66]</span> Third, Google Cloud Run <span class="cue">[STEP 67]</span> hides all server infrastructure as a Container-as-a-Service offering: just publish an image. <span class="cue">[STEP 68]</span> Launched containers scale automatically with a 5-minute default timeout, extendable up to 60 minutes, and <span class="cue">[STEP 69]</span> trigger directly from incoming HTTP web requests or Cloud Pub/Sub messages.</p>
+        <h4>Slide 8 — Tools for Building and Upgrading Your Own Cluster</h4>
+        <p><span class="cue">[STEP 62]</span> If you do run your own cluster, don't assemble it by hand. Start with tools from the Kubernetes project itself. <span class="cue">[STEP 63]</span> kubeadm is the standard bootstrapper. kubeadm init sets up a control plane on a machine, and kubeadm join adds more machines. It expects the machines to exist already, and many other installers use it internally. <span class="cue">[STEP 64]</span> kOps goes a step further: it creates the cloud machines and networking as well as the cluster, and it manages upgrades. It is officially supported on AWS and Google Cloud, with other providers in beta or alpha. <span class="cue">[STEP 65]</span> Cluster API takes a declarative approach: whole clusters are described as Kubernetes objects and reconciled by a separate management cluster — Kubernetes managing Kubernetes. <span class="cue">[STEP 66]</span> From the wider community: <span class="cue">[STEP 67]</span> Kubespray is a collection of Ansible playbooks for building highly available clusters on bare metal, virtual machines or clouds. <span class="cue">[STEP 68]</span> RKE2 is SUSE Rancher's security-focused Kubernetes distribution. It replaced the original Rancher Kubernetes Engine, RKE1, which reached end of life on the 31st of July 2025. <span class="cue">[STEP 69]</span> Remember, these tools automate installation and upgrades. Security, backups and on-call duty are still your responsibility.</p>
       </div>
 
       <div class="script-block">
-        <h4>Slide 9 — Closing &amp; Q&amp;A</h4>
-        <p><span class="cue">[STEP 70]</span> Thank you for exploring cluster architecture, high availability, and the options for running Kubernetes.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 71]</span> The floor is open for questions about architecture, workflow, or implementation.</p>
-        <p style="margin-top:8px;"><span class="cue">[STEP 72]</span> Up next, we will work with Kubernetes objects, including Pods, Deployments, and Services.</p>
+        <h4>Slide 9 — Small Clusters for Laptops, Labs and the Edge</h4>
+        <p><span class="cue">[STEP 70]</span> Not every cluster lives in a data center. minikube creates a local cluster with a single command on Linux, macOS or Windows, and has add-ons such as a dashboard and an ingress controller. <span class="cue">[STEP 71]</span> It's one of the two options we used for the shopping-app lab in Chapter 2. <span class="cue">[STEP 72]</span> kind stands for Kubernetes IN Docker. Each cluster 'node' is actually a Docker container, so clusters are created and destroyed in seconds. <span class="cue">[STEP 73]</span> That makes kind popular in CI pipelines, where each test run can get a fresh, throwaway cluster. <span class="cue">[STEP 74]</span> k3s is a certified Kubernetes distribution packaged as a single small binary, trimmed for devices with little memory and for ARM processors. <span class="cue">[STEP 75]</span> That's why it is a common choice for Raspberry Pi home labs, IoT gateways and edge sites like retail stores. <span class="cue">[STEP 76]</span> MicroK8s is Canonical's Kubernetes, installed as a snap package. It runs as a single node or as a small highly available cluster, with add-ons enabled by one command. <span class="cue">[STEP 77]</span> The good news: the same kubectl commands work on all of them, so skills you build on a laptop carry straight over to production.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 10 — Kubernetes Beyond the Public Cloud</h4>
+        <p><span class="cue">[STEP 78]</span> Being cloud native doesn't require a public cloud. <span class="cue">[STEP 79]</span> Containers, declarative APIs and automation work just as well in a company's own data center. <span class="cue">[STEP 80]</span> The hardware can be bare-metal servers, a private virtual-machine farm, or even a handful of Raspberry Pis running k3s for a classroom lab. <span class="cue">[STEP 81]</span> Large organisations often end up with many clusters in many places. Hybrid platforms give them one place to manage them. <span class="cue">[STEP 82]</span> Red Hat OpenShift packages Kubernetes with built-in developer tooling, CI/CD and security policies, and runs on-premises or in public clouds. <span class="cue">[STEP 83]</span> VMware Tanzu and SUSE Rancher provide central management for many clusters across data centers and clouds. <span class="cue">[STEP 84]</span> Google's GKE Enterprise, formerly called Anthos, manages fleets of clusters across Google Cloud, other clouds and on-premises. Platforms like these add real complexity, so they only pay off at real scale.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 11 — Running Containers Without Managing a Cluster</h4>
+        <p>Finally, what if you want containers without running any cluster yourself? A cluster still exists, but the provider operates it, and you never see the nodes.</p>
+        <p style="margin-top:8px;"><span class="cue">[STEP 85]</span> First, AWS Fargate. <span class="cue">[STEP 86]</span> You declare the image, vCPU and memory, and AWS supplies the compute — either for ECS tasks or for EKS Pods. <span class="cue">[STEP 87]</span> You pay per second for the vCPU and memory you requested while the task runs. <span class="cue">[STEP 88]</span> It suits batch jobs, APIs, and teams that never want to patch a node. <span class="cue">[STEP 89]</span> Second, Azure Container Instances. <span class="cue">[STEP 90]</span> A single CLI command starts a container, or a small group of containers, with no virtual machines to manage. <span class="cue">[STEP 91]</span> AKS can also use ACI through 'virtual nodes', placing extra Pods there when traffic spikes. <span class="cue">[STEP 92]</span> It is a good fit for short tasks, build agents and simple event-driven jobs. <span class="cue">[STEP 93]</span> Third, Google Cloud Run. <span class="cue">[STEP 94]</span> You deploy a container image and receive an HTTPS URL. Instances scale with incoming traffic — all the way down to zero when idle. <span class="cue">[STEP 95]</span> Each request has a timeout that defaults to five minutes and can be raised to sixty. <span class="cue">[STEP 96]</span> It is ideal for stateless web APIs, webhooks and handlers triggered by Pub/Sub messages.</p>
+      </div>
+
+      <div class="script-block">
+        <h4>Slide 12 — Thank You &amp; Closing</h4>
+        <p><span class="cue">[STEP 97]</span> Thank you. You now know the parts of a cluster, how a Pod comes to life, how to design for failure, and how to choose the option with the least effort that still meets your needs. <span class="cue">[STEP 98]</span> The floor is open for questions on architecture, high availability, managed versus self-hosted clusters, or clusterless services. <span class="cue">[STEP 99]</span> That completes Unit I. In Unit II we start working with Kubernetes objects: Deployments, Pods and Services.</p>
       </div>
     </div>
   </aside>
@@ -1467,15 +1674,18 @@
       const fileInput = document.getElementById('bg-file-input');
 
       const slideQuotes = {
-        1: 'Control Plane is the brain (apiserver, etcd, scheduler); Worker Nodes run your Pods!',
-        2: 'Minimum 3 control plane nodes for etcd quorum—and test failovers with Chaos Monkey!',
-        3: 'Spinning up a demo cluster is easy; TLS, backups, patching, and 24/7 ops are hard!',
-        4: 'Outsource undifferentiated heavy lifting—standard K8s APIs prevent vendor lock-in!',
-        5: 'GKE Autopilot, EKS, AKS, and DigitalOcean handle the control plane so you ship faster.',
-        6: 'Need self-hosting? Start with kubeadm, kops (AWS), Kubespray (Ansible), RKE, or Puppet.',
-        7: 'Cloud native works on-prem too—even on Raspberry Pis—with Tanzu, OpenShift, or Anthos!',
-        8: 'No nodes or kubectl needed with Fargate, ACI, or Cloud Run—just bring your container image!',
-        9: "Thanks for watching! You're ready to choose and launch your Kubernetes cluster."
+        1: "The control plane decides; kubelet and the runtime on each node do the work.",
+        2: "kubectl → API server → etcd → scheduler → kubelet → running container!",
+        3: "etcd needs a majority: run 3 or 5 members, never 2 or 4.",
+        4: "Day 1 is easy. Upgrades, backups and on-call are the real bill.",
+        5: "Standard Kubernetes APIs keep you portable — lock-in hides in the extras.",
+        6: "GKE, EKS, AKS, DOKS: the control plane is someone else's job.",
+        7: "Ask: need a cluster? public cloud OK? must stay on-prem?",
+        8: "kubeadm, kOps, Cluster API, Kubespray, RKE2 — automate, don't hand-build.",
+        9: "minikube, kind, k3s, MicroK8s: same kubectl, smaller footprint.",
+        10: "Cloud native works in your own data center too!",
+        11: "Fargate, ACI, Cloud Run: bring a container image, skip the nodes.",
+        12: "That's Unit I! Next up: Deployments, Pods and Services."
       };
 
       function getSlideForStep(step) {

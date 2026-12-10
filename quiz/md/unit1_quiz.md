@@ -1,9 +1,9 @@
 # IS374TFA Development and Operations (DevOps) — Unit I Quiz
 
 Chapters 1–3: Revolution in the Cloud • First Steps with Kubernetes • Getting Kubernetes  
-Questions: 20 • Total marks: 26
+Questions: 20 • Total marks: 20
 
-## Section A — Multiple Choice Questions (1 mark each)
+## Multiple Choice Questions (1 mark each)
 
 **Q1.** In the NIST service models, which one has the provider manage the servers, operating system and runtime, so that you deploy only your application and its data? *[Ch 1 • 1 mark]*
 
@@ -33,59 +33,115 @@ Questions: 20 • Total marks: 26
 - (C) v1.24
 - (D) v1.28
 
-**Q5.** In the shopping-app demo, which endpoint and port does the Flask backend use for its health check? *[Ch 2 • 1 mark]*
+**Q5.** The term DevOps spread widely after the first conference of which series, held in Ghent, Belgium, in 2009? *[Ch 1 • 1 mark]*
+
+- (A) DevOpsDays
+- (B) KubeCon
+- (C) DockerCon
+- (D) re:Invent
+
+**Q6.** Which DORA metric measures the time from a code commit until that change is running in production? *[Ch 1 • 1 mark]*
+
+- (A) Deployment frequency
+- (B) Change fail rate
+- (C) Failed deployment recovery time
+- (D) Change lead time
+
+**Q7.** Which of the following is NOT one of the five essential characteristics of cloud computing defined by NIST? *[Ch 1 • 1 mark]*
+
+- (A) On-demand self-service
+- (B) Rapid elasticity
+- (C) Guaranteed zero downtime
+- (D) Measured service
+
+**Q8.** In the shopping-app demo, which endpoint and port does the Flask backend use for its health check? *[Ch 2 • 1 mark]*
 
 - (A) /status on port 8080
 - (B) /health on port 5000
 - (C) /api/health on port 80
 - (D) /ping on port 3000
 
-**Q6.** Which command, run in the shopping-app folder, builds both images and starts both services in the background? *[Ch 2 • 1 mark]*
+**Q9.** Which command, run in the shopping-app folder, builds both images and starts both services in the background? *[Ch 2 • 1 mark]*
 
 - (A) docker run --build shopping-app
 - (B) docker compose up --build -d
 - (C) docker build -t shop .
 - (D) kubectl apply -f compose.yaml
 
-**Q7.** Which control-plane component decides which worker node a newly created Pod should run on? *[Ch 3 • 1 mark]*
+**Q10.** In the shopping app, the nginx frontend forwards requests to the backend on port 5000 when their path starts with: *[Ch 2 • 1 mark]*
+
+- (A) /api/
+- (B) /static/
+- (C) /health/
+- (D) /admin/
+
+**Q11.** A Pod whose container keeps crashing and being restarted by Kubernetes shows which status? *[Ch 2 • 1 mark]*
+
+- (A) Pending
+- (B) ImagePullBackOff
+- (C) Completed
+- (D) CrashLoopBackOff
+
+**Q12.** When running the shopping app on Kubernetes, why must the backend be exposed as a Service named exactly `backend` before the frontend Pod starts? *[Ch 2 • 1 mark]*
+
+- (A) Kubernetes only allows Services named after their image
+- (B) nginx proxies to http://backend:5000, and that name is resolved through cluster DNS to the Service
+- (C) Flask refuses connections from any other hostname
+- (D) kubectl port-forward only works with a Service called backend
+
+**Q13.** What does `kubectl port-forward pod/frontend 8080:80` do? *[Ch 2 • 1 mark]*
+
+- (A) Creates a permanent LoadBalancer Service on port 8080
+- (B) Rebuilds the frontend image and publishes port 80
+- (C) Opens a tunnel from port 8080 on your machine to port 80 of the frontend Pod while the command runs
+- (D) Changes the container's listening port from 80 to 8080
+
+**Q14.** On minikube, how can you make a locally built image such as `shop-backend:1.0` available to the cluster without pushing it to a registry? *[Ch 2 • 1 mark]*
+
+- (A) `minikube image load shop-backend:1.0`
+- (B) `kubectl cp shop-backend:1.0`
+- (C) `docker compose push`
+- (D) `kubectl import image shop-backend:1.0`
+
+**Q15.** Which control-plane component decides which worker node a newly created Pod should run on? *[Ch 3 • 1 mark]*
 
 - (A) kubelet
 - (B) kube-proxy
 - (C) kube-scheduler
 - (D) etcd
 
-**Q8.** Which of the following is a tool for installing your own cluster, rather than a managed Kubernetes service? *[Ch 3 • 1 mark]*
+**Q16.** Which of the following is a tool for installing your own cluster, rather than a managed Kubernetes service? *[Ch 3 • 1 mark]*
 
 - (A) Google Kubernetes Engine (GKE)
 - (B) Amazon EKS
 - (C) Azure Kubernetes Service (AKS)
 - (D) kubeadm
 
-## Section B — Fill in the Blanks (1 mark each)
+**Q17.** Kubernetes stores the entire desired and current state of the cluster in: *[Ch 3 • 1 mark]*
 
-**Q9.** The term DevOps spread widely after the first __________ conference, held in Ghent, Belgium, in 2009. *[Ch 1 • 1 mark]*
+- (A) etcd
+- (B) the kubelet
+- (C) CoreDNS
+- (D) the container registry
 
-**Q10.** The DORA metric that measures the time from a code commit until that change is running in production is called __________. *[Ch 1 • 1 mark]*
+**Q18.** Why do highly available clusters run three or five etcd members rather than two or four? *[Ch 3 • 1 mark]*
 
-**Q11.** In the shopping app, the nginx frontend forwards every request whose path starts with __________ to the backend on port 5000. *[Ch 2 • 1 mark]*
+- (A) Kubernetes cannot start with an even number of nodes
+- (B) Odd numbers use less memory
+- (C) etcd needs a majority (quorum); an extra member that makes the count even adds cost but no extra failure tolerance
+- (D) Cloud providers only sell nodes in odd numbers
 
-**Q12.** A Pod whose container keeps crashing and being restarted by Kubernetes shows the status __________. *[Ch 2 • 1 mark]*
+**Q19.** What is the main reason teams choose a managed Kubernetes service instead of self-hosting? *[Ch 3 • 1 mark]*
 
-**Q13.** Kubernetes stores the entire desired and current state of the cluster in the distributed key-value store called __________. *[Ch 3 • 1 mark]*
+- (A) Managed services do not need container images
+- (B) The provider runs, patches, upgrades and scales the control plane, saving expensive engineering time
+- (C) Managed clusters never charge any fee
+- (D) Self-hosted clusters cannot run more than one Pod
 
-**Q14.** Services such as AWS Fargate, Google Cloud Run and Azure Container Instances, which run containers without you managing any cluster, are called __________ container services. *[Ch 3 • 1 mark]*
+**Q20.** AWS Fargate, Google Cloud Run and Azure Container Instances are examples of: *[Ch 3 • 1 mark]*
 
-## Section C — Short-Answer Questions (2 marks each)
-
-**Q15.** Give two differences between virtual machines and containers. *[Ch 1 • 2 marks]*
-
-**Q16.** List any four of the five essential characteristics of cloud computing defined by NIST. *[Ch 1 • 2 marks]*
-
-**Q17.** When running the shopping app on Kubernetes, why must the backend be exposed with a Service named exactly `backend` before the frontend Pod is started? *[Ch 2 • 2 marks]*
-
-**Q18.** What does `kubectl port-forward pod/frontend 8080:80` do, and why is it useful in this demo? *[Ch 2 • 2 marks]*
-
-**Q19.** Why do highly available clusters run three (or five) control-plane / etcd members rather than two or four? *[Ch 3 • 2 marks]*
-
-**Q20.** Give two reasons why a team might choose a managed Kubernetes service instead of self-hosting a cluster. *[Ch 3 • 2 marks]*
+- (A) Kubernetes installers
+- (B) Service meshes
+- (C) Clusterless container services
+- (D) Container registries
 
